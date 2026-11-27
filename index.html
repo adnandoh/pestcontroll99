@@ -45,9 +45,16 @@
       })(window, document, "clarity", "script", "zjnabxg89d");
     </script>
 
+    <!-- OpenAI Pixel -->
+    <script>
+      !function(w,d,s,u){if(w.oaiq)return;var q=function(){q.q.push(arguments)};q.q=[];w.oaiq=q;var j=d.createElement(s);j.async=1;j.src=u;var f=d.getElementsByTagName(s)[0];f.parentNode.insertBefore(j,f);}(window,document,"script","https://bzrcdn.openai.com/sdk/oaiq.min.js");
+      oaiq("init",{pixelId:"HvbPRmte6ZZXMWZk78BF3y",debug:true});
+    </script>
+
     <!-- Performance: warm up third-party origins + preload the homepage LCP image -->
     <link rel="preconnect" href="https://www.googletagmanager.com" />
     <link rel="preconnect" href="https://www.clarity.ms" />
+    <link rel="preconnect" href="https://bzrcdn.openai.com" />
     <link rel="preconnect" href="https://maps.googleapis.com" />
     <link rel="preconnect" href="https://api.vacationbna.site" crossorigin />
     <link rel="preload" as="image" href="/images/hero-home.webp" fetchpriority="high" />
