@@ -2,10 +2,11 @@ import { lazy, Suspense, useLayoutEffect } from 'react';
 import { Navigate, Route, Routes, useLocation } from 'react-router-dom';
 import RootLayout from '@/layouts/RootLayout';
 import NotFoundPage from '@/app/not-found';
+import HomePage from '@/app/page';
 import { ALL_AREA_SLUGS } from '@/config/areasWeServe';
 import { scrollToElement, scrollToTopInstant } from '@/utils/scroll';
 
-const HomePage = lazy(() => import('@/app/page'));
+// Home is eager (landing LCP). Other routes stay code-split.
 const AboutPage = lazy(() => import('@/app/about/page'));
 const BrochurePage = lazy(() => import('@/app/brochure/page'));
 const ECardPage = lazy(() => import('@/app/e-card/page'));

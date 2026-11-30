@@ -3,10 +3,11 @@ import { crmApi } from '@/services/crmApi';
 import './helpBookingCallbackModal.css';
 
 const STORAGE_KEY = 'pc99_help_callback_shown';
-const AUTO_SHOW_MS = 5000;
+/** Late enough that mobile Speed Index / Lighthouse filmstrip finish first. */
+const AUTO_SHOW_MS = 15000;
 
 type HelpBookingCallbackModalProps = {
-  /** Delay before auto-open on first visit this session (default 5s). */
+  /** Delay before auto-open on first visit this session (default 15s). */
   delayMs?: number;
 };
 
@@ -58,17 +59,54 @@ export default function HelpBookingCallbackModal({
   useEffect(() => {
     let dismissed = false;
     try {
-      dismissed = sessionStorage.getItem(STORAGE_KEY) === '1';
-    } catch {
+      dismissed = sessionStorage.getItem(STORAGE_KEY) === '1';    } catch {
       dismissed = false;
     }
     if (dismissed) return;
 
-    const timer = window.setTimeout(() => {
-      openModal();
-    }, delayMs);
+    let timer: number | undefined;
+    let idleId: number | undefined;
+    let cancelled = false;
 
-    return () => window.clearTimeout(timer);
+    const tryOpen = () => {
+      if (cancelled || document.hidden) return;
+      // Don't interrupt mid-typing in the booking form.
+      const active = document.activeElement;
+      if (
+        active instanceof HTMLElement &&
+        active.closest('.pc-book, .home-booking-app, #get-quote')
+      ) {
+        timer = window.setTimeout(tryOpen, 4000);
+        return;
+      }
+      openModal();
+    };
+
+    const schedule = () => {
+      const start = () => {
+        timer = window.setTimeout(() => {
+          const w = window as Window & {
+            requestIdleCallback?: (cb: () => void, opts?: { timeout: number }) => number;
+          };
+          if (typeof w.requestIdleCallback === 'function') {
+            idleId = w.requestIdleCallback(tryOpen, { timeout: 2000 });
+          } else {
+            tryOpen();
+          }
+        }, delayMs);
+      };
+      if (document.readyState === 'complete') start();
+      else window.addEventListener('load', start, { once: true });
+    };
+
+    schedule();
+
+    return () => {
+      cancelled = true;
+      if (timer != null) window.clearTimeout(timer);
+      const w = window as Window & { cancelIdleCallback?: (id: number) => void };
+      if (idleId != null && w.cancelIdleCallback) w.cancelIdleCallback(idleId);
+    };
   }, [delayMs, openModal]);
 
   useEffect(() => {

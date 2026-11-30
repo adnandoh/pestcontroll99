@@ -1,26 +1,11 @@
 import PageMeta from '@/components/PageMeta';
-import { Suspense } from 'react';
+import { lazy, Suspense } from 'react';
 import HomeQuoteForm from '@/components/HomeQuoteForm';
-import ClientOnly from '@/components/ClientOnly';
 import HomeBookingHero from '@/components/HomeBookingHero';
-import HelpBookingCallbackModal from '@/components/HelpBookingCallbackModal';
-import OurServicesSection from '@/components/OurServicesSection';
-import TrustSection from '@/components/TrustSection';
 
-function BookingFormFallback() {
-  return (
-    <div className="booking-form-card animate-pulse space-y-4 p-5">
-      <div className="h-6 w-48 rounded bg-gray-200" />
-      <div className="h-11 rounded bg-gray-200" />
-      <div className="grid grid-cols-2 gap-3">
-        <div className="h-11 rounded bg-gray-200" />
-        <div className="h-11 rounded bg-gray-200" />
-      </div>
-      <div className="h-20 rounded bg-gray-200" />
-      <div className="h-12 rounded bg-gray-200" />
-    </div>
-  );
-}
+const HelpBookingCallbackModal = lazy(() => import('@/components/HelpBookingCallbackModal'));
+const OurServicesSection = lazy(() => import('@/components/OurServicesSection'));
+const TrustSection = lazy(() => import('@/components/TrustSection'));
 
 export default function Home() {
   return (
@@ -34,18 +19,16 @@ export default function Home() {
       />
 
       <div className="home-hero-block home-booking-viewport">
-        <ClientOnly fallback={<HomeBookingHero form={<BookingFormFallback />} />}>
-          <Suspense fallback={<HomeBookingHero form={<BookingFormFallback />} />}>
-            <HomeBookingHero form={<HomeQuoteForm />} />
-          </Suspense>
-        </ClientOnly>
+        <HomeBookingHero form={<HomeQuoteForm />} />
       </div>
 
-      <ClientOnly>
-        <HelpBookingCallbackModal delayMs={5000} />
-      </ClientOnly>
+      <Suspense fallback={null}>
+        <HelpBookingCallbackModal delayMs={15000} />
+      </Suspense>
 
-      <OurServicesSection />
+      <Suspense fallback={null}>
+        <OurServicesSection />
+      </Suspense>
 
       <section className="section-dark py-10 sm:py-12 md:py-16">
         <div className="container mx-auto px-4 sm:px-6">
@@ -79,7 +62,9 @@ export default function Home() {
         </div>
       </section>
 
-      <TrustSection />
+      <Suspense fallback={null}>
+        <TrustSection />
+      </Suspense>
     </div>
   );
 }

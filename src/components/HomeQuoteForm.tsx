@@ -1,4 +1,4 @@
-import { useState, useEffect, useRef, useCallback } from 'react';
+import { useState, useEffect, useRef, useCallback, lazy, Suspense } from 'react';
 import { useNavigate, useSearchParams } from 'react-router-dom';
 import './homeBookingForm.css';
 import {
@@ -15,10 +15,6 @@ import {
   silentUpsertWebsiteInquiry,
   isValidBookingMobile,
 } from '@/services/formSubmit';
-import {
-  SocietyBookingPanel,
-  CommercialBookingPanel,
-} from '@/components/BookingInspectionPanels';
 import { personNameValidationError, sanitizePersonNameInput } from '@/utils/personName';
 import { customerBookingApi } from '@/services/customerBookingApi';
 import { rotateBookingSession } from '@/utils/bookingSession';
@@ -27,8 +23,17 @@ import {
   type CatalogRate,
 } from '@/utils/catalogPricing';
 import ClockTimePicker from './ClockTimePicker';
-import { AddressInput } from './GoogleMaps';
 import { BUSINESS, whatsAppUrl } from '@/config/business';
+
+const SocietyBookingPanel = lazy(() =>
+  import('@/components/BookingInspectionPanels').then((m) => ({ default: m.SocietyBookingPanel })),
+);
+const CommercialBookingPanel = lazy(() =>
+  import('@/components/BookingInspectionPanels').then((m) => ({ default: m.CommercialBookingPanel })),
+);
+const AddressInput = lazy(() =>
+  import('./GoogleMaps').then((m) => ({ default: m.AddressInput })),
+);
 import {
   AMC_UNAVAILABLE_BADGE,
   AMC_UNAVAILABLE_LABEL,
@@ -832,28 +837,32 @@ export default function HomeQuoteForm({
             {errors.premiseType ? <p className="pc-error">{errors.premiseType}</p> : null}
 
             {isSocietyTab ? (
-              <SocietyBookingPanel
-                formData={formData}
-                errors={errors}
-                onChange={handleChange}
-                onQueueInquiry={() => {
-                  const latest = formDataRef.current;
-                  if (isValidBookingMobile(latest.phone)) queueSilentInquiry(latest);
-                }}
-                onSwitchToPaid={() => handleChange('societyProgram', 'paid')}
-              />
+              <Suspense fallback={<div className="h-24 animate-pulse rounded-xl bg-slate-100" aria-hidden="true" />}>
+                <SocietyBookingPanel
+                  formData={formData}
+                  errors={errors}
+                  onChange={handleChange}
+                  onQueueInquiry={() => {
+                    const latest = formDataRef.current;
+                    if (isValidBookingMobile(latest.phone)) queueSilentInquiry(latest);
+                  }}
+                  onSwitchToPaid={() => handleChange('societyProgram', 'paid')}
+                />
+              </Suspense>
             ) : null}
 
             {isCommercialTab ? (
-              <CommercialBookingPanel
-                formData={formData}
-                errors={errors}
-                onChange={handleChange}
-                onQueueInquiry={() => {
-                  const latest = formDataRef.current;
-                  if (isValidBookingMobile(latest.phone)) queueSilentInquiry(latest);
-                }}
-              />
+              <Suspense fallback={<div className="h-24 animate-pulse rounded-xl bg-slate-100" aria-hidden="true" />}>
+                <CommercialBookingPanel
+                  formData={formData}
+                  errors={errors}
+                  onChange={handleChange}
+                  onQueueInquiry={() => {
+                    const latest = formDataRef.current;
+                    if (isValidBookingMobile(latest.phone)) queueSilentInquiry(latest);
+                  }}
+                />
+              </Suspense>
             ) : null}
 
             {residentialBooking ? (
@@ -1107,15 +1116,30 @@ export default function HomeQuoteForm({
               <p className="pc-error">{errors.phone || errors.name}</p>
             ) : null}
 
-            <AddressInput
-              label=""
-              value={formData.streetAddress}
-              onChange={(value) => handleChange('streetAddress', value)}
-              placeholder="Service address"
-              inlineLocate
-              className="pc-address-input"
-              error={errors.streetAddress}
-            />
+            <Suspense
+              fallback={
+                <label className={`pc-field${errors.streetAddress ? ' is-invalid' : ''}`}>
+                  <span className="pc-sr">Service address</span>
+                  <input
+                    type="text"
+                    value={formData.streetAddress}
+                    onChange={(e) => handleChange('streetAddress', e.target.value)}
+                    placeholder="Service address"
+                    autoComplete="street-address"
+                  />
+                </label>
+              }
+            >
+              <AddressInput
+                label=""
+                value={formData.streetAddress}
+                onChange={(value) => handleChange('streetAddress', value)}
+                placeholder="Service address"
+                inlineLocate
+                className="pc-address-input"
+                error={errors.streetAddress}
+              />
+            </Suspense>
 
             <div className="pc-split">
               <label className={`pc-field${errors.preferredDate ? ' is-invalid' : ''}`} htmlFor="preferred-date">

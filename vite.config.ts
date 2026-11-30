@@ -37,6 +37,8 @@ export default defineConfig(({ mode }) => {
           manualChunks: {
             // Split rarely-changing vendor code so app updates don't bust its cache.
             'react-vendor': ['react', 'react-dom', 'react-router-dom'],
+            // Keep Places autocomplete off the critical booking paint path.
+            'maps-vendor': ['use-places-autocomplete'],
           },
         },
       },
