@@ -86,8 +86,8 @@ export const OFFICE_LOCATIONS = [
 export const SITE_LOGO = {
   src: '/images/pestcontrol99-logo-v5.webp',
   alt: 'Pest Control 99 — Safe, Eco-Friendly, Trusted Experts',
-  width: 5184,
-  height: 1261,
+  width: 440,
+  height: 107,
 } as const;
 
 export const FOOTER_BRAND_LINES = {

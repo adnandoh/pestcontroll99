@@ -22,32 +22,40 @@ export default function AppImage({
   fill = false,
   className = '',
   priority = false,
+  sizes,
   style,
   onLoad,
   onError,
 }: AppImageProps) {
-  const [loaded, setLoaded] = useState(false);
+  const [loaded, setLoaded] = useState(priority);
   const imgRef = useRef<HTMLImageElement>(null);
 
   // Cached/local images can finish loading before React attaches the
   // onLoad handler, which would otherwise leave the image stuck at opacity-0.
   // Check the `complete` flag on mount (and when src changes) to recover.
   useEffect(() => {
-    setLoaded(false);
+    if (priority) {
+      setLoaded(true);
+    } else {
+      setLoaded(false);
+    }
     const img = imgRef.current;
     if (img && img.complete && img.naturalWidth > 0) {
       setLoaded(true);
       onLoad?.();
     }
     // eslint-disable-next-line react-hooks/exhaustive-deps
-  }, [src]);
+  }, [src, priority]);
 
   const handleLoad = () => {
     setLoaded(true);
     onLoad?.();
   };
 
-  const imgClass = `${className} ${loaded ? 'opacity-100' : 'opacity-0'} transition-opacity duration-300`;
+  // Priority / LCP images must not start at opacity-0 — that tanks PageSpeed LCP.
+  const imgClass = priority
+    ? className
+    : `${className} ${loaded ? 'opacity-100' : 'opacity-0'} transition-opacity duration-300`;
 
   if (fill) {
     return (
@@ -55,8 +63,10 @@ export default function AppImage({
         ref={imgRef}
         src={src}
         alt={alt}
+        sizes={sizes}
         loading={priority ? 'eager' : 'lazy'}
-        decoding="async"
+        decoding={priority ? 'sync' : 'async'}
+        fetchPriority={priority ? 'high' : 'auto'}
         onLoad={handleLoad}
         onError={onError}
         className={`absolute inset-0 h-full w-full object-cover ${imgClass}`}
@@ -72,8 +82,10 @@ export default function AppImage({
       alt={alt}
       width={width}
       height={height}
+      sizes={sizes}
       loading={priority ? 'eager' : 'lazy'}
-      decoding="async"
+      decoding={priority ? 'sync' : 'async'}
+      fetchPriority={priority ? 'high' : 'auto'}
       onLoad={handleLoad}
       onError={onError}
       className={imgClass}

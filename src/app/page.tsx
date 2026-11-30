@@ -3,6 +3,7 @@ import { Suspense } from 'react';
 import HomeQuoteForm from '@/components/HomeQuoteForm';
 import ClientOnly from '@/components/ClientOnly';
 import HomeBookingHero from '@/components/HomeBookingHero';
+import HelpBookingCallbackModal from '@/components/HelpBookingCallbackModal';
 import OurServicesSection from '@/components/OurServicesSection';
 import TrustSection from '@/components/TrustSection';
 
@@ -39,6 +40,10 @@ export default function Home() {
           </Suspense>
         </ClientOnly>
       </div>
+
+      <ClientOnly>
+        <HelpBookingCallbackModal delayMs={5000} />
+      </ClientOnly>
 
       <OurServicesSection />
 

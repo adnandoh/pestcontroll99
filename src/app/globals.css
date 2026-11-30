@@ -2164,11 +2164,11 @@ html[data-scroll-behavior="smooth"] {
   );
   background: #f4f7f5;
   /*
-   * Prefer filling the first screen under the sticky header, but never lock
-   * document scroll — height:auto + overflow:visible so users can scroll to
-   * the rest of the page (services, trust, etc.).
+   * Shrink-wrap the booking form — do NOT force a full-viewport shell.
+   * A min-height:100dvh here left a huge empty gap under the form before
+   * the next page section.
    */
-  min-height: calc(100dvh - var(--home-header-h));
+  min-height: 0;
   height: auto;
   display: flex;
   flex-direction: column;
@@ -2189,8 +2189,8 @@ html[data-scroll-behavior="smooth"] {
 .home-booking-hero {
   position: relative;
   background: #f4f7f5;
-  /* Mobile: fill viewport parent; CTA + action bar sit at bottom of first screen */
-  flex: 1 1 auto;
+  /* Shrink-wrap form height — no forced stretch / empty gap */
+  flex: 0 0 auto;
   min-height: 0;
   display: flex;
   flex-direction: column;
@@ -2205,8 +2205,8 @@ html[data-scroll-behavior="smooth"] {
   margin: 0 auto;
   background: #fff;
   position: relative;
-  /* Grow with content — do not trap scroll inside a fixed shell */
-  flex: 1 1 auto;
+  /* Content-sized card only — stretching left empty white below CTA */
+  flex: 0 0 auto;
   min-height: 0;
   height: auto;
   overflow: visible;
@@ -2224,7 +2224,7 @@ html[data-scroll-behavior="smooth"] {
 .home-booking-panel {
   display: flex;
   flex-direction: column;
-  flex: 1 1 auto;
+  flex: 0 0 auto;
   min-height: 0;
   width: 100%;
 }
@@ -2333,8 +2333,8 @@ html[data-scroll-behavior="smooth"] {
   width: 100%;
   display: flex;
   flex-direction: column;
-  /* Fill remaining shell height under hero band */
-  flex: 1 1 auto;
+  /* Content-sized — do not stretch and create empty gap under the form */
+  flex: 0 0 auto;
   min-height: 0;
   gap: 0;
   overflow: visible;
@@ -2342,8 +2342,7 @@ html[data-scroll-behavior="smooth"] {
 
 /* Home shell only — keep quote pages using these classes unaffected */
 .home-booking-app .booking-form-section {
-  /* Natural document flow — no nested scroll trap that blocks page scroll */
-  flex: 1 1 auto;
+  flex: 0 0 auto;
   min-height: 0;
   display: flex;
   flex-direction: column;
@@ -2352,24 +2351,21 @@ html[data-scroll-behavior="smooth"] {
 }
 
 .home-booking-app .booking-form-card {
-  flex: 1 1 auto;
+  flex: 0 0 auto;
   min-height: 0;
   overflow: visible;
-  /* Tight CTA → action-bar: spare height stays in field gaps, not under button */
   padding-bottom: 2px;
 }
 
 .home-booking-app .booking-form-fields {
-  flex: 1 1 auto;
+  flex: 0 0 auto;
   min-height: 0;
   overflow: visible;
 }
 
 .home-booking-app .booking-form-body {
-  /* Grow + space-between: distribute leftover viewport into modest row gaps
-     (avoids a single empty block under Confirm / above the action bar). */
-  flex: 1 1 auto;
-  justify-content: space-between;
+  flex: 0 0 auto;
+  justify-content: flex-start;
   overflow: visible;
 }
 
@@ -3567,6 +3563,27 @@ html[data-scroll-behavior="smooth"] {
   padding-bottom: calc(18px + env(safe-area-inset-bottom, 0px));
 }
 
+.booking-sheet-handle {
+  width: 42px;
+  height: 4px;
+  border-radius: 999px;
+  background: #d1d5db;
+  margin: 0 auto 12px;
+}
+
+.booking-sheet-head {
+  display: flex;
+  align-items: flex-start;
+  justify-content: space-between;
+  gap: 8px;
+  margin-bottom: 10px;
+}
+
+.booking-sheet-head h3 {
+  margin: 0;
+  flex: 1 1 auto;
+}
+
 .booking-treatment-info-list {
   margin: 0 0 14px;
   padding: 0 0 0 18px;
@@ -3582,6 +3599,29 @@ html[data-scroll-behavior="smooth"] {
 
 .booking-treatment-info-list li:last-child {
   margin-bottom: 0;
+}
+
+.booking-treatment-check-list {
+  list-style: none;
+  padding: 0;
+}
+
+.booking-treatment-check-list li {
+  position: relative;
+  padding-left: 22px;
+  color: #001c55;
+  font-weight: 650;
+}
+
+.booking-treatment-check-list li::before {
+  content: "";
+  position: absolute;
+  left: 0;
+  top: 3px;
+  width: 15px;
+  height: 15px;
+  border-radius: 50%;
+  background: #129e31 url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 16 16'%3E%3Cpath d='M4 8.2 6.6 10.8 12 5.2' fill='none' stroke='white' stroke-width='2' stroke-linecap='round' stroke-linejoin='round'/%3E%3C/svg%3E") center / 12px no-repeat;
 }
 
 .booking-treatment-why {
@@ -4037,34 +4077,35 @@ html[data-scroll-behavior="smooth"] {
 @media (min-width: 768px) {
   .home-booking-viewport,
   .home-page-with-sticky-cta {
-    /* Keep sticky bar height tokens so content clears the fixed footer */
-    --hb-action-bar-pad-top: 6px;
-    --hb-action-bar-pad-bottom: max(10px, env(safe-area-inset-bottom, 0px));
-    --hb-action-bar-btn-h: 40px;
-    --hb-action-bar-h: calc(
-      var(--hb-action-bar-pad-top) + var(--hb-action-bar-btn-h) + var(--hb-action-bar-pad-bottom)
-    );
+    /* Bottom Download / Inquiry / Call bar removed on home — no reserved space */
+    --hb-action-bar-pad-top: 0px;
+    --hb-action-bar-pad-bottom: 0px;
+    --hb-action-bar-btn-h: 0px;
+    --hb-action-bar-h: 0px;
   }
 
   .home-booking-viewport {
     --home-header-h: 4.75rem;
-    /* Full-bleed under header — only a slim safe gutter (~16–24px) */
-    padding: 1rem 1rem calc(1.5rem + var(--hb-action-bar-h));
-    /* Desktop: natural document flow — no forced first-viewport shell */
+    /* Fit hero + form in one desktop viewport under the sticky header */
+    padding: 0.5rem 0.75rem 0.5rem;
     min-height: 0;
-    height: auto;
-    display: block;
-    overflow: visible;
+    height: calc(100dvh - var(--home-header-h));
+    max-height: calc(100dvh - var(--home-header-h));
+    display: flex;
+    flex-direction: column;
+    overflow: hidden;
   }
 
   .home-page-with-sticky-cta {
-    padding-bottom: calc(var(--hb-action-bar-h) + 12px);
+    padding-bottom: 0;
   }
 
   .home-booking-hero {
-    flex: none;
-    display: block;
+    flex: 1 1 auto;
+    display: flex;
+    flex-direction: column;
     min-height: 0;
+    height: 100%;
     padding: 0;
     /* Span full viewport content width — no 1280px gutters on wide screens */
     max-width: none;
@@ -4080,18 +4121,17 @@ html[data-scroll-behavior="smooth"] {
   .home-booking-app {
     max-width: none;
     width: 100%;
-    border-radius: 18px;
-    flex: none;
-    height: auto;
+    border-radius: 16px;
+    flex: 1 1 auto;
+    height: 100%;
     min-height: 0;
-    max-height: none;
+    max-height: 100%;
     overflow: hidden;
     display: grid;
     grid-template-columns: minmax(0, 1.05fr) minmax(320px, 0.95fr);
     align-items: stretch;
     background: #fff;
     box-shadow: 0 12px 40px #0b49201f;
-    /* Bar is fixed to viewport; keep modest in-card padding only */
     padding-bottom: 0;
   }
 
@@ -4185,76 +4225,60 @@ html[data-scroll-behavior="smooth"] {
     display: flex;
     flex-direction: column;
     min-width: 0;
+    min-height: 0;
+    height: 100%;
     background: #fff;
+    overflow: hidden;
   }
 
   .home-booking-form-col {
-    flex: 0 0 auto;
-    overflow: visible;
+    flex: 1 1 auto;
+    min-height: 0;
+    overflow-x: hidden;
+    overflow-y: auto;
+    display: flex;
+    flex-direction: column;
   }
 
   .home-booking-app .booking-form-section,
   .home-booking-app .booking-form-card,
   .home-booking-app .booking-form-fields {
-    flex: 0 0 auto;
+    flex: 1 1 auto;
+    min-height: 0;
     overflow: visible;
   }
 
   .home-booking-app .booking-form-body {
     flex: 0 0 auto;
+    min-height: 0;
     justify-content: flex-start;
     overflow: visible;
   }
 
   .home-booking-app .booking-form-cta {
-    padding-top: 6px;
+    flex: 0 0 auto;
+    padding-top: 4px;
     padding-bottom: 2px;
   }
 
   .booking-form-card {
-    margin: 12px 14px 16px;
-    padding: 14px 16px 16px;
+    margin: 6px 8px 8px;
+    padding: 8px 10px 8px;
   }
 
   .booking-form-title {
-    font-size: 19px;
+    font-size: 16px;
   }
 
-  /* Stay fixed on tablet/desktop — do NOT reset to static */
+  /* Action bar unused on home booking desktop */
   .home-booking-action-bar {
-    position: fixed;
-    left: 0;
-    right: 0;
-    bottom: 0;
-    z-index: 60;
-    max-width: 720px;
-    margin: 0 auto;
-    padding: var(--hb-action-bar-pad-top) 14px var(--hb-action-bar-pad-bottom);
-    gap: 8px;
-    box-shadow: 0 -6px 24px rgba(9, 36, 86, 0.1);
-  }
-
-  .home-booking-action {
-    height: 40px;
-    min-height: 40px;
-    font-size: 12px;
-    border-radius: 10px;
-  }
-
-  .home-booking-action-inquiry {
-    font-size: 13px;
-  }
-
-  .home-booking-action svg {
-    width: 16px;
-    height: 16px;
+    display: none;
   }
 }
 
 @media (min-width: 1024px) {
   .home-booking-viewport {
-    /* Keep ~24px side gutter; hero stays full-bleed within it */
-    padding: 1rem 1.5rem calc(1.5rem + var(--hb-action-bar-h));
+    padding: 0.55rem 1rem 0.55rem;
   }
 
   .home-booking-hero {
@@ -4266,24 +4290,20 @@ html[data-scroll-behavior="smooth"] {
   .home-booking-app {
     max-width: none;
     grid-template-columns: minmax(0, 1.15fr) minmax(360px, 0.85fr);
-    min-height: 560px;
+    min-height: 0;
     box-shadow: 0 16px 48px #0b492024;
   }
 
   .home-booking-media-copy {
-    padding: 2.25rem 1.75rem 1.85rem;
+    padding: 1.5rem 1.35rem 1.25rem;
   }
 
   .home-booking-media-headline {
-    font-size: clamp(1.85rem, 2.6vw, 2.45rem);
+    font-size: clamp(1.55rem, 2.2vw, 2.1rem);
     max-width: 14ch;
   }
 
   .home-booking-media-trust {
-    font-size: 0.9rem;
-  }
-
-  .home-booking-action-bar {
-    max-width: 800px;
+    font-size: 0.8rem;
   }
 }

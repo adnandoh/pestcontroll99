@@ -1,0 +1,219 @@
+/* Homepage help / callback popup — matches design reference */
+.pc-help-callback {
+  position: fixed;
+  inset: 0;
+  z-index: 80;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  padding: 16px;
+  box-sizing: border-box;
+}
+
+.pc-help-callback-backdrop {
+  position: absolute;
+  inset: 0;
+  border: 0;
+  padding: 0;
+  margin: 0;
+  background: rgba(8, 20, 40, 0.48);
+  cursor: pointer;
+}
+
+.pc-help-callback-card {
+  position: relative;
+  z-index: 1;
+  width: min(100%, 380px);
+  background: #fff;
+  border: 1px solid #d1d5db;
+  border-radius: 14px;
+  box-shadow: 0 18px 48px rgba(9, 36, 86, 0.22);
+  padding: 22px 20px 18px;
+  color: #001c55;
+  font-family: Inter, system-ui, -apple-system, "Segoe UI", sans-serif;
+  animation: pc-help-callback-in 0.28s ease-out;
+}
+
+@keyframes pc-help-callback-in {
+  from {
+    opacity: 0;
+    transform: translateY(10px) scale(0.98);
+  }
+  to {
+    opacity: 1;
+    transform: none;
+  }
+}
+
+.pc-help-callback-close {
+  position: absolute;
+  top: 12px;
+  right: 12px;
+  width: 32px;
+  height: 32px;
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  border: 0;
+  border-radius: 8px;
+  background: transparent;
+  color: #001c55;
+  cursor: pointer;
+}
+
+.pc-help-callback-close:hover {
+  background: #f3f4f6;
+}
+
+.pc-help-callback-form h2,
+.pc-help-callback-success h2 {
+  margin: 0 28px 8px 0;
+  font-size: 1.2rem;
+  font-weight: 600;
+  line-height: 1.35;
+  letter-spacing: 0;
+  color: #001c55;
+}
+
+.pc-help-callback-sub {
+  margin: 0 0 16px;
+  font-size: 0.92rem;
+  font-weight: 600;
+  line-height: 1.4;
+  color: #001c55;
+}
+
+.pc-help-callback-label {
+  display: block;
+  margin: 0 0 6px;
+  font-size: 0.88rem;
+  font-weight: 800;
+  color: #001c55;
+}
+
+.pc-help-callback-phone {
+  display: flex;
+  align-items: stretch;
+  width: 100%;
+  min-height: 46px;
+  border: 1px solid #d1d5db;
+  border-radius: 10px;
+  background: #fff;
+  overflow: hidden;
+}
+
+.pc-help-callback-phone.is-invalid {
+  border-color: #e23b3b;
+}
+
+.pc-help-callback-cc {
+  display: inline-flex;
+  align-items: center;
+  padding: 0 12px;
+  border-right: 1px solid #d1d5db;
+  font-size: 0.95rem;
+  font-weight: 700;
+  color: #001c55;
+  background: #fafafa;
+  flex: 0 0 auto;
+}
+
+.pc-help-callback-phone input {
+  flex: 1 1 auto;
+  min-width: 0;
+  border: 0;
+  outline: none;
+  padding: 10px 12px;
+  font-size: 0.95rem;
+  font-weight: 600;
+  color: #001c55;
+  background: transparent;
+}
+
+.pc-help-callback-phone input::placeholder {
+  color: #9ca3af;
+  font-weight: 500;
+}
+
+.pc-help-callback-error {
+  margin: 6px 0 0;
+  font-size: 0.78rem;
+  font-weight: 700;
+  color: #d12626;
+}
+
+.pc-help-callback-submit {
+  display: block;
+  width: 100%;
+  margin-top: 14px;
+  min-height: 48px;
+  border: 0;
+  border-radius: 10px;
+  background: #129e31;
+  color: #fff;
+  font-size: 1rem;
+  font-weight: 800;
+  cursor: pointer;
+  transition: background 0.15s ease;
+}
+
+.pc-help-callback-submit:hover:not(:disabled) {
+  background: #0f8a2a;
+}
+
+.pc-help-callback-submit:disabled {
+  opacity: 0.75;
+  cursor: progress;
+}
+
+.pc-help-callback-note {
+  margin: 10px 0 0;
+  text-align: center;
+  font-size: 0.8rem;
+  font-weight: 600;
+  color: #001c55;
+  line-height: 1.35;
+}
+
+.pc-help-callback-continue {
+  display: block;
+  width: 100%;
+  margin-top: 12px;
+  padding: 4px;
+  border: 0;
+  background: transparent;
+  color: #1d4ed8;
+  font-size: 0.92rem;
+  font-weight: 700;
+  text-decoration: underline;
+  text-underline-offset: 3px;
+  cursor: pointer;
+}
+
+.pc-help-callback-continue:hover {
+  color: #1e40af;
+}
+
+.pc-help-callback-success {
+  padding: 8px 4px 4px;
+  text-align: center;
+}
+
+.pc-help-callback-success p {
+  margin: 8px 0 0;
+  font-size: 0.92rem;
+  font-weight: 600;
+  color: #001c55;
+  line-height: 1.4;
+}
+
+@media (max-width: 380px) {
+  .pc-help-callback-card {
+    padding: 18px 14px 14px;
+  }
+
+  .pc-help-callback-form h2,
+  .pc-help-callback-success h2 {
+    font-size: 1.12rem;
+  }
+}

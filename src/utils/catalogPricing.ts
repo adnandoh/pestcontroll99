@@ -114,6 +114,7 @@ export function serviceTypeLabelForQuote(
 }
 
 export const PREMISE_SIZE_TO_AREA: Record<string, string> = {
+  'kitchen-only': 'Kitchen Only',
   '1rk': '1 RK',
   '1bhk': '1 BHK',
   '2bhk': '2 BHK',

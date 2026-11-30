@@ -28,15 +28,11 @@ import {
 } from '@/utils/catalogPricing';
 import ClockTimePicker from './ClockTimePicker';
 import { AddressInput } from './GoogleMaps';
-import IndiaFlagIcon from './icons/IndiaFlagIcon';
 import { BUSINESS, whatsAppUrl } from '@/config/business';
 import {
   AMC_UNAVAILABLE_BADGE,
   AMC_UNAVAILABLE_LABEL,
   amcAvailableForPests,
-  isBedBugsPrimaryPlan,
-  oneTimePlanSub,
-  oneTimePlanTitle,
   showTreatmentQualityForPests,
 } from '@/config/serviceOptions';
 import {
@@ -46,20 +42,22 @@ import {
 } from '@/utils/clockTime';
 
 const PEST_CARDS = [
-  { value: 'cockroach-ants', label: 'Cockroach & Ants', image: '/images/booking-pests/cockroach.jpg' },
-  { value: 'bedbugs', label: 'Bed Bugs', image: '/images/booking-pests/bedbug.jpg' },
-  { value: 'termite', label: 'Termite', image: '/images/booking-pests/termite.jpg' },
-  { value: 'rodent', label: 'Rodent', image: '/images/booking-pests/rodent.jpg' },
-  { value: 'mosquito', label: 'Mosquito', image: '/images/booking-pests/mosquito.jpg' },
-  { value: 'wood-borer', label: 'Wood Borer', image: '/images/booking-pests/woodborer.jpg' },
+  { value: 'cockroach-ants', label: 'Cockroach & Ants', image: '/images/booking-pests/cockroach.webp' },
+  { value: 'bedbugs', label: 'Bed Bugs', image: '/images/booking-pests/bedbug.webp' },
+  { value: 'termite', label: 'Termite', image: '/images/booking-pests/termite.webp' },
+  { value: 'rodent', label: 'Rodent', image: '/images/booking-pests/rodent.webp' },
+  { value: 'mosquito', label: 'Mosquito', image: '/images/booking-pests/mosquito.webp' },
+  { value: 'wood-borer', label: 'Wood Borer', image: '/images/booking-pests/woodborer.webp' },
 ] as const;
 
 const HOME_SIZE_CHIPS = [
+  { value: 'kitchen-only', label: 'Kitchen Only' },
   { value: '1rk', label: '1RK' },
   { value: '1bhk', label: '1BHK' },
   { value: '2bhk', label: '2BHK' },
   { value: '3bhk', label: '3BHK' },
   { value: '4bhk', label: '4BHK' },
+  { value: '5bhk', label: '5BHK' },
 ] as const;
 
 function Tick() {
@@ -86,29 +84,22 @@ type TreatmentDetail = {
 
 const TREATMENT_DETAILS: Record<'standard' | 'premium', TreatmentDetail> = {
   standard: {
-    title: 'Standard Treatment',
+    title: 'Standard treatment',
     bullets: [
-      'Strong chemical spray with standard gel treatment.',
-      'Kitchen utensils and food items must be removed before treatment.',
-      'Our technician can assist with utensil removal for an additional charge of ₹300.',
-      'Keep children and pets away from the treated area.',
-      'Do not use the treated area for at least 3 hours after treatment.',
+      'Spray + gel treatment',
+      'Utensil removal required',
+      'Strong chemical spray with standard gel',
+      'Keep children and pets away from the treated area',
+      'Do not use the treated area for at least 3 hours after treatment',
     ],
   },
   premium: {
-    title: 'Premium Treatment — Recommended',
+    title: 'Premium treatment',
     bullets: [
-      'Advanced premium gel treatment for complete-home cockroach control.',
-      'Premium gel remains active and continuously targets hidden cockroaches.',
-      'No need to remove kitchen utensils for gel-only treatment.',
-      'Odourless spray with no unpleasant smell with premium gel is also available if spray treatment is required.',
-      'Cockroach monitoring pads/traps will be provided wherever necessary.',
-      'Tried-and-tested treatment method for effective and long-lasting control.',
-      'Ideal for families looking for minimum preparation, less inconvenience and better protection.',
+      'Imported, odourless gel',
+      'No utensil removal for gel treatment',
+      'Herbal spray only if required',
     ],
-    whyChooseTitle: 'Why Choose Premium?',
-    whyChooseBody:
-      'Choose Premium Treatment for hassle-free service, no utensil removal and long-lasting cockroach control.',
   },
 };
 
@@ -337,11 +328,11 @@ export default function HomeQuoteForm({
   /** Legacy hotel pest slug only — commercial tab is now an inspection lead, not priced booking. */
   const isInspectionQuote =
     isInspectionLeadTab || formData.pestTypes.includes('hotel-commercial');
+  /** No fixed catalog rate — custom quote / Call–WhatsApp path. */
   const isOtherPremiseSize = formData.premiseSize === 'other';
   const residentialBooking = formData.premiseType === 'residential' && !isInspectionQuote;
   const amcAvailable = amcAvailableForPests(formData.pestTypes);
   const showTreatmentQuality = showTreatmentQualityForPests(formData.pestTypes);
-  const bedBugsPrimaryPlan = isBedBugsPrimaryPlan(formData.pestTypes);
 
   const dateMin = formatLocalDateYYYYMMDD(new Date());
 
@@ -359,9 +350,15 @@ export default function HomeQuoteForm({
 
   const quotePrice = priceFromCatalog(formData);
   const offerPrice = quotePrice.offerPrice;
-  const listPrice = quotePrice.listPrice;
-  const discountPercent = quotePrice.discountPercent;
   const pricePending = quotePrice.pricePending;
+  const standardCardPrice = priceFromCatalog({
+    ...formData,
+    treatmentQuality: 'standard',
+  }).offerPrice;
+  const premiumCardPrice = priceFromCatalog({
+    ...formData,
+    treatmentQuality: 'premium',
+  }).offerPrice;
 
   const validateForm = (): boolean => {
     const newErrors: Record<string, string> = {};
@@ -671,17 +668,17 @@ export default function HomeQuoteForm({
       const hasAmcSupport = amcAvailableForPests(nextData.pestTypes);
       const needsTreatmentQuality = showTreatmentQualityForPests(nextData.pestTypes);
 
-      // Clear invalid AMC only — do not auto-select One-Time or Residential.
+      // Clear invalid AMC → fall back to One-Time default.
       if (!hasAmcSupport && nextData.serviceType === 'amc') {
-        nextData.serviceType = '';
+        nextData.serviceType = 'one-time';
       }
 
       // Standard/Premium only for Cockroach / Ants; otherwise catalog default = standard.
       if (!needsTreatmentQuality) {
         nextData.treatmentQuality = 'standard';
       } else if (field === 'pestTypes' && !showTreatmentQualityForPests(prev.pestTypes)) {
-        // Switching onto cockroach — ask the customer to pick quality again.
-        nextData.treatmentQuality = '';
+        // Switching onto cockroach — keep Standard selected by default.
+        nextData.treatmentQuality = 'standard';
       }
 
       // Society / Commercial inspection: clear residential-only selections.
@@ -725,6 +722,15 @@ export default function HomeQuoteForm({
         if (!nextData.pestTypes.length) {
           nextData.pestTypes = ['cockroach-ants'];
         }
+        if (!nextData.premiseSize) {
+          nextData.premiseSize = '1bhk';
+        }
+        if (!nextData.serviceType) {
+          nextData.serviceType = 'one-time';
+        }
+        if (!nextData.treatmentQuality) {
+          nextData.treatmentQuality = 'standard';
+        }
         if (!nextData.preferredDate || !nextData.preferredTime) {
           const schedule = createEmptyHomeFormData();
           nextData.preferredDate = nextData.preferredDate || schedule.preferredDate;
@@ -759,40 +765,6 @@ export default function HomeQuoteForm({
       (Boolean(formData.premiseSize) &&
         Boolean(formData.serviceType) &&
         (!showTreatmentQuality || Boolean(formData.treatmentQuality))));
-
-  const priceSummaryLabel = (() => {
-    if (!selectionsComplete) return 'Select options for price';
-    if (isOtherPremiseSize) return 'Custom quote — call / WhatsApp';
-    if (isInspectionQuote) return 'Site inspection';
-    if (formData.serviceType === 'amc') {
-      const quality = formData.treatmentQuality === 'premium' ? 'Premium' : 'Standard';
-      const services = formData.pestTypes.length > 1 ? ` • ${formData.pestTypes.length} services` : '';
-      return `${quality} AMC • 3 visits${services}`;
-    }
-    if (formData.serviceType === 'one-time') {
-      if (bedBugsPrimaryPlan) return '2-Service Package • 2 visits';
-      if (showTreatmentQuality) {
-        const quality = formData.treatmentQuality === 'premium' ? 'Premium' : 'Standard';
-        const services = formData.pestTypes.length > 1 ? ` • ${formData.pestTypes.length} services` : '';
-        return `${quality} • One-Time${services}`;
-      }
-      if (formData.pestTypes.length > 1) return `${formData.pestTypes.length} services • One-Time`;
-      return 'One-Time service';
-    }
-    return 'Select options for price';
-  })();
-
-  const showPromoPricing =
-    selectionsComplete &&
-    !isInspectionQuote &&
-    !pricePending &&
-    !catalogLoading &&
-    offerPrice > 0 &&
-    listPrice > offerPrice &&
-    discountPercent > 0;
-
-  const showExclGstLabel =
-    selectionsComplete && !isInspectionQuote && !pricePending && !catalogLoading && offerPrice > 0;
 
   const title = formTitle || 'Book Your Service';
 
@@ -836,9 +808,7 @@ export default function HomeQuoteForm({
                 aria-checked={formData.premiseType === 'residential'}
                 onClick={() => handleChange('premiseType', 'residential')}
               >
-                <svg viewBox="0 0 24 24" aria-hidden="true"><path d="M4 10.5 12 4l8 6.5V20a1 1 0 0 1-1 1h-5.2v-6.2H10.2V21H5a1 1 0 0 1-1-1v-9.5Z" fill="none" stroke="currentColor" strokeWidth="1.8" strokeLinejoin="round" /></svg>
                 Residential
-                {formData.premiseType === 'residential' ? <Tick /> : null}
               </button>
               <button
                 type="button"
@@ -847,18 +817,7 @@ export default function HomeQuoteForm({
                 aria-checked={formData.premiseType === 'society'}
                 onClick={() => handleChange('premiseType', 'society')}
               >
-                <svg viewBox="0 0 24 24" aria-hidden="true">
-                  <path
-                    d="M4 20V5h11v15M15 9h5v11M4 20h16M7.2 8.2h2.2M10.8 8.2h2.2M7.2 11.6h2.2M10.8 11.6h2.2M7.2 15h2.2M10.8 15h2.2M16.8 12.2h1.6M16.8 15.4h1.6M9.2 20v-2.8h2.8V20"
-                    fill="none"
-                    stroke="currentColor"
-                    strokeWidth="1.7"
-                    strokeLinecap="round"
-                    strokeLinejoin="round"
-                  />
-                </svg>
-                Society – FREE ₹0
-                {formData.premiseType === 'society' ? <Tick /> : null}
+                Society
               </button>
               <button
                 type="button"
@@ -867,9 +826,7 @@ export default function HomeQuoteForm({
                 aria-checked={formData.premiseType === 'commercial'}
                 onClick={() => handleChange('premiseType', 'commercial')}
               >
-                <svg viewBox="0 0 24 24" aria-hidden="true"><path d="M4 20V6.5A1.5 1.5 0 0 1 5.5 5H14v15M14 9h4.5A1.5 1.5 0 0 1 20 10.5V20M4 20h16M7.5 8.5h2M7.5 12h2M7.5 15.5h2M16 13h1.5M16 16.5h1.5" fill="none" stroke="currentColor" strokeWidth="1.7" strokeLinecap="round" /></svg>
                 Commercial
-                {formData.premiseType === 'commercial' ? <Tick /> : null}
               </button>
             </div>
             {errors.premiseType ? <p className="pc-error">{errors.premiseType}</p> : null}
@@ -921,7 +878,14 @@ export default function HomeQuoteForm({
                     }}
                   >
                     <span className="pc-pest-photo">
-                      <img src={pest.image} alt="" />
+                      <img
+                        src={pest.image}
+                        alt=""
+                        width={160}
+                        height={100}
+                        loading="lazy"
+                        decoding="async"
+                      />
                     </span>
                     <span className="pc-pest-name">{pest.label}</span>
                     {on ? <Tick /> : null}
@@ -940,9 +904,7 @@ export default function HomeQuoteForm({
                 aria-checked={homeKind === 'flat'}
                 onClick={() => setHomeKind('flat')}
               >
-                <svg viewBox="0 0 24 24" aria-hidden="true"><path d="M5 20V7.5L12 4l7 3.5V20M9 20v-4.5h6V20M9 9.5h.01M12 9.5h.01M15 9.5h.01M9 13h.01M12 13h.01M15 13h.01" fill="none" stroke="currentColor" strokeWidth="1.7" strokeLinecap="round" strokeLinejoin="round" /></svg>
                 Flat
-                {homeKind === 'flat' ? <Tick /> : null}
               </button>
               <button
                 type="button"
@@ -951,9 +913,7 @@ export default function HomeQuoteForm({
                 aria-checked={homeKind === 'villa'}
                 onClick={() => setHomeKind('villa')}
               >
-                <svg viewBox="0 0 24 24" aria-hidden="true"><path d="M3.5 11 12 4l8.5 7M6 10.5V20h12v-9.5M10 20v-5h4v5" fill="none" stroke="currentColor" strokeWidth="1.7" strokeLinecap="round" strokeLinejoin="round" /></svg>
-                Villa/Bungalow
-                {homeKind === 'villa' ? <Tick /> : null}
+                Villa
               </button>
             </div>
 
@@ -972,12 +932,38 @@ export default function HomeQuoteForm({
                     onClick={() => handleChange('premiseSize', size.value)}
                   >
                     {size.label}
-                    {on ? <Tick /> : null}
                   </button>
                 );
               })}
             </div>
             {errors.premiseSize ? <p className="pc-error">{errors.premiseSize}</p> : null}
+
+            <p className="pc-label">Plan <span className="pc-req">*</span></p>
+            <div className="pc-pair" role="radiogroup" aria-label="Plan">
+              <button
+                type="button"
+                className={`pc-pair-btn${formData.serviceType === 'one-time' ? ' is-on' : ''}`}
+                role="radio"
+                aria-checked={formData.serviceType === 'one-time'}
+                onClick={() => handleChange('serviceType', 'one-time')}
+              >
+                One-time
+              </button>
+              <button
+                type="button"
+                className={`pc-pair-btn${formData.serviceType === 'amc' ? ' is-on' : ''}${!amcAvailable ? ' is-disabled' : ''}`}
+                role="radio"
+                aria-checked={formData.serviceType === 'amc'}
+                aria-disabled={!amcAvailable}
+                disabled={!amcAvailable}
+                title={amcAvailable ? undefined : AMC_UNAVAILABLE_LABEL}
+                onClick={() => amcAvailable && handleChange('serviceType', 'amc')}
+              >
+                Annual plan
+                {!amcAvailable ? <span className="pc-unavail">{AMC_UNAVAILABLE_BADGE}</span> : null}
+              </button>
+            </div>
+            {errors.serviceType ? <p className="pc-error">{errors.serviceType}</p> : null}
 
             {residentialBooking && showTreatmentQuality ? (
               <>
@@ -1000,9 +986,12 @@ export default function HomeQuoteForm({
                       <strong>Standard</strong>
                       {formData.treatmentQuality === 'standard' ? <Tick /> : null}
                     </div>
-                    <p><CheckLine />Spray + standard gel</p>
+                    {standardCardPrice > 0 && !catalogLoading && !pricePending ? (
+                      <p className="pc-treat-price">{formatInrWhole(standardCardPrice)}</p>
+                    ) : null}
+                    <p><CheckLine />Spray + gel</p>
                     <p className="pc-treat-last">
-                      <span><CheckLine />Kitchen items need removal</span>
+                      <span><CheckLine />Utensil removal required</span>
                       <button
                         type="button"
                         className="pc-benefits"
@@ -1011,7 +1000,7 @@ export default function HomeQuoteForm({
                           setInfoModal('standard');
                         }}
                       >
-                        Benefits
+                        Details
                       </button>
                     </p>
                   </div>
@@ -1032,9 +1021,12 @@ export default function HomeQuoteForm({
                       <strong>Premium</strong>
                       {formData.treatmentQuality === 'premium' ? <Tick /> : null}
                     </div>
-                    <p><CheckLine />Odourless gel</p>
+                    {premiumCardPrice > 0 && !catalogLoading && !pricePending ? (
+                      <p className="pc-treat-price">{formatInrWhole(premiumCardPrice)}</p>
+                    ) : null}
+                    <p><CheckLine />Imported, odourless gel</p>
                     <p className="pc-treat-last">
-                      <span><CheckLine />No kitchen item removal</span>
+                      <span><CheckLine />No utensil removal for gel</span>
                       <button
                         type="button"
                         className="pc-benefits"
@@ -1043,7 +1035,7 @@ export default function HomeQuoteForm({
                           setInfoModal('premium');
                         }}
                       >
-                        Benefits
+                        Details
                       </button>
                     </p>
                   </div>
@@ -1052,52 +1044,74 @@ export default function HomeQuoteForm({
               </>
             ) : null}
 
-            {residentialBooking ? (
-              <>
-                <p className="pc-label">Service plan <span className="pc-req">*</span></p>
-                <div className="pc-pair" role="radiogroup" aria-label="Service plan">
-                  <button
-                    type="button"
-                    className={`pc-pair-btn pc-plan${formData.serviceType === 'one-time' ? ' is-on' : ''}`}
-                    role="radio"
-                    aria-checked={formData.serviceType === 'one-time'}
-                    onClick={() => handleChange('serviceType', 'one-time')}
-                  >
-                    <svg viewBox="0 0 24 24" aria-hidden="true"><rect x="4" y="5.5" width="16" height="14.5" rx="2" fill="none" stroke="currentColor" strokeWidth="1.7" /><path d="M8 3.5v4M16 3.5v4M4 9.5h16" fill="none" stroke="currentColor" strokeWidth="1.7" strokeLinecap="round" /></svg>
-                    <span className="pc-plan-copy">
-                      <b>{oneTimePlanTitle(formData.pestTypes)}</b>
-                      <small>{oneTimePlanSub(formData.pestTypes)}</small>
-                    </span>
-                    {formData.serviceType === 'one-time' ? <Tick /> : null}
-                  </button>
-                  <button
-                    type="button"
-                    className={`pc-pair-btn pc-plan${formData.serviceType === 'amc' ? ' is-on' : ''}${!amcAvailable ? ' is-disabled' : ''}`}
-                    role="radio"
-                    aria-checked={formData.serviceType === 'amc'}
-                    aria-disabled={!amcAvailable}
-                    disabled={!amcAvailable}
-                    title={amcAvailable ? undefined : AMC_UNAVAILABLE_LABEL}
-                    onClick={() => amcAvailable && handleChange('serviceType', 'amc')}
-                  >
-                    <svg viewBox="0 0 24 24" aria-hidden="true"><path d="M20 12a8 8 0 1 1-2.2-5.5" fill="none" stroke="currentColor" strokeWidth="1.7" strokeLinecap="round" /><path d="M20 4.5V9h-4.5" fill="none" stroke="currentColor" strokeWidth="1.7" strokeLinecap="round" strokeLinejoin="round" /></svg>
-                    <span className="pc-plan-copy">
-                      <b>AMC</b>
-                      <small>{amcAvailable ? 'Annual plan' : AMC_UNAVAILABLE_LABEL}</small>
-                    </span>
-                    {formData.serviceType === 'amc' ? <Tick /> : null}
-                    {!amcAvailable ? <span className="pc-unavail">{AMC_UNAVAILABLE_BADGE}</span> : null}
-                  </button>
-                </div>
-                {errors.serviceType ? <p className="pc-error">{errors.serviceType}</p> : null}
-              </>
+            <p className="pc-label pc-section-label">Contact &amp; Visit</p>
+
+            <div className="pc-split pc-contact-row">
+              <label className={`pc-field pc-phone${errors.phone ? ' is-invalid' : ''}`} htmlFor="booking-phone">
+                <span className="pc-sr">Mobile number, required</span>
+                <span className="pc-cc">+91</span>
+                <input
+                  id="booking-phone"
+                  name="phone"
+                  type="tel"
+                  inputMode="numeric"
+                  autoComplete="tel-national"
+                  value={formData.phone}
+                  onChange={(e) => {
+                    const value = e.target.value.replace(/\D/g, '').slice(0, 10);
+                    handleChange('phone', value);
+                  }}
+                  onBlur={() => {
+                    const latest = formDataRef.current;
+                    if (isValidBookingMobile(latest.phone)) {
+                      queueSilentInquiry(latest);
+                    }
+                  }}
+                  placeholder="Mobile number"
+                  maxLength={10}
+                  aria-invalid={Boolean(errors.phone)}
+                />
+              </label>
+              <label className={`pc-field${errors.name ? ' is-invalid' : ''}`} htmlFor="booking-name">
+                <span className="pc-sr">Your name, required</span>
+                <input
+                  id="booking-name"
+                  name="name"
+                  type="text"
+                  value={formData.name}
+                  onChange={(e) => {
+                    const cleaned = sanitizePersonNameInput(e.target.value);
+                    handleChange('name', cleaned);
+                    if (errors.name) {
+                      setErrors((prev) => {
+                        const next = { ...prev };
+                        delete next.name;
+                        return next;
+                      });
+                    }
+                  }}
+                  onBlur={() => {
+                    const latest = formDataRef.current;
+                    if (isValidBookingMobile(latest.phone) && latest.name.trim()) {
+                      queueSilentInquiry(latest);
+                    }
+                  }}
+                  placeholder="Full name"
+                  autoComplete="name"
+                  inputMode="text"
+                  autoCapitalize="words"
+                />
+              </label>
+            </div>
+            {errors.phone || errors.name ? (
+              <p className="pc-error">{errors.phone || errors.name}</p>
             ) : null}
 
             <AddressInput
               label=""
               value={formData.streetAddress}
               onChange={(value) => handleChange('streetAddress', value)}
-              placeholder="Area, building & full address"
+              placeholder="Service address"
               inlineLocate
               className="pc-address-input"
               error={errors.streetAddress}
@@ -1132,115 +1146,46 @@ export default function HomeQuoteForm({
             {errors.preferredDate || errors.preferredTime ? (
               <p className="pc-error">{errors.preferredDate || errors.preferredTime}</p>
             ) : null}
-
-            <div className="pc-split">
-              <label className={`pc-field${errors.name ? ' is-invalid' : ''}`} htmlFor="booking-name">
-                <span className="pc-sr">Your name, required</span>
-                <svg viewBox="0 0 24 24" aria-hidden="true"><circle cx="12" cy="8.2" r="3.1" fill="none" stroke="currentColor" strokeWidth="1.7" /><path d="M5.5 19.2c1.2-2.8 3.5-4.2 6.5-4.2s5.3 1.4 6.5 4.2" fill="none" stroke="currentColor" strokeWidth="1.7" strokeLinecap="round" /></svg>
-                <input
-                  id="booking-name"
-                  name="name"
-                  type="text"
-                  value={formData.name}
-                  onChange={(e) => {
-                    const cleaned = sanitizePersonNameInput(e.target.value);
-                    handleChange('name', cleaned);
-                    if (errors.name) {
-                      setErrors((prev) => {
-                        const next = { ...prev };
-                        delete next.name;
-                        return next;
-                      });
-                    }
-                  }}
-                  onBlur={() => {
-                    const latest = formDataRef.current;
-                    if (isValidBookingMobile(latest.phone) && latest.name.trim()) {
-                      queueSilentInquiry(latest);
-                    }
-                  }}
-                  placeholder="Full name"
-                  autoComplete="name"
-                  inputMode="text"
-                  autoCapitalize="words"
-                />
-              </label>
-              <label className={`pc-field pc-phone${errors.phone ? ' is-invalid' : ''}`} htmlFor="booking-phone">
-                <span className="pc-sr">Mobile number, required</span>
-                <IndiaFlagIcon className="pc-flag" />
-                <span className="pc-cc">+91</span>
-                <input
-                  id="booking-phone"
-                  name="phone"
-                  type="tel"
-                  inputMode="numeric"
-                  autoComplete="tel-national"
-                  value={formData.phone}
-                  onChange={(e) => {
-                    const value = e.target.value.replace(/\D/g, '').slice(0, 10);
-                    handleChange('phone', value);
-                  }}
-                  onBlur={() => {
-                    const latest = formDataRef.current;
-                    if (isValidBookingMobile(latest.phone)) {
-                      queueSilentInquiry(latest);
-                    }
-                  }}
-                  placeholder="10-digit number"
-                  maxLength={10}
-                  aria-invalid={Boolean(errors.phone)}
-                />
-              </label>
-            </div>
-            {errors.name || errors.phone ? (
-              <p className="pc-error">{errors.name || errors.phone}</p>
-            ) : null}
               </>
             ) : null}
           </div>
 
           <div className="booking-form-cta pc-cta">
             {residentialBooking ? (
-              <div className="pc-price">
-                <div className="pc-price-copy">
-                  <span>{priceSummaryLabel}</span>
-                  {showExclGstLabel ? <b>Price (Excluding GST)</b> : null}
+              <div className="pc-sticky-bar">
+                <div className="pc-sticky-total">
+                  <strong>
+                    Total{' '}
+                    {catalogLoading
+                      ? '…'
+                      : selectionsComplete && !pricePending && offerPrice > 0
+                        ? formatInrWhole(offerPrice)
+                        : selectionsComplete && (pricePending || isOtherPremiseSize)
+                          ? 'On request'
+                          : '₹0'}
+                  </strong>
                 </div>
-                <div className="pc-price-amounts">
-                  {catalogLoading ? (
-                    <strong className="pc-price-now">…</strong>
-                  ) : showPromoPricing ? (
-                    <>
-                      <span className="pc-price-was">{formatInrWhole(listPrice)}</span>
-                      <span className="pc-price-off">{discountPercent}% OFF</span>
-                      <strong className="pc-price-now">{formatInrWhole(offerPrice)}</strong>
-                    </>
-                  ) : selectionsComplete && !pricePending && offerPrice > 0 ? (
-                    <strong className="pc-price-now">{formatInrWhole(offerPrice)}</strong>
-                  ) : selectionsComplete && (pricePending || isOtherPremiseSize) ? (
-                    <strong className="pc-price-now">On request</strong>
-                  ) : (
-                    <strong className="pc-price-now">₹0</strong>
-                  )}
+                <div className="pc-sticky-actions">
+                  <button type="submit" disabled={isSubmitting || otpSending} className="pc-confirm">
+                    {isSubmitting || otpSending
+                      ? 'Sending OTP…'
+                      : isOtherPremiseSize
+                        ? 'Call / WhatsApp →'
+                        : 'Book Now'}
+                  </button>
                 </div>
               </div>
-            ) : null}
-
-            <button type="submit" disabled={isSubmitting || otpSending} className="pc-confirm">
-              {isSubmitting || otpSending
-                ? isInspectionLeadTab
+            ) : (
+              <button type="submit" disabled={isSubmitting || otpSending} className="pc-confirm">
+                {isSubmitting || otpSending
                   ? 'Submitting…'
-                  : 'Sending OTP…'
-                : isSocietyTab
-                  ? formData.societyProgram === 'paid'
-                    ? 'Request Paid Inspection →'
-                    : 'Book Free Inspection →'
-                  : isCommercialTab
-                    ? 'Request Free Inspection →'
-                    : isOtherPremiseSize
-                      ? 'Call / WhatsApp for Quote →'
-                      : 'Confirm Booking →'}
-            </button>
+                  : isSocietyTab
+                    ? formData.societyProgram === 'paid'
+                      ? 'Request Paid Inspection →'
+                      : 'Book Free Inspection →'
+                    : 'Request Free Inspection →'}
+              </button>
+            )}
 
             <section className="pc-deep" aria-label="Deep Cleaning Services">
               <div className="pc-deep-head">
@@ -1283,21 +1228,27 @@ export default function HomeQuoteForm({
           }}
         >
           <div className="booking-info-sheet booking-treatment-info-sheet">
-            <h3 id="booking-info-title">{TREATMENT_DETAILS[infoModal].title}</h3>
-            <ul className="booking-treatment-info-list">
+            <div className="booking-sheet-handle" aria-hidden="true" />
+            <div className="booking-sheet-head">
+              <h3 id="booking-info-title">{TREATMENT_DETAILS[infoModal].title}</h3>
+              <button
+                type="button"
+                className="booking-otp-close"
+                onClick={() => setInfoModal(null)}
+                aria-label="Close"
+              >
+                <svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" strokeWidth="2.25" aria-hidden="true">
+                  <path strokeLinecap="round" strokeLinejoin="round" d="M6 18L18 6M6 6l12 12" />
+                </svg>
+              </button>
+            </div>
+            <ul className="booking-treatment-info-list booking-treatment-check-list">
               {TREATMENT_DETAILS[infoModal].bullets.map((item) => (
                 <li key={item}>{item}</li>
               ))}
             </ul>
-            {TREATMENT_DETAILS[infoModal].whyChooseTitle &&
-              TREATMENT_DETAILS[infoModal].whyChooseBody && (
-                <div className="booking-treatment-why">
-                  <h4>{TREATMENT_DETAILS[infoModal].whyChooseTitle}</h4>
-                  <p>{TREATMENT_DETAILS[infoModal].whyChooseBody}</p>
-                </div>
-              )}
             <button type="button" onClick={() => setInfoModal(null)}>
-              Got it
+              Done
             </button>
           </div>
         </div>
@@ -1417,7 +1368,7 @@ export default function HomeQuoteForm({
               </button>
             </div>
             <p>
-              For premise sizes outside our standard 1 RK–6 BHK list, talk to an agent for pricing.
+              For premise sizes outside our standard list, talk to an agent for pricing.
               Online booking stays on hold until you get a quote.
             </p>
             <div className="booking-other-size-actions">

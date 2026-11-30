@@ -57,8 +57,9 @@ export const ONE_TIME_ONLY_QUOTE_SERVICES = [
   'Other',
 ] as const;
 
-/** Residential booking / quote premise sizes — 1 RK first, then 1–6 BHK, Other last. */
+/** Residential booking / quote premise sizes — Kitchen Only, 1 RK, then 1–6 BHK, Other last. */
 export const RESIDENTIAL_PREMISE_SIZE_OPTIONS: ServiceOption[] = [
+  { value: 'kitchen-only', label: 'Kitchen Only' },
   { value: '1rk', label: '1 RK' },
   { value: '1bhk', label: '1 BHK' },
   { value: '2bhk', label: '2 BHK' },

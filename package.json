@@ -13,7 +13,8 @@
     "lint": "eslint src --ext ts,tsx",
     "test": "npx --yes tsx --test src/utils/catalogPricing.test.ts",
     "optimize": "node scripts/optimize-project.js",
-    "convert-images": "node scripts/convert-images.js"
+    "convert-images": "node scripts/convert-images.js",
+    "compress-images": "node scripts/compress-images-under-20kb.mjs"
   },
   "dependencies": {
     "@react-google-maps/api": "^2.20.7",

@@ -287,13 +287,15 @@ describe('matchRateForPest home guards', () => {
     assert.equal(quote.pricingRateId, 7);
   });
 
-  it('residential premise options are 1 RK → 1–6 BHK → Other', () => {
+  it('residential premise options are Kitchen Only → 1 RK → 1–6 BHK → Other', () => {
     assert.deepEqual(
       RESIDENTIAL_PREMISE_SIZE_OPTIONS.map((o) => o.value),
-      ['1rk', '1bhk', '2bhk', '3bhk', '4bhk', '5bhk', '6bhk', 'other'],
+      ['kitchen-only', '1rk', '1bhk', '2bhk', '3bhk', '4bhk', '5bhk', '6bhk', 'other'],
     );
+    assert.equal(PREMISE_SIZE_TO_AREA['kitchen-only'], 'Kitchen Only');
     assert.equal(PREMISE_SIZE_TO_AREA['6bhk'], '6 BHK');
     assert.equal(PREMISE_SIZE_TO_AREA.other, 'Other');
+    assert.equal(areaKeyForForm('residential', 'kitchen-only'), 'Kitchen Only');
     assert.equal(areaKeyForForm('residential', '6bhk'), '6 BHK');
     assert.equal(areaKeyForForm('residential', 'other'), 'Other');
   });
@@ -310,6 +312,46 @@ describe('matchRateForPest home guards', () => {
     assert.equal(quote.pricePending, true);
     assert.equal(quote.offerPrice, 0);
     assert.equal(quote.pricingRateId, null);
+  });
+
+  it('premise size Kitchen Only stays price-pending until a catalog row exists', () => {
+    const quote = calculateCatalogQuotePrice({
+      rates: fixtureRates,
+      pestTypes: ['cockroach-ants'],
+      premiseType: 'residential',
+      premiseSize: 'kitchen-only',
+      serviceType: 'one-time',
+      treatmentQuality: 'standard',
+    });
+    assert.equal(quote.pricePending, true);
+    assert.equal(quote.offerPrice, 0);
+    assert.equal(quote.pricingRateId, null);
+  });
+
+  it('Kitchen Only matches catalog rate when Rate Master row exists', () => {
+    const ratesWithKitchen = [
+      ...fixtureRates,
+      rate({
+        id: 99,
+        service_package: 'Cockroach Standard',
+        area_key: 'Kitchen Only',
+        amount: '800',
+        base_amount: '800',
+        total_with_gst: '944',
+        package_tiers: { standard: '944', premium: '1085.6' },
+      }),
+    ];
+    const quote = calculateCatalogQuotePrice({
+      rates: ratesWithKitchen,
+      pestTypes: ['cockroach-ants'],
+      premiseType: 'residential',
+      premiseSize: 'kitchen-only',
+      serviceType: 'one-time',
+      treatmentQuality: 'standard',
+    });
+    assert.equal(quote.pricePending, false);
+    assert.equal(quote.offerPrice, 800);
+    assert.equal(quote.pricingRateId, 99);
   });
 
   it('6 BHK without catalog row stays price-pending', () => {

@@ -6,20 +6,20 @@ const FREE_SOCIETY_SERVICES = [
   {
     value: 'cockroach-ants',
     label: 'Cockroach & Ants',
-    image: '/images/booking-pests/cockroach.jpg',
+    image: '/images/booking-pests/cockroach.webp',
   },
   {
     value: 'rodent',
     label: 'Rodent Control',
-    image: '/images/booking-pests/rodent.jpg',
+    image: '/images/booking-pests/rodent.webp',
   },
 ] as const;
 
 export const SOCIETY_PAID_PESTS = [
-  { value: 'termite', label: 'Termite', image: '/images/booking-pests/termite.jpg' },
-  { value: 'mosquito', label: 'Mosquito', image: '/images/booking-pests/mosquito.jpg' },
-  { value: 'bedbugs', label: 'Bed Bugs', image: '/images/booking-pests/bedbug.jpg' },
-  { value: 'wood-borer', label: 'Wood Borer', image: '/images/booking-pests/woodborer.jpg' },
+  { value: 'termite', label: 'Termite', image: '/images/booking-pests/termite.webp' },
+  { value: 'mosquito', label: 'Mosquito', image: '/images/booking-pests/mosquito.webp' },
+  { value: 'bedbugs', label: 'Bed Bugs', image: '/images/booking-pests/bedbug.webp' },
+  { value: 'wood-borer', label: 'Wood Borer', image: '/images/booking-pests/woodborer.webp' },
 ] as const;
 
 export const COMMERCIAL_PROPERTY_TYPES = [
@@ -32,12 +32,12 @@ export const COMMERCIAL_PROPERTY_TYPES = [
 ] as const;
 
 export const COMMERCIAL_PESTS = [
-  { value: 'cockroach-ants', label: 'Cockroach & Ants', image: '/images/booking-pests/cockroach.jpg' },
-  { value: 'bedbugs', label: 'Bed Bugs', image: '/images/booking-pests/bedbug.jpg' },
-  { value: 'termite', label: 'Termite', image: '/images/booking-pests/termite.jpg' },
-  { value: 'rodent', label: 'Rodent', image: '/images/booking-pests/rodent.jpg' },
-  { value: 'mosquito', label: 'Mosquito', image: '/images/booking-pests/mosquito.jpg' },
-  { value: 'wood-borer', label: 'Wood Borer', image: '/images/booking-pests/woodborer.jpg' },
+  { value: 'cockroach-ants', label: 'Cockroach & Ants', image: '/images/booking-pests/cockroach.webp' },
+  { value: 'bedbugs', label: 'Bed Bugs', image: '/images/booking-pests/bedbug.webp' },
+  { value: 'termite', label: 'Termite', image: '/images/booking-pests/termite.webp' },
+  { value: 'rodent', label: 'Rodent', image: '/images/booking-pests/rodent.webp' },
+  { value: 'mosquito', label: 'Mosquito', image: '/images/booking-pests/mosquito.webp' },
+  { value: 'wood-borer', label: 'Wood Borer', image: '/images/booking-pests/woodborer.webp' },
 ] as const;
 
 function Tick() {
@@ -97,7 +97,7 @@ export function SocietyBookingPanel({
             {FREE_SOCIETY_SERVICES.map((svc) => (
               <div key={svc.value} className="pc-pest is-on" role="listitem">
                 <span className="pc-pest-photo">
-                  <img src={svc.image} alt="" />
+                  <img src={svc.image} alt="" width={160} height={100} loading="lazy" decoding="async" />
                 </span>
                 <span className="pc-pest-name">{svc.label}</span>
                 <Tick />
@@ -129,7 +129,7 @@ export function SocietyBookingPanel({
                   }}
                 >
                   <span className="pc-pest-photo">
-                    <img src={pest.image} alt="" />
+                    <img src={pest.image} alt="" width={160} height={100} loading="lazy" decoding="async" />
                   </span>
                   <span className="pc-pest-name">{pest.label}</span>
                   {on ? <Tick /> : null}
@@ -227,7 +227,7 @@ export function CommercialBookingPanel({
               }}
             >
               <span className="pc-pest-photo">
-                <img src={pest.image} alt="" />
+                <img src={pest.image} alt="" width={160} height={100} loading="lazy" decoding="async" />
               </span>
               <span className="pc-pest-name">{pest.label}</span>
               {on ? <Tick /> : null}

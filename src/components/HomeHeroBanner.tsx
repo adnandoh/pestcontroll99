@@ -5,16 +5,16 @@ const HERO_ALT = `${BUSINESS.brandName} — we keep your home & business pest-fr
 
 /** Near-square artwork for phones (< md / 768px). */
 const HERO_BANNER_MOBILE = {
-  src: '/images/hero-banner.png',
-  width: 1230,
-  height: 1037,
+  src: '/images/hero-banner.webp',
+  width: 213,
+  height: 180,
 } as const;
 
-/** Wide landscape artwork for tablet/desktop (md+ / ≥768px). Cache-bust when asset changes. */
+/** Wide landscape artwork for tablet/desktop (md+ / ≥768px). */
 const HERO_BANNER_DESKTOP = {
-  src: '/images/hero-banner-desktop.png?v=1870x841',
-  width: 1870,
-  height: 841,
+  src: '/images/hero-banner-desktop.webp',
+  width: 765,
+  height: 344,
 } as const;
 
 /**

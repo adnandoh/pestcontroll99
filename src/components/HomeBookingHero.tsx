@@ -5,8 +5,8 @@ import type { ReactNode } from 'react';
 /** Real technician service photo already used site-wide (OG / landing). */
 const HERO_MEDIA = {
   src: '/images/hero-home.webp',
-  width: 1706,
-  height: 922,
+  width: 900,
+  height: 487,
 } as const;
 
 const HERO_MEDIA_ALT = `${BUSINESS.brandName} technician treating a home — licensed pest control in Mumbai`;
