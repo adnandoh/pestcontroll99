@@ -470,10 +470,32 @@ describe('booking plan / treatment visibility helpers', () => {
     assert.equal(showTreatmentQualityForPests(['cockroach-ants', 'rodent']), true);
   });
 
-  it('AMC only when every pest is cockroach-ants', () => {
+  it('AMC when every selected pest has AMC rates (multi cockroach+rodent+mosquito OK)', () => {
     assert.equal(amcAvailableForPests(['cockroach-ants']), true);
+    assert.equal(amcAvailableForPests(['rodent']), true);
+    assert.equal(amcAvailableForPests(['mosquito']), true);
+    assert.equal(amcAvailableForPests(['cockroach-ants', 'rodent', 'mosquito']), true);
     assert.equal(amcAvailableForPests(['bedbugs']), false);
+    assert.equal(amcAvailableForPests(['termite']), false);
     assert.equal(amcAvailableForPests(['cockroach-ants', 'bedbugs']), false);
+  });
+
+  it('returns per-service line items for multi-pest quotes', () => {
+    const quote = calculateCatalogQuotePrice({
+      rates: fixtureRates,
+      pestTypes: ['cockroach-ants', 'rodent'],
+      premiseType: 'residential',
+      premiseSize: '1bhk',
+      serviceType: 'one-time',
+      treatmentQuality: 'standard',
+    });
+    assert.equal(quote.pricePending, false);
+    assert.equal(quote.lineItems.length, 2);
+    assert.equal(quote.lineItems[0].label, 'Cockroach & Ants');
+    assert.equal(quote.lineItems[0].amount, 1250);
+    assert.equal(quote.lineItems[1].label, 'Rodent');
+    assert.equal(quote.lineItems[1].amount, 1300);
+    assert.equal(quote.offerPrice, 2550);
   });
 
   it('bed bugs primary plan copy matches CRM 2-service package', () => {

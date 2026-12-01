@@ -356,6 +356,7 @@ export default function HomeQuoteForm({
   const quotePrice = priceFromCatalog(formData);
   const offerPrice = quotePrice.offerPrice;
   const pricePending = quotePrice.pricePending;
+  const priceLineItems = quotePrice.lineItems;
   const standardCardPrice = priceFromCatalog({
     ...formData,
     treatmentQuality: 'standard',
@@ -1178,6 +1179,19 @@ export default function HomeQuoteForm({
             {residentialBooking ? (
               <div className="pc-sticky-bar">
                 <div className="pc-sticky-total">
+                  {!catalogLoading
+                    && selectionsComplete
+                    && !pricePending
+                    && priceLineItems.length > 1 ? (
+                    <ul className="pc-price-breakup" aria-label="Price by service">
+                      {priceLineItems.map((line) => (
+                        <li key={line.pest}>
+                          <span>{line.label}</span>
+                          <span>{formatInrWhole(line.amount)}</span>
+                        </li>
+                      ))}
+                    </ul>
+                  ) : null}
                   <strong>
                     Total{' '}
                     {catalogLoading

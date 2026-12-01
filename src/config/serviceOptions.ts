@@ -70,26 +70,59 @@ export const RESIDENTIAL_PREMISE_SIZE_OPTIONS: ServiceOption[] = [
   { value: 'other', label: 'Other' },
 ];
 
-/** Home booking pest slug for cockroach / ants (only pest with Standard/Premium + AMC). */
+/** Home booking pest slug for cockroach / ants (Standard/Premium treatment UI). */
 export const COCKROACH_ANTS_PEST = 'cockroach-ants';
 /** Home booking pest slug for bed bugs (CRM 2-service package). */
 export const BEDBUGS_PEST = 'bedbugs';
+
+/**
+ * Pests with Annual (AMC) Rate Master rows for residential booking.
+ * Bed bugs / termite / wood borer stay one-time only.
+ */
+export const AMC_CAPABLE_PESTS = new Set([
+  'cockroach-ants',
+  'rodent',
+  'mosquito',
+]);
 
 /** CRM-aligned customer copy for Bed Bugs (catalog plan_type stays One Time Service). */
 export const BED_BUG_PLAN_TITLE = '2-Service Package';
 export const BED_BUG_PLAN_SUB = '1 month • 2 services • 15 days apart';
 
-export const AMC_UNAVAILABLE_LABEL = 'Not available for this service';
+export const AMC_UNAVAILABLE_LABEL =
+  'Annual plan is only for Cockroach & Ants, Rodent, and Mosquito';
 export const AMC_UNAVAILABLE_BADGE = 'Unavailable';
+
+/** Short labels for multi-service price breakup on the booking form. */
+export const PEST_BREAKDOWN_LABELS: Record<string, string> = {
+  'cockroach-ants': 'Cockroach & Ants',
+  bedbugs: 'Bed Bugs',
+  termite: 'Termite',
+  rodent: 'Rodent',
+  mosquito: 'Mosquito',
+  'wood-borer': 'Wood Borer',
+  'honey-bee': 'Honey Bee',
+  'house-fly': 'House Fly',
+  'hotel-commercial': 'Commercial',
+  other: 'General',
+};
 
 /** Standard/Premium treatment UI — only when Cockroach / Ants is in the selection. */
 export function showTreatmentQualityForPests(pestTypes: string[]): boolean {
   return pestTypes.includes(COCKROACH_ANTS_PEST);
 }
 
-/** AMC selectable only when every selected pest is Cockroach / Ants. */
+/** AMC when every selected pest has AMC rates (multi-select OK for cockroach+rodent+mosquito). */
 export function amcAvailableForPests(pestTypes: string[]): boolean {
-  return pestTypes.length > 0 && pestTypes.every((p) => p === COCKROACH_ANTS_PEST);
+  return pestTypes.length > 0 && pestTypes.every((p) => AMC_CAPABLE_PESTS.has(p));
+}
+
+export function pestBreakdownLabel(pest: string): string {
+  if (PEST_BREAKDOWN_LABELS[pest]) return PEST_BREAKDOWN_LABELS[pest];
+  return pest
+    .split('-')
+    .map((part) => part.charAt(0).toUpperCase() + part.slice(1))
+    .join(' ');
 }
 
 /**

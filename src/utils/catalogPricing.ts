@@ -3,6 +3,8 @@
  * (same rules as pest_99_customer_app booking_flow_provider + customer.catalog_match).
  */
 
+import { pestBreakdownLabel } from '@/config/serviceOptions';
+
 export type CatalogRate = {
   id: number;
   service_package: string;
@@ -353,6 +355,14 @@ export function displayListFromOffer(offerPrice: number): number {
   return list > offerPrice ? list : 0;
 }
 
+export type QuoteLineItem = {
+  pest: string;
+  label: string;
+  amount: number;
+  servicePackage: string;
+  planType: string;
+};
+
 export type QuotePriceResult = {
   /** Display-only strikethrough MRP (sale / 0.7); 0 when no priced match. */
   listPrice: number;
@@ -363,6 +373,8 @@ export type QuotePriceResult = {
   pricingRateId: number | null;
   /** Every pest's catalog row, in selection order. Booking saves the sum. */
   matchedRates: CatalogRate[];
+  /** Per-service amounts for multi-select breakup UI (same order as pestTypes). */
+  lineItems: QuoteLineItem[];
   pricePending: boolean;
   matchedRate: CatalogRate | null;
   serviceTypeLabel: string;
@@ -391,6 +403,7 @@ export function calculateCatalogQuotePrice(input: {
     discountPercent: 0,
     pricingRateId: null,
     matchedRates: [],
+    lineItems: [],
     pricePending: true,
     matchedRate: null,
     serviceTypeLabel: serviceTypeLabelForQuote(pestTypes, null, qualityHint),
@@ -421,6 +434,7 @@ export function calculateCatalogQuotePrice(input: {
   let anyMissing = false;
   let firstRate: CatalogRate | null = null;
   const matchedRates: CatalogRate[] = [];
+  const lineItems: QuoteLineItem[] = [];
   let packageTier: 'standard' | 'premium' = quality;
 
   for (const pest of pestTypes) {
@@ -440,6 +454,13 @@ export function calculateCatalogQuotePrice(input: {
       packageTier = resolved.packageTier;
     }
     matchedRates.push(rate);
+    lineItems.push({
+      pest,
+      label: pestBreakdownLabel(pest),
+      amount: Math.round(resolved.amount),
+      servicePackage: rate.service_package,
+      planType: rate.plan_type,
+    });
     total += resolved.amount;
   }
 
@@ -456,6 +477,7 @@ export function calculateCatalogQuotePrice(input: {
     discountPercent,
     pricingRateId: pricePending ? null : firstRate!.id,
     matchedRates: pricePending ? [] : matchedRates,
+    lineItems: pricePending ? [] : lineItems,
     pricePending,
     matchedRate: firstRate,
     serviceTypeLabel: serviceTypeLabelForQuote(pestTypes, firstRate, quality),

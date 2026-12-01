@@ -594,7 +594,7 @@
 /* Sticky Total + Verify & Book bar */
 .pc-sticky-bar {
   display: flex;
-  align-items: center;
+  align-items: flex-end;
   justify-content: space-between;
   gap: 12px;
   padding: 8px 2px 4px;
@@ -605,8 +605,34 @@
 .pc-sticky-total {
   display: flex;
   flex-direction: column;
-  line-height: 1.1;
+  line-height: 1.15;
   min-width: 0;
+  flex: 1 1 auto;
+}
+
+.pc-price-breakup {
+  list-style: none;
+  margin: 0 0 6px;
+  padding: 0;
+  display: flex;
+  flex-direction: column;
+  gap: 3px;
+}
+
+.pc-price-breakup li {
+  display: flex;
+  align-items: baseline;
+  justify-content: space-between;
+  gap: 10px;
+  font-size: 12px;
+  font-weight: 600;
+  color: var(--pc-slate, #4a5568);
+}
+
+.pc-price-breakup li span:last-child {
+  font-variant-numeric: tabular-nums;
+  color: var(--pc-navy);
+  white-space: nowrap;
 }
 
 .pc-sticky-total strong {
