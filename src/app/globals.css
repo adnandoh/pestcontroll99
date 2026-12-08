@@ -211,7 +211,7 @@ a.btn-outline:hover {
   color: var(--green-bright);
 }
 
-/* Green / dark CTA bands — global h/p colors override Tailwind text-white */
+/* Green / dark CTA bands — global h/p/a colors override Tailwind text-white */
 .section-cta-green,
 .section-cta-dark {
   color: var(--white);
@@ -219,6 +219,24 @@ a.btn-outline:hover {
 .section-cta-green :is(h1, h2, h3, h4, p),
 .section-cta-dark :is(h1, h2, h3, h4, p) {
   color: inherit;
+}
+
+/* Global `a { color: green }` made outline WhatsApp CTAs invisible on green bands */
+.section-cta-green a.border-white,
+.section-cta-dark a.border-white {
+  color: var(--white) !important;
+}
+.section-cta-green a.border-white:hover,
+.section-cta-dark a.border-white:hover {
+  color: var(--green-base) !important;
+}
+.section-cta-green a.bg-white,
+.section-cta-dark a.bg-white {
+  color: var(--green-base) !important;
+}
+.section-cta-green a.bg-white:hover,
+.section-cta-dark a.bg-white:hover {
+  color: var(--green-dark) !important;
 }
 
 .services-call-bar {
