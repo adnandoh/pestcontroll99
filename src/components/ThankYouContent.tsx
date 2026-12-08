@@ -40,6 +40,8 @@ export default function ThankYouContent({
   const inspectionCategory = searchParams.get('category') || '';
   const isCallback = searchParams.get('lead') === 'callback';
   const callbackPest = searchParams.get('pest') || '';
+  /** Pune Ads landing only: `/pest-control-pune/` callback → thank-you?ads=pune */
+  const isPuneAdsConversion = searchParams.get('ads') === 'pune';
   const isBooking = Boolean(bookingCode || bookingId);
   const [secondsLeft, setSecondsLeft] = useState(CALLBACK_REDIRECT_SECONDS);
 
@@ -47,14 +49,16 @@ export default function ThankYouContent({
     scrollToTopInstant();
   }, []);
 
-  // Google Ads gtag + lead conversion — thank-you routes only (inquiry + booking).
+  // Google Ads AW-17687478045 lead conversion — only Pune landing thank-you.
   useEffect(() => {
+    if (!isPuneAdsConversion) return;
     fireGoogleAdsLeadConversion({
       sendTo: conversionSendTo,
-      analyticsEventName: analyticsEventName || (isCallback ? 'services_callback_submit' : undefined),
+      analyticsEventName:
+        analyticsEventName || (isCallback ? 'pune_callback_submit' : 'pune_lead_submit'),
       eventCategory: isBooking ? 'booking' : 'lead',
     });
-  }, [conversionSendTo, analyticsEventName, isBooking, isCallback]);
+  }, [conversionSendTo, analyticsEventName, isBooking, isCallback, isPuneAdsConversion]);
 
   // Services callback form: countdown then go home (5s — enough to read + tap Book Now).
   useEffect(() => {

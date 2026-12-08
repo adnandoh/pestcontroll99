@@ -3,8 +3,7 @@ import type { ReactNode } from 'react';
 import PageMeta from '@/components/PageMeta';
 import Breadcrumb from '@/components/Breadcrumb';
 import AreaPageFAQ from '@/components/AreaPageFAQ';
-import AreaQuoteFormSection from '@/components/AreaQuoteFormSection';
-import OptimizedImage from '@/components/OptimizedImage';
+import CallbackLeadForm from '@/components/CallbackLeadForm';
 import AppImage from '@/components/AppImage';
 import {
   AREA_PAGE_SERVICES,
@@ -18,7 +17,6 @@ import {
   type ServiceArea,
 } from '@/config/areasWeServe';
 import { getAreaRichContent } from '@/config/areaPageContent';
-import { BUSINESS, whatsAppUrl } from '@/config/business';
 
 type AreaPageTemplateProps = {
   area: ServiceArea;
@@ -39,16 +37,6 @@ function Icon({ path, className = 'w-6 h-6' }: { path: ReactNode; className?: st
   );
 }
 
-const CheckIcon = (
-  <svg className="w-4 h-4" fill="currentColor" viewBox="0 0 20 20" aria-hidden="true">
-    <path
-      fillRule="evenodd"
-      d="M16.7 5.3a1 1 0 010 1.4l-7.5 7.5a1 1 0 01-1.4 0L3.3 9.7a1 1 0 011.4-1.4l3.1 3.1 6.8-6.8a1 1 0 011.4 0z"
-      clipRule="evenodd"
-    />
-  </svg>
-);
-
 /* ---------- Service → real photo + link mapping ---------- */
 type ServiceCard = { label: string; image: string; href: string; blurb: string };
 
@@ -63,14 +51,24 @@ function getServiceCard(label: string): ServiceCard {
   if (l.includes('rodent') || l.includes('rat'))
     return { label, image: '/images/rodents.webp', href: '/services/rodent-pest-control/', blurb: 'Trapping & entry-point sealing.' };
   if (l.includes('wood borer'))
-    return { label, image: '/images/Wood Borer.webp', href: '/services/wood-borer-control/', blurb: 'Protect furniture from powder-post beetles.' };
+    return { label, image: '/images/wood-borer.webp', href: '/services/wood-borer-control/', blurb: 'Protect furniture from powder-post beetles.' };
   if (l.includes('bed bug'))
-    return { label, image: '/images/BedBug.webp', href: '/services/', blurb: 'Thorough bed bug treatment & follow-up.' };
+    return { label, image: '/images/bed-bug.webp', href: '/services/bed-bug-pest-control/', blurb: 'Thorough bed bug treatment & follow-up.' };
   if (l.includes('fly'))
-    return { label, image: '/images/House Fly.webp', href: '/services/', blurb: 'Fly control for kitchens & eateries.' };
+    return { label, image: '/images/house-fly.webp', href: '/services/', blurb: 'Fly control for kitchens & eateries.' };
   if (l.includes('ant'))
-    return { label, image: '/images/Residential Pest Control.webp', href: '/services/cockroach-pest-control/', blurb: 'Targeted ant gel & barrier treatment.' };
-  return { label, image: '/images/Residential Pest Control.webp', href: '/services/', blurb: 'Safe, warranty-backed pest management.' };
+    return { label, image: '/images/ants.webp', href: '/services/cockroach-pest-control/', blurb: 'Targeted ant gel & barrier treatment.' };
+  if (l.includes('preventive') || l.includes('protection plan') || l.includes('amc') || l.includes('annual'))
+    return { label, image: '/images/preventive-protection-plans.webp', href: '/services/', blurb: 'Quarterly and annual packages to stay pest-free.' };
+  if (l.includes('general') || l.includes('management'))
+    return { label, image: '/images/general-pest-management.webp', href: '/services/', blurb: 'Customised plans to tackle multiple pests at once.' };
+  if (l.includes('commercial') || l.includes('office') || l.includes('warehouse'))
+    return { label, image: '/images/pest-control-technician-hero.webp', href: '/services/', blurb: 'Hygiene-focused treatment for offices & businesses.' };
+  if (l.includes('herbal'))
+    return { label, image: '/images/house-fly.webp', href: '/services/', blurb: 'Child- and pet-friendly herbal treatment options.' };
+  if (l.includes('residential') || l.includes('home'))
+    return { label, image: '/images/residential-pest-control.webp', href: '/services/', blurb: 'Safe, warranty-backed pest management for homes.' };
+  return { label, image: '/images/sliderpest.webp', href: '/services/', blurb: 'Safe, warranty-backed pest management.' };
 }
 
 /* ---------- Static content blocks ---------- */
@@ -125,15 +123,9 @@ export default function AreaPageTemplate({ area, contentSlug, canonicalPath }: A
   const areaPath = getAreaPath(area.slug);
 
   const heroImage = richContent?.heroImage ?? DEFAULT_HERO;
-  const heroImageAlt = richContent?.heroImageAlt ?? `Professional pest control services in ${area.name} by Pest Control 99`;
   const heroTitle = richContent?.heroTitle ?? `Pest Control Services in ${area.name}`;
-  const heroSubtitle =
-    richContent?.heroSubtitle ??
-    `Same-day, warranty-backed pest control across ${area.name} and ${area.zone}.`;
-  const phoneCta = richContent?.phoneCta ?? BUSINESS.phoneDisplay;
   const displayName = richContent?.breadcrumbLabel ?? area.name;
   const faqLabel = richContent?.faqAreaLabel ?? area.name;
-  const { ratingValue, reviewCount } = BUSINESS.aggregateRating;
 
   const serviceCards = (richContent?.servicesOffered ?? AREA_PAGE_SERVICES.map((s) => s.label)).map((label) => {
     const service = getServiceCard(label);
@@ -143,7 +135,31 @@ export default function AreaPageTemplate({ area, contentSlug, canonicalPath }: A
     };
   });
 
-  const trustBadges = ['Same-Day Service', '365-Day Warranty', 'CIB&RC-Approved', `${ratingValue}★ (${reviewCount}+ reviews)`];
+  const whyItems = richContent?.whyItems
+    ? richContent.whyItems.map((item) => ({
+        title: item.title,
+        desc: item.description,
+        icon: (
+          <Icon
+            path={
+              <path
+                strokeLinecap="round"
+                strokeLinejoin="round"
+                d="M9 12l2 2 4-4m5 2a9 9 0 11-18 0 9 9 0 0118 0z"
+              />
+            }
+          />
+        ),
+      }))
+    : WHY_CHOOSE;
+
+  const processSteps = richContent?.processSteps
+    ? richContent.processSteps.map((step) => ({
+        step: step.step,
+        title: step.title,
+        desc: step.description,
+      }))
+    : PROCESS;
 
   // Lonavala has a dedicated Ads landing at /pest-control-in-lonavala/ — avoid duplicate indexing.
   const lonavalaLandingCanonical = 'https://www.pestcontrol99.com/pest-control-in-lonavala/';
@@ -174,82 +190,38 @@ export default function AreaPageTemplate({ area, contentSlug, canonicalPath }: A
         ]}
       />
 
-      {/* ===================== HERO ===================== */}
-      <section className="relative overflow-hidden bg-gradient-to-br from-green-50 via-white to-blue-50">
-        <div className="absolute -top-24 -right-24 w-96 h-96 bg-green-200/40 rounded-full blur-3xl pointer-events-none" />
-        <div className="absolute -bottom-24 -left-24 w-96 h-96 bg-blue-200/30 rounded-full blur-3xl pointer-events-none" />
-
-        <div className="container mx-auto px-4 sm:px-6 py-12 lg:py-20 relative">
-          <div className="grid lg:grid-cols-2 gap-10 lg:gap-14 items-center">
-            {/* Copy */}
-            <div>
-              <span className="inline-flex items-center gap-2 rounded-full bg-green-100 text-green-800 px-4 py-1.5 text-sm font-semibold">
-                <span className="w-2 h-2 rounded-full bg-green-500" />
-                {richContent?.heroBadge ?? `Pest Control in ${area.name}`}
-              </span>
-
-              <h1 className="mt-5 text-3xl sm:text-4xl lg:text-5xl font-extrabold text-gray-900 leading-tight">
+      {/* ===================== HERO: callback form (unchanged) ===================== */}
+      <section className="area-callback-hero" aria-labelledby="area-callback-heading">
+        <div className={`area-callback-hero-inner${richContent?.showHeroCopy ? ' area-callback-hero-inner--with-copy' : ''}`}>
+          {richContent?.showHeroCopy ? (
+            <div className="area-callback-hero-copy">
+              {richContent.heroBadge ? (
+                <p className="area-callback-hero-eyebrow">{richContent.heroBadge}</p>
+              ) : null}
+              <h1 id="area-callback-heading" className="area-callback-hero-title">
                 {heroTitle}
               </h1>
-              <p className="mt-4 text-lg text-gray-600 leading-relaxed max-w-xl">{heroSubtitle}</p>
-
-              {/* Trust badges */}
-              <ul className="mt-6 flex flex-wrap gap-2.5">
-                {trustBadges.map((badge) => (
-                  <li
-                    key={badge}
-                    className="inline-flex items-center gap-1.5 rounded-full bg-white border border-gray-200 px-3.5 py-1.5 text-sm font-medium text-gray-700 shadow-sm"
-                  >
-                    <span className="text-green-600">{CheckIcon}</span>
-                    {badge}
-                  </li>
-                ))}
-              </ul>
-
-              {/* CTAs */}
-              <div className="mt-8 flex flex-col sm:flex-row gap-3">
-                <a
-                  href="#free-quote"
-                  className="btn btn-cta btn-quote shadow-lg shadow-green-600/20"
-                >
-                  Get a Free Quote →
-                </a>
-                <a
-                  href={`tel:${BUSINESS.phoneTel}`}
-                  className="inline-flex items-center justify-center gap-2 bg-white border-2 border-green-600 text-green-700 hover:bg-green-50 px-7 py-3.5 rounded-full font-semibold transition-colors"
-                >
-                  📞 Call {phoneCta}
-                </a>
-              </div>
+              <p className="area-callback-hero-lead">{richContent.heroSubtitle}</p>
+              {richContent.heroBullets?.length ? (
+                <ul className="area-callback-hero-ticks">
+                  {richContent.heroBullets.map((bullet) => (
+                    <li key={bullet}>{bullet}</li>
+                  ))}
+                </ul>
+              ) : null}
             </div>
-
-            {/* Image */}
-            <div className="relative">
-              <div className="rounded-3xl overflow-hidden shadow-2xl ring-1 ring-black/5">
-                <OptimizedImage
-                  src={heroImage}
-                  alt={heroImageAlt}
-                  width={1200}
-                  height={800}
-                  priority
-                  className="w-full h-full"
-                  sizes="(max-width: 1024px) 100vw, 600px"
-                />
-              </div>
-              <div className="absolute -bottom-5 left-5 sm:left-8 bg-white rounded-2xl shadow-xl px-5 py-3 flex items-center gap-3">
-                <div className="flex flex-col">
-                  <span className="text-2xl font-extrabold text-green-600 leading-none">{ratingValue}★</span>
-                  <span className="text-xs text-gray-500">{reviewCount}+ reviews</span>
-                </div>
-                <div className="w-px h-9 bg-gray-200" />
-                <div className="text-sm font-semibold text-gray-800 leading-tight">
-                  Same-day
-                  <br />
-                  service
-                </div>
-              </div>
-            </div>
-          </div>
+          ) : (
+            <h1 id="area-callback-heading" className="sr-only">
+              {heroTitle}
+            </h1>
+          )}
+          <CallbackLeadForm
+            formId="free-quote"
+            defaultCity={area.name}
+            leadSource={`Area Page | ${areaPath} | Callback`}
+            pageLabel={`${area.name} area page`}
+            adsConversionSource={area.slug === 'pune' ? 'pune' : undefined}
+          />
         </div>
       </section>
 
@@ -300,14 +272,14 @@ export default function AreaPageTemplate({ area, contentSlug, canonicalPath }: A
                 to={service.href}
                 className="group bg-white rounded-2xl overflow-hidden border border-gray-100 shadow-sm hover:shadow-xl hover:border-green-300 hover:-translate-y-1 transition-all"
               >
-                <div className="relative h-44 overflow-hidden bg-gray-100">
+                <div className="relative h-44 overflow-hidden bg-slate-900">
                   <AppImage
                     src={service.image}
                     alt={`${service.label} in ${area.name} — Pest Control 99`}
                     fill
                     className="object-cover group-hover:scale-105 transition-transform duration-500"
                   />
-                  <div className="absolute inset-0 bg-gradient-to-t from-black/40 via-black/0 to-transparent" />
+                  <div className="absolute inset-0 bg-gradient-to-t from-black/45 via-black/0 to-transparent pointer-events-none" />
                   <h3 className="absolute bottom-3 left-4 right-4 text-white text-lg font-bold drop-shadow">
                     {service.label}
                   </h3>
@@ -321,18 +293,100 @@ export default function AreaPageTemplate({ area, contentSlug, canonicalPath }: A
               </Link>
             ))}
           </div>
+          {richContent?.servicesCtaLabel ? (
+            <div className="mt-10 text-center">
+              <a
+                href={richContent.servicesCtaHref ?? '#free-quote'}
+                className="inline-flex items-center justify-center gap-2 bg-green-600 hover:bg-green-700 text-white px-7 py-3.5 rounded-full font-semibold shadow-lg shadow-green-600/20 transition-colors"
+              >
+                {richContent.servicesCtaLabel}
+              </a>
+            </div>
+          ) : null}
         </div>
       </section>
+
+      {/* ===================== AREA ZONES (ads landings) ===================== */}
+      {richContent?.areaZones?.length ? (
+        <section className="py-12 sm:py-16" aria-labelledby="area-zones-heading">
+          <div className="container mx-auto px-4 sm:px-6 max-w-5xl">
+            <div className="text-center max-w-3xl mx-auto mb-10">
+              <h2 id="area-zones-heading" className="text-2xl sm:text-3xl font-bold text-gray-900">
+                {richContent.areaZonesHeading ?? `Pest Control Across ${area.name}`}
+              </h2>
+              {richContent.areaZonesIntro ? (
+                <p className="mt-3 text-gray-600 leading-relaxed">{richContent.areaZonesIntro}</p>
+              ) : null}
+            </div>
+            <div className="grid grid-cols-1 sm:grid-cols-2 lg:grid-cols-3 gap-5">
+              {richContent.areaZones.map((group) => (
+                <div key={group.zone} className="bg-white rounded-2xl border border-gray-100 shadow-sm p-5">
+                  <h3 className="text-lg font-bold text-gray-900 mb-3">{group.zone}</h3>
+                  <ul className="flex flex-wrap gap-2">
+                    {group.localities.map((locality) => (
+                      <li
+                        key={locality}
+                        className="inline-flex rounded-full border border-gray-200 bg-gray-50 px-3 py-1 text-sm font-medium text-gray-700"
+                      >
+                        {locality}
+                      </li>
+                    ))}
+                  </ul>
+                </div>
+              ))}
+            </div>
+            {richContent.areaZonesNote ? (
+              <p className="mt-8 text-center text-sm text-gray-600 max-w-2xl mx-auto">{richContent.areaZonesNote}</p>
+            ) : null}
+          </div>
+        </section>
+      ) : null}
+
+      {/* ===================== PROPERTY TYPES ===================== */}
+      {richContent?.propertyTypes?.length ? (
+        <section className="py-12 sm:py-16 bg-gray-50" aria-labelledby="area-property-heading">
+          <div className="container mx-auto px-4 sm:px-6 max-w-5xl">
+            <div className="text-center max-w-3xl mx-auto mb-10">
+              <h2 id="area-property-heading" className="text-2xl sm:text-3xl font-bold text-gray-900">
+                {richContent.propertyTypesHeading ?? `Pest Control for Homes, Societies and Businesses`}
+              </h2>
+            </div>
+            <div className="grid grid-cols-1 sm:grid-cols-2 lg:grid-cols-3 gap-5">
+              {richContent.propertyTypes.map((item) => (
+                <div key={item.title} className="bg-white rounded-2xl border border-gray-100 shadow-sm p-6">
+                  <h3 className="text-lg font-bold text-gray-900">{item.title}</h3>
+                  <p className="mt-2 text-sm text-gray-600 leading-relaxed">{item.description}</p>
+                </div>
+              ))}
+            </div>
+            {richContent.propertyTypesCtaLabel ? (
+              <div className="mt-10 text-center">
+                <a
+                  href={richContent.propertyTypesCtaHref ?? '#free-quote'}
+                  className="inline-flex items-center justify-center gap-2 border-2 border-green-600 text-green-700 hover:bg-green-50 px-7 py-3.5 rounded-full font-semibold transition-colors"
+                >
+                  {richContent.propertyTypesCtaLabel}
+                </a>
+              </div>
+            ) : null}
+          </div>
+        </section>
+      ) : null}
 
       {/* ===================== WHY CHOOSE US ===================== */}
       <section className="py-12 sm:py-16">
         <div className="container mx-auto px-4 sm:px-6">
           <div className="text-center max-w-2xl mx-auto mb-10">
-            <h2 className="text-2xl sm:text-3xl font-bold text-gray-900">Why Choose Pest Control 99 in {area.name}</h2>
-            <p className="mt-3 text-gray-600">A local team you can trust, backed by warranty and safe, approved treatments.</p>
+            <h2 className="text-2xl sm:text-3xl font-bold text-gray-900">
+              {richContent?.whyHeading ?? `Why Choose Pest Control 99 in ${area.name}`}
+            </h2>
+            <p className="mt-3 text-gray-600">
+              {richContent?.whySubheading ??
+                'A local team you can trust, backed by warranty and safe, approved treatments.'}
+            </p>
           </div>
           <div className="grid grid-cols-1 sm:grid-cols-2 lg:grid-cols-3 gap-5 max-w-5xl mx-auto">
-            {WHY_CHOOSE.map((item) => (
+            {whyItems.map((item) => (
               <div key={item.title} className="bg-white rounded-2xl p-6 border border-gray-100 shadow-sm">
                 <div className="w-12 h-12 rounded-xl bg-green-600/10 text-green-700 flex items-center justify-center mb-4">
                   {item.icon}
@@ -342,6 +396,12 @@ export default function AreaPageTemplate({ area, contentSlug, canonicalPath }: A
               </div>
             ))}
           </div>
+          {richContent?.officeDetail ? (
+            <p className="mt-10 text-center text-sm text-gray-600 max-w-3xl mx-auto leading-relaxed">
+              <span className="font-semibold text-gray-800">Pune office: </span>
+              {richContent.officeDetail}
+            </p>
+          ) : null}
         </div>
       </section>
 
@@ -349,11 +409,20 @@ export default function AreaPageTemplate({ area, contentSlug, canonicalPath }: A
       <section className="py-12 sm:py-16 bg-gradient-to-br from-green-50 via-white to-blue-50">
         <div className="container mx-auto px-4 sm:px-6">
           <div className="text-center max-w-2xl mx-auto mb-10">
-            <h2 className="text-2xl sm:text-3xl font-bold text-gray-900">How Our Service Works</h2>
-            <p className="mt-3 text-gray-600">A simple, proven 4-step process from booking to lasting protection.</p>
+            <h2 className="text-2xl sm:text-3xl font-bold text-gray-900">
+              {richContent?.processHeading ?? 'How Our Service Works'}
+            </h2>
+            <p className="mt-3 text-gray-600">
+              {richContent?.processSubheading ??
+                'A simple, proven 4-step process from booking to lasting protection.'}
+            </p>
           </div>
-          <div className="grid grid-cols-1 sm:grid-cols-2 lg:grid-cols-4 gap-6 max-w-5xl mx-auto">
-            {PROCESS.map((p) => (
+          <div
+            className={`grid grid-cols-1 sm:grid-cols-2 gap-6 max-w-5xl mx-auto ${
+              processSteps.length > 4 ? 'lg:grid-cols-5' : 'lg:grid-cols-4'
+            }`}
+          >
+            {processSteps.map((p) => (
               <div key={p.step} className="relative bg-white rounded-2xl p-6 border border-gray-100 shadow-sm text-center">
                 <div className="w-12 h-12 mx-auto rounded-full bg-green-600 text-white flex items-center justify-center text-lg font-bold mb-4">
                   {p.step}
@@ -363,11 +432,21 @@ export default function AreaPageTemplate({ area, contentSlug, canonicalPath }: A
               </div>
             ))}
           </div>
+          {richContent?.processCtaLabel ? (
+            <div className="mt-10 text-center">
+              <a
+                href="#free-quote"
+                className="inline-flex items-center justify-center gap-2 bg-green-600 hover:bg-green-700 text-white px-7 py-3.5 rounded-full font-semibold shadow-lg shadow-green-600/20 transition-colors"
+              >
+                {richContent.processCtaLabel}
+              </a>
+            </div>
+          ) : null}
         </div>
       </section>
 
       {/* ===================== RICH COMMITMENT (rich pages only) ===================== */}
-      {richContent && (
+      {richContent && !richContent.finalCtaHeading && (
         <section className="py-12 sm:py-16">
           <div className="container mx-auto px-4 sm:px-6 max-w-3xl space-y-5 text-gray-700 text-base sm:text-lg leading-relaxed">
             <p>{richContent.commitmentParagraph}</p>
@@ -376,19 +455,11 @@ export default function AreaPageTemplate({ area, contentSlug, canonicalPath }: A
         </section>
       )}
 
-      {/* ===================== QUOTE FORM ===================== */}
-      <AreaQuoteFormSection
-        areaName={area.name}
-        areaPath={areaPath}
-        sectionId="free-quote"
-        className="py-14 sm:py-20 bg-gray-50 border-y border-gray-100"
-      />
-
       {/* ===================== FAQ ===================== */}
       <AreaPageFAQ areaName={faqLabel} items={faqItems} />
 
       {/* ===================== NEARBY AREAS ===================== */}
-      {nearbyAreas.length > 0 && (
+      {!richContent?.areaZones?.length && nearbyAreas.length > 0 && (
         <section className="py-12 sm:py-16 border-t border-gray-100">
           <div className="container mx-auto px-4 sm:px-6 max-w-4xl text-center">
             <h2 className="text-xl sm:text-2xl font-bold text-gray-900 mb-6">Also Serving Nearby Areas</h2>
@@ -407,35 +478,19 @@ export default function AreaPageTemplate({ area, contentSlug, canonicalPath }: A
         </section>
       )}
 
-      {/* ===================== FINAL CTA ===================== */}
-      <section className="section-cta-green bg-gradient-to-br from-green-600 to-green-700 text-white">
-        <div className="container mx-auto px-4 sm:px-6 py-14 sm:py-16 text-center max-w-3xl">
-          <h2 className="text-2xl sm:text-3xl lg:text-4xl font-extrabold">Get Rid of Pests in {area.name} Today</h2>
-          <p className="mt-4 text-lg text-green-50/90">
-            Same-day service, safe treatments and warranty-backed results. Book your free inspection now.
-          </p>
-          <div className="mt-8 flex flex-col sm:flex-row gap-3 justify-center">
-            <a
-              href="#free-quote"
-              className="inline-flex items-center justify-center gap-2 bg-white text-green-700 px-7 py-3.5 rounded-full font-semibold shadow-lg hover:bg-gray-100 transition-colors"
-            >
-              Get a Free Quote →
-            </a>
-            <a
-              href={`tel:${BUSINESS.phoneTel}`}
-              className="inline-flex items-center justify-center gap-2 border-2 border-white text-white px-7 py-3.5 rounded-full font-semibold hover:bg-white hover:text-green-700 transition-colors"
-            >
-              📞 Call {phoneCta}
-            </a>
-            <a
-              href={whatsAppUrl(`Hi, I need pest control in ${area.name}.`)}
-              target="_blank"
-              rel="noopener noreferrer"
-              className="inline-flex items-center justify-center gap-2 bg-[#25D366] text-white px-7 py-3.5 rounded-full font-semibold hover:brightness-105 transition-all"
-            >
-              💬 WhatsApp Us
-            </a>
-          </div>
+      {/* ===================== FINAL CTA: callback form only ===================== */}
+      <section className="area-callback-hero area-callback-hero--footer" aria-label={`Book pest control in ${area.name}`}>
+        <div className="area-callback-hero-inner">
+          <CallbackLeadForm
+            formId="final-callback"
+            defaultCity={area.name}
+            leadSource={`Area Page | ${areaPath} | Footer Callback`}
+            pageLabel={`${area.name} area page footer`}
+            adsConversionSource={area.slug === 'pune' ? 'pune' : undefined}
+          />
+          {richContent?.officeDetail ? (
+            <p className="area-callback-office-note">{richContent.officeDetail}</p>
+          ) : null}
         </div>
       </section>
     </div>

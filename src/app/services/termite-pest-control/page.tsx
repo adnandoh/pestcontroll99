@@ -4,6 +4,7 @@ import Breadcrumb from '@/components/Breadcrumb';
 import PageMeta from '@/components/PageMeta';
 import ServiceAreaLinks from '@/components/ServiceAreaLinks';
 import ServiceReviewsSection from '@/components/ServiceReviewsSection';
+import { BUSINESS } from '@/config/business';
 
 export default function TermitePestControlPage() {
   // Structured data for SEO
@@ -87,7 +88,9 @@ export default function TermitePestControlPage() {
               <div className="flex items-center space-x-6 text-sm text-gray-600">
                 <div className="flex items-center">
                   <span className="text-yellow-400 mr-1">★</span>
-                  <span>4.8★ reviews</span>
+                  <span>
+                    {BUSINESS.aggregateRating.ratingValue}★ · {BUSINESS.aggregateRating.reviewCount}+ reviews
+                  </span>
                 </div>
                 <div className="flex items-center">
                   <span className="text-green-600 mr-1">✓</span>

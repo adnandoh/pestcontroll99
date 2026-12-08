@@ -621,9 +621,20 @@ const SERVICES_CALLBACK_PEST_LABELS: Record<string, string> = {
   'Wood borer': 'Wood Borer Control',
 };
 
-function buildServicesCallbackInquiry(input: { phone: string; pest: string }) {
+export type CallbackLeadInput = {
+  phone: string;
+  pest: string;
+  city?: string;
+  leadSource?: string;
+  pageLabel?: string;
+};
+
+function buildServicesCallbackInquiry(input: CallbackLeadInput) {
   const cleanPhone = String(input.phone || '').replace(/\D/g, '');
   const pest = String(input.pest || '').trim() || 'General';
+  const city = String(input.city || 'Mumbai').trim() || 'Mumbai';
+  const leadSource = input.leadSource || 'Services Callback Form';
+  const pageLabel = input.pageLabel || 'Services page';
   const serviceInterest =
     SERVICES_CALLBACK_PEST_LABELS[pest] || `${pest} Control`;
   const utm = readUtmParams();
@@ -633,14 +644,15 @@ function buildServicesCallbackInquiry(input: { phone: string; pest: string }) {
   return {
     name: 'Website Callback',
     mobile: cleanPhone,
-    city: 'Mumbai',
+    city,
+    state: 'Maharashtra',
     service_interest: serviceInterest,
-    message: `Free call-back request from Services page. Pest: ${pest}. Phone: +91 ${cleanPhone}.`,
+    message: `Free call-back request from ${pageLabel}. Pest: ${pest}. Phone: +91 ${cleanPhone}. City: ${city}.`,
     pest_problems: pest.toLowerCase(),
     premise_type: 'residential',
     is_inspection_required: false,
     service_frequency: 'one-time',
-    remark: 'Lead source: Services Callback Form',
+    remark: `Lead source: ${leadSource}`,
     booking_session_id: getBookingSessionId(),
     page_url: pageUrl,
     ...utm,
@@ -652,10 +664,9 @@ function buildServicesCallbackInquiry(input: { phone: string; pest: string }) {
  * Fires as soon as mobile is a valid 10-digit number so CRM captures the lead
  * even if the customer never taps “Get My Free Call Back”.
  */
-export async function silentUpsertServicesCallback(input: {
-  phone: string;
-  pest: string;
-}): Promise<{ ok: true; inquiryId: number } | { ok: false }> {
+export async function silentUpsertServicesCallback(
+  input: CallbackLeadInput,
+): Promise<{ ok: true; inquiryId: number } | { ok: false }> {
   try {
     const cleanPhone = String(input.phone || '').replace(/\D/g, '');
     if (cleanPhone.length !== 10) {
@@ -663,8 +674,8 @@ export async function silentUpsertServicesCallback(input: {
     }
 
     const inquiryData = buildServicesCallbackInquiry({
+      ...input,
       phone: cleanPhone,
-      pest: input.pest,
     });
     const result = await crmApi.upsertWebsiteInquiry(inquiryData);
     if (result.success && result.data?.id) {
@@ -680,18 +691,17 @@ export async function silentUpsertServicesCallback(input: {
 /**
  * Services-page “Get My Free Call Back” — creates/updates a Website Inquiry in CRM.
  */
-export async function submitServicesCallbackForm(input: {
-  phone: string;
-  pest: string;
-}): Promise<{ ok: true; inquiryId?: number } | { ok: false; error: string }> {
+export async function submitServicesCallbackForm(
+  input: CallbackLeadInput,
+): Promise<{ ok: true; inquiryId?: number } | { ok: false; error: string }> {
   const cleanPhone = String(input.phone || '').replace(/\D/g, '');
   if (cleanPhone.length !== 10) {
     return { ok: false, error: 'Please enter a 10-digit mobile number.' };
   }
 
   const inquiryData = buildServicesCallbackInquiry({
+    ...input,
     phone: cleanPhone,
-    pest: input.pest,
   });
 
   const validation = crmApi.validateInquiryData(inquiryData);

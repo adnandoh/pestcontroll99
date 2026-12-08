@@ -211,11 +211,12 @@ export function getAreaLocalBusinessSchema(area: ServiceArea) {
 export const AREA_PAGE_SERVICES = [
   { label: 'Cockroach Control', href: '/services/cockroach-pest-control/' },
   { label: 'Termite Control', href: '/services/termite-pest-control/' },
-  { label: 'Bed Bug Treatment', href: '/services/' },
+  { label: 'Bed Bug Treatment', href: '/services/bed-bug-pest-control/' },
   { label: 'Rodent Control', href: '/services/rodent-pest-control/' },
   { label: 'Mosquito Control', href: '/services/mosquito-pest-control/' },
   { label: 'Ant Control', href: '/services/cockroach-pest-control/' },
   { label: 'General Pest Control', href: '/services/' },
+  { label: 'Preventive Protection Plans', href: '/services/' },
 ] as const;
 
 export function getAreaFaqItems(areaName: string) {

@@ -1,6 +1,4 @@
-import { Suspense } from 'react';
-import ClientOnly from '@/components/ClientOnly';
-import HomeInquiryForm from '@/components/HomeInquiryForm';
+import CallbackLeadForm from '@/components/CallbackLeadForm';
 
 type AreaQuoteFormSectionProps = {
   areaName: string;
@@ -9,34 +7,23 @@ type AreaQuoteFormSectionProps = {
   className?: string;
 };
 
+/** Legacy wrapper — area pages now use the hero CallbackLeadForm. */
 export default function AreaQuoteFormSection({
   areaName,
   areaPath,
   sectionId = 'free-quote',
-  className = 'py-6 sm:py-8 bg-gradient-to-br from-gray-50 to-gray-100',
+  className = 'area-callback-hero',
 }: AreaQuoteFormSectionProps) {
   return (
-    <ClientOnly
-      fallback={
-        <section className={className}>
-          <div className="container mx-auto px-4">
-            <div className="animate-pulse max-w-2xl mx-auto h-64 bg-gray-200 rounded-2xl" />
-          </div>
-        </section>
-      }
-    >
-      <section id={sectionId} className={className}>
-        <Suspense fallback={null}>
-          <HomeInquiryForm
-            compact
-            leadSource={`Area Page | ${areaPath} | Organic`}
-            defaultCity={areaName}
-            defaultState="Maharashtra"
-            formTitle={`Get Your Free Quote in ${areaName}`}
-            formSubtitle={`Tell us about your pest problem in ${areaName} — we respond the same day with an accurate quote.`}
-          />
-        </Suspense>
-      </section>
-    </ClientOnly>
+    <section id={sectionId} className={className}>
+      <div className="area-callback-hero-inner">
+        <CallbackLeadForm
+          formId={sectionId}
+          defaultCity={areaName}
+          leadSource={`Area Page | ${areaPath} | Callback`}
+          pageLabel={`${areaName} area page`}
+        />
+      </div>
+    </section>
   );
 }

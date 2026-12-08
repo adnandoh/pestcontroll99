@@ -33,8 +33,8 @@ export const BUSINESS = {
     'Written service warranty',
   ],
   aggregateRating: {
-    ratingValue: '4.8',
-    reviewCount: '50',
+    ratingValue: '4.9',
+    reviewCount: '183',
   },
 } as const;
 
