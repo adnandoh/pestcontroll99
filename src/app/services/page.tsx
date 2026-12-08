@@ -10,11 +10,12 @@ import {
 import { rotateBookingSession } from '@/utils/bookingSession';
 import './servicesLanding.css';
 
+/** CRM Cockroach Standard + Bed Bugs + Termite Spot (excl GST), one-time. */
 const PRICING_ROWS = [
-  { size: '1RK / 1BHK', cockroach: 1000, bedBugs: 2000, termite: 2000 },
-  { size: '2BHK', cockroach: 1500, bedBugs: 3000, termite: 3000 },
-  { size: '3BHK', cockroach: 1800, bedBugs: 3500, termite: 3500 },
-  { size: '4BHK / Villa', cockroach: 2000, bedBugs: 4000, termite: 4000 },
+  { size: '1RK / 1BHK', cockroach: 1000, bedBugs: 2000, termite: 2500 },
+  { size: '2BHK', cockroach: 1600, bedBugs: 3000, termite: 3200 },
+  { size: '3BHK', cockroach: 1900, bedBugs: 3500, termite: 3800 },
+  { size: '4BHK / Villa', cockroach: 2300, bedBugs: 4000, termite: 4200 },
 ] as const;
 
 const SERVICES = [
@@ -38,7 +39,7 @@ const SERVICES = [
     icon: '🐜',
     title: 'Termite Control',
     description: 'Pre- and post-construction anti-termite treatment for homes and offices.',
-    fromPrice: 2000,
+    fromPrice: 2500,
     href: '/services/termite-pest-control/',
   },
   {
@@ -176,7 +177,7 @@ const REVIEWS = [
 const FAQS = [
   {
     q: 'How much does pest control cost in Mumbai?',
-    a: 'Pest control in Mumbai starts from ₹1,000 for a 1RK cockroach treatment (brochure starting rate, excl. GST). The final price depends on the pest, home size and treatment type. You see the exact price before we start, with no hidden charges.',
+    a: 'Pest control in Mumbai starts from ₹1,000 for a 1RK Cockroach Standard treatment (excl. GST). The final price depends on the pest, home size and treatment type. You see the exact price before we start, with no hidden charges.',
   },
   {
     q: 'Is pest control safe for kids and pets?',

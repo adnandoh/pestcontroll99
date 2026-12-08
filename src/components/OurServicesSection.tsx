@@ -39,7 +39,7 @@ const OFFER_SERVICES: OfferService[] = [
     href: '/services/termite-pest-control',
     image: '/images/home-offer/offer-termite.webp',
     alt: 'Termites on wood — pest control service',
-    fromPrice: 2000,
+    fromPrice: 2500,
   },
   {
     id: 'rodent',

@@ -1,14 +1,15 @@
 /**
- * Starting residential prices from the Mumbai brochure rate card.
- * Premium gel uses the same +15% booking uplift as the live form
- * (`tierAmount` in catalogPricing) on the brochure standard base.
+ * Starting residential one-time prices from live CRM catalog
+ * (GET /api/customer/catalog/?city=Mumbai) — same excl-GST amounts the
+ * booking form uses for Cockroach Standard / Cockroach Premium,
+ * Bed Bugs, and Termite Spot Treatment.
  */
 const PRICING_ROWS = [
-  { size: '1RK', standard: 1000, premium: 1150, bedBugs: 2000, termite: 2000 },
-  { size: '1BHK', standard: 1200, premium: 1380, bedBugs: 2500, termite: 2500 },
-  { size: '2BHK', standard: 1500, premium: 1725, bedBugs: 3000, termite: 3000 },
-  { size: '3BHK', standard: 1800, premium: 2070, bedBugs: 3500, termite: 3500 },
-  { size: '4BHK', standard: 2000, premium: 2300, bedBugs: 4000, termite: 4000 },
+  { size: '1RK', standard: 1000, premium: 2000, bedBugs: 2000, termite: 2500 },
+  { size: '1BHK', standard: 1250, premium: 2500, bedBugs: 2500, termite: 2700 },
+  { size: '2BHK', standard: 1600, premium: 3000, bedBugs: 3000, termite: 3200 },
+  { size: '3BHK', standard: 1900, premium: 3500, bedBugs: 3500, termite: 3800 },
+  { size: '4BHK', standard: 2300, premium: 4000, bedBugs: 4000, termite: 4200 },
 ] as const;
 
 function formatInr(amount: number): string {

@@ -4,7 +4,7 @@ const HOME_FAQS = [
   {
     question: 'How much does pest control cost in Mumbai?',
     answer:
-      'Pest control in Mumbai starts from ₹1,000 for a 1RK cockroach treatment (brochure starting rate, excl. GST). Your exact price depends on pest type, home size and treatment quality, and appears instantly in the booking form before you book.',
+      'Pest control in Mumbai starts from ₹1,000 for a 1RK Cockroach Standard treatment (excl. GST). Premium gel, bed bugs and termite start higher by home size. Your exact price appears instantly in the booking form before you book.',
   },
   {
     question: 'Is pest control safe for kids and pets?',
