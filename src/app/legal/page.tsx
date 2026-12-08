@@ -42,7 +42,7 @@ export default function LegalPage() {
                 <div>
                   <h3 className="text-lg font-semibold text-gray-900 mb-3">2. Service Description</h3>
                   <p>
-                    <span className="font-bold">{BUSINESS.legalName}</span> ({BUSINESS.brandName}) provides professional pest control services including but not limited to cockroach control, termite treatment, rodent control, mosquito control, wood borer control, and honey bee removal services in Mumbai and surrounding areas.
+                    <span className="font-bold">{BUSINESS.legalName}</span> ({BUSINESS.brandName}) provides professional pest control services including but not limited to cockroach control, termite treatment, rodent control, mosquito control, bed bug treatment, and wood borer control services in Mumbai and surrounding areas.
                   </p>
                 </div>
 

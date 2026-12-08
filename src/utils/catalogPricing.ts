@@ -41,7 +41,6 @@ export const PEST_MATCH_KEYS: Record<string, string[]> = {
   termite: ['termite'],
   rodent: ['rodent', 'rat'],
   bedbugs: ['bed bug', 'bedbug', 'bed bugs'],
-  'honey-bee': ['bee', 'wasp'],
   'wood-borer': ['wood borer', 'woodborer', 'borer'],
   // Prefer multi-word fly phrases; bare "fly" still used but addons are excluded below.
   'house-fly': ['house fly', 'housefly', 'fly control', 'flies', 'fly'],
@@ -92,7 +91,6 @@ export const PEST_SERVICE_LABELS: Record<string, string> = {
   termite: 'Termite Control',
   rodent: 'Rodent / Rat Control',
   bedbugs: 'Bed Bug Control',
-  'honey-bee': 'Honey Bee / Wasp Removal',
   'wood-borer': 'Wood Borer',
   'house-fly': 'Fly Control',
   'hotel-commercial': 'General Pest Control',

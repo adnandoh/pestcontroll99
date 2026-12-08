@@ -385,7 +385,7 @@ export default function AboutPage() {
                 'Termite protection',
                 'Mosquito treatment',
                 'Rodent proofing',
-                'Bee removal',
+                'Bed bug treatment',
                 'Wood borer',
               ].map((service) => (
                 <span

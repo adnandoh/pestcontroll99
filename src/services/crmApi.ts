@@ -387,7 +387,6 @@ class CRMApiService {
       rodent: '🐭 Rodents',
       spiders: '🕷️ Spiders',
       wasps: '🐝 Wasps/Bees',
-      honeybee: '🐝 Honey Bee',
       'bed-bugs': '🛏️ Bed Bugs',
       bedbugs: '🛏️ Bed Bugs',
       fleas: '🦟 Fleas',

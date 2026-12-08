@@ -1,83 +1,140 @@
-import { Link, useNavigate } from 'react-router-dom';
-import { FEATURED_PEST_SERVICES, HOME_PEST_SERVICES } from '@/config/homeServices';
+import { Link } from 'react-router-dom';
+import { BUSINESS, whatsAppUrl } from '@/config/business';
 
-const SECTION_TITLE = "We've Seen Every Pest. We've Fixed Every Problem.";
-const SECTION_SUBTITLE =
-  'Select your pest and get the right treatment today.';
+type OfferService = {
+  id: string;
+  title: string;
+  description: string;
+  href: string;
+  image: string;
+  alt: string;
+  /** Lowest published brochure rate; omit when not listed. */
+  fromPrice?: number;
+};
 
-function PestCard({ service }: { service: (typeof HOME_PEST_SERVICES)[number] }) {
-  return (
-    <Link to={service.href} className="pest-card-link">
-      <div className="pest-card">
-        <img src={service.image} alt={service.alt} loading="lazy" decoding="async" />
-      </div>
-      <span className="pest-card-label">{service.cardLabel}</span>
-    </Link>
-  );
+/** Starting prices from Mumbai brochure rate card (excl. GST). */
+const OFFER_SERVICES: OfferService[] = [
+  {
+    id: 'cockroach',
+    title: 'Cockroach & Ant Control',
+    description: 'Gel and spray treatment for kitchens, bathrooms and drains.',
+    href: '/services/cockroach-pest-control',
+    image: '/images/home-offer/offer-cockroach.webp',
+    alt: 'Cockroach and ants — pest control service',
+    fromPrice: 1000,
+  },
+  {
+    id: 'bedbug',
+    title: 'Bed Bug Control',
+    description: 'Mattress, sofa and crack-and-crevice treatment.',
+    href: '/services/bed-bug-pest-control',
+    image: '/images/home-offer/offer-bedbug.webp',
+    alt: 'Bed bugs — pest control service',
+    fromPrice: 2000,
+  },
+  {
+    id: 'termite',
+    title: 'Termite Control',
+    description: 'Pre- and post-construction anti-termite treatment.',
+    href: '/services/termite-pest-control',
+    image: '/images/home-offer/offer-termite.webp',
+    alt: 'Termites on wood — pest control service',
+    fromPrice: 2000,
+  },
+  {
+    id: 'rodent',
+    title: 'Rodent Control',
+    description: 'Proofing, trapping and baiting for homes and offices.',
+    href: '/services/rodent-pest-control',
+    image: '/images/home-offer/offer-rodent.webp',
+    alt: 'Rodent — pest control service',
+    fromPrice: 1000,
+  },
+  {
+    id: 'mosquito',
+    title: 'Mosquito Control',
+    description: 'Fogging and larvicide for homes, societies and sites.',
+    href: '/services/mosquito-pest-control',
+    image: '/images/home-offer/offer-mosquito.webp',
+    alt: 'Mosquito — pest control service',
+    fromPrice: 800,
+  },
+  {
+    id: 'woodborer',
+    title: 'Wood Borer Control',
+    description: 'Furniture, doors and wood-structure treatment.',
+    href: '/services/wood-borer-control',
+    image: '/images/home-offer/offer-woodborer.webp',
+    alt: 'Wood borer beetle — pest control service',
+    fromPrice: 1500,
+  },
+];
+
+function formatFromPrice(amount: number): string {
+  return `From ₹${amount.toLocaleString('en-IN')}`;
 }
 
+const WA_PHOTO_MESSAGE = `Hello ${BUSINESS.brandName}, I can share a photo of the pest — please help identify it and suggest the right treatment.`;
+
 export default function OurServicesSection() {
-  const navigate = useNavigate();
-
   return (
-    <section
-      className="w-full border-y border-[#d8e2f0] bg-[#e8eef7]"
-      aria-labelledby="our-services-heading"
-    >
-      <div className="mx-auto w-full max-w-[1480px] px-3 sm:px-5 lg:px-8 xl:px-10">
-        <div className="pest-section-wrapper">
-          <div className="pest-section-copy">
-            <h2
-              id="our-services-heading"
-              className="text-[1.65rem] font-bold leading-snug sm:text-3xl lg:text-[2rem]"
-            >
-              {SECTION_TITLE}
-            </h2>
-            <p className="mt-3 text-sm leading-relaxed sm:mt-4 sm:text-base lg:text-lg">
-              {SECTION_SUBTITLE}
+    <section className="home-offer" aria-labelledby="home-offer-heading">
+      <div className="home-offer-inner">
+        <header className="home-offer-header">
+          <h2 id="home-offer-heading" className="home-offer-title">
+            Pest Control Services We Offer
+          </h2>
+          <p className="home-offer-sub">
+            Pick your pest to see the treatment, safety information and pricing.
+          </p>
+        </header>
+
+        <div className="home-offer-grid">
+          {OFFER_SERVICES.map((service) => (
+            <article key={service.id} className="home-offer-card">
+              <Link to={service.href} className="home-offer-media" tabIndex={-1} aria-hidden="true">
+                <img
+                  src={service.image}
+                  alt={service.alt}
+                  loading="lazy"
+                  decoding="async"
+                  width={480}
+                  height={300}
+                />
+              </Link>
+              <div className="home-offer-body">
+                <h3 className="home-offer-card-title">
+                  <Link to={service.href}>{service.title}</Link>
+                </h3>
+                <p className="home-offer-card-desc">{service.description}</p>
+                <div className="home-offer-meta">
+                  <span className="home-offer-price">
+                    {service.fromPrice != null
+                      ? formatFromPrice(service.fromPrice)
+                      : 'Get quote'}
+                  </span>
+                  <Link to={service.href} className="home-offer-view">
+                    View service <span aria-hidden="true">→</span>
+                  </Link>
+                </div>
+              </div>
+            </article>
+          ))}
+
+          <aside className="home-offer-cta" aria-label="WhatsApp pest identification">
+            <p className="home-offer-cta-text">
+              Not sure what you&apos;re dealing with? Send a photo on WhatsApp and
+              we&apos;ll identify the pest and suggest the right treatment.
             </p>
-
-            <div className="pest-dropdown-wrap">
-              <label htmlFor="pest-select" className="sr-only">
-                Select a pest
-              </label>
-              <select
-                id="pest-select"
-                className="pest-dropdown"
-                defaultValue=""
-                onChange={(e) => {
-                  const href = e.target.value;
-                  if (href) navigate(href);
-                }}
-              >
-                <option value="" disabled>
-                  Click here to select a pest
-                </option>
-                {HOME_PEST_SERVICES.map((service) => (
-                  <option key={service.id} value={service.href}>
-                    {service.name}
-                  </option>
-                ))}
-              </select>
-              <svg
-                className="pest-dropdown-chevron"
-                fill="none"
-                stroke="currentColor"
-                viewBox="0 0 24 24"
-                aria-hidden="true"
-              >
-                <path strokeLinecap="round" strokeLinejoin="round" strokeWidth={2} d="M19 9l-7 7-7-7" />
-              </svg>
-            </div>
-          </div>
-
-          <div className="pest-section-grid-wrap">
-            <div className="pest-grid">
-              {FEATURED_PEST_SERVICES.map((service) => (
-                <PestCard key={service.id} service={service} />
-              ))}
-            </div>
-          </div>
+            <a
+              className="home-offer-cta-btn"
+              href={whatsAppUrl(WA_PHOTO_MESSAGE)}
+              target="_blank"
+              rel="noopener noreferrer"
+            >
+              Send photo on WhatsApp
+            </a>
+          </aside>
         </div>
       </div>
     </section>

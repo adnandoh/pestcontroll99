@@ -22,9 +22,10 @@ const LegalPage = lazy(() => import('@/app/legal/page'));
 const PrivacyPolicyPage = lazy(() => import('@/app/privacy-policy/page'));
 const QuotePage = lazy(() => import('@/app/quote/page'));
 const QuoteSimplePage = lazy(() => import('@/app/quote-simple/page'));
+const BookNowPage = lazy(() => import('@/app/book-now/page'));
 const ServicesPage = lazy(() => import('@/app/services/page'));
 const CockroachPage = lazy(() => import('@/app/services/cockroach-pest-control/page'));
-const HoneyBeePage = lazy(() => import('@/app/services/honey-bee-pest-control/page'));
+const BedBugPage = lazy(() => import('@/app/services/bed-bug-pest-control/page'));
 const MosquitoPage = lazy(() => import('@/app/services/mosquito-pest-control/page'));
 const RodentPage = lazy(() => import('@/app/services/rodent-pest-control/page'));
 const TermitePage = lazy(() => import('@/app/services/termite-pest-control/page'));
@@ -104,9 +105,14 @@ export default function App() {
             <Route path="privacy-policy" element={<PrivacyPolicyPage />} />
             <Route path="quote" element={<QuotePage />} />
             <Route path="quote-simple" element={<QuoteSimplePage />} />
+            <Route path="book-now" element={<BookNowPage />} />
             <Route path="services" element={<ServicesPage />} />
             <Route path="services/cockroach-pest-control" element={<CockroachPage />} />
-            <Route path="services/honey-bee-pest-control" element={<HoneyBeePage />} />
+            <Route path="services/bed-bug-pest-control" element={<BedBugPage />} />
+            <Route
+              path="services/honey-bee-pest-control"
+              element={<Navigate to="/services/" replace />}
+            />
             <Route path="services/mosquito-pest-control" element={<MosquitoPage />} />
             <Route path="services/rodent-pest-control" element={<RodentPage />} />
             <Route path="services/termite-pest-control" element={<TermitePage />} />

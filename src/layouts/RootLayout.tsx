@@ -1,4 +1,4 @@
-import { lazy, Suspense, useEffect } from 'react';
+import { useEffect } from 'react';
 import { Outlet } from 'react-router-dom';
 import Header from '@/components/Header';
 import Footer from '@/components/Footer';
@@ -7,8 +7,6 @@ import WebVitals from '@/components/WebVitals';
 import { getGoogleMapsApiKey, isGoogleMapsReady } from '@/config/env';
 import { getStructuredDataGraph } from '@/utils/structuredData';
 import { deferThirdParty } from '@/utils/deferThirdParty';
-
-const AreasWeServe = lazy(() => import('@/components/AreasWeServe'));
 
 function loadScript(id: string, src: string, async = true) {
   if (document.getElementById(id)) return;
@@ -111,9 +109,6 @@ export default function RootLayout() {
       <main className="flex-grow">
         <Outlet />
       </main>
-      <Suspense fallback={null}>
-        <AreasWeServe />
-      </Suspense>
       <Footer />
       <FloatingWidgets />
       <WebVitals />

@@ -594,10 +594,13 @@
 /* Sticky Total + Verify & Book bar */
 .pc-sticky-bar {
   display: flex;
-  align-items: flex-end;
+  align-items: center;
   justify-content: space-between;
   gap: 12px;
-  padding: 8px 2px 4px;
+  padding: 10px 0 2px;
+  margin: 0;
+  width: 100%;
+  box-sizing: border-box;
   border-top: 1px solid var(--pc-line);
   background: #fff;
 }
@@ -605,6 +608,7 @@
 .pc-sticky-total {
   display: flex;
   flex-direction: column;
+  justify-content: center;
   line-height: 1.15;
   min-width: 0;
   flex: 1 1 auto;
@@ -636,6 +640,9 @@
 }
 
 .pc-sticky-total strong {
+  display: block;
+  margin: 0;
+  padding: 0;
   font-size: 17px;
   font-weight: 800;
   color: var(--pc-navy);
@@ -879,11 +886,19 @@
 
   .home-booking-app .pc-sticky-bar {
     gap: 8px;
-    padding: 3px 0 0;
+    padding: 6px 0 0;
+    margin: 0;
+    width: 100%;
+    box-sizing: border-box;
   }
 
   .home-booking-app .pc-sticky-total strong {
     font-size: 15px;
+  }
+
+  .home-booking-app .pc-sticky-actions {
+    max-width: 56%;
+    min-width: 0;
   }
 
   .home-booking-app .pc-sticky-actions .pc-confirm,
@@ -892,6 +907,9 @@
     height: 38px;
     font-size: 13.5px;
     border-radius: 9px;
+    width: 100%;
+    max-width: 100%;
+    box-sizing: border-box;
   }
 }
 
@@ -937,12 +955,17 @@
     bottom: 0;
     z-index: 5;
     background: #fff;
-    padding-top: 4px;
-    padding-bottom: max(4px, env(safe-area-inset-bottom, 0px));
+    padding-top: 8px;
+    padding-bottom: max(10px, env(safe-area-inset-bottom, 0px));
+    margin: 0;
+    width: 100%;
+    box-sizing: border-box;
   }
 
   .home-booking-app .pc-book {
-    padding: 4px 8px 2px !important;
+    padding: 12px 16px 12px !important;
+    box-sizing: border-box;
+    overflow: hidden;
   }
 
   .home-booking-app .pc-body {
@@ -1131,7 +1154,10 @@
 
   .home-booking-app .pc-sticky-bar {
     gap: 8px;
-    padding: 4px 0 0;
+    padding: 6px 0 0;
+    margin: 0;
+    width: 100%;
+    box-sizing: border-box;
   }
 
   .home-booking-app .pc-sticky-total strong {
@@ -1139,7 +1165,8 @@
   }
 
   .home-booking-app .pc-sticky-actions {
-    max-width: 62%;
+    max-width: 56%;
+    min-width: 0;
     gap: 1px;
   }
 
@@ -1149,6 +1176,9 @@
     height: 36px;
     font-size: 13px;
     border-radius: 9px;
+    width: 100%;
+    max-width: 100%;
+    box-sizing: border-box;
   }
 
   .home-booking-app .pc-otp-note {

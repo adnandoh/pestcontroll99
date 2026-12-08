@@ -298,7 +298,7 @@ export default function BrochurePage() {
 
           <p className="mx-auto mt-10 max-w-2xl text-center text-xs leading-relaxed text-gray-500">
             * Commercial, society & large-property rates are provided after a free site inspection.
-            Honey bee removal and wood borer treatment quoted on request. GST applicable where required.
+            Wood borer treatment quoted on request. GST applicable where required.
             Rates subject to change; confirmed quote applies at booking.
           </p>
         </div>

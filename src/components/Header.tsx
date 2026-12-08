@@ -35,10 +35,10 @@ export default function Header() {
   const services = [
     { name: 'All Services', href: '/services' },
     { name: 'Cockroach Pest Control', href: '/services/cockroach-pest-control' },
+    { name: 'Bed Bug Pest Control', href: '/services/bed-bug-pest-control' },
     { name: 'Mosquito Pest Control', href: '/services/mosquito-pest-control' },
     { name: 'Termite Pest Control', href: '/services/termite-pest-control' },
     { name: 'Rodent Pest Control', href: '/services/rodent-pest-control' },
-    { name: 'Honey Bee Pest Control', href: '/services/honey-bee-pest-control' },
     { name: 'Wood Borer Control', href: '/services/wood-borer-control' },
   ];
 
@@ -217,6 +217,20 @@ export default function Header() {
               )}
             </div>
 
+            <a
+              href="/#get-quote"
+              className="nav-link text-[15px] py-2 px-3 rounded-md hover:bg-green-50"
+              onMouseEnter={closeDesktopDropdowns}
+            >
+              Pricing
+            </a>
+            <a
+              href="/#reviews"
+              className="nav-link text-[15px] py-2 px-3 rounded-md hover:bg-green-50"
+              onMouseEnter={closeDesktopDropdowns}
+            >
+              Reviews
+            </a>
             <Link
               to="/blog"
               className="nav-link text-[15px] py-2 px-3 rounded-md hover:bg-green-50"
@@ -382,6 +396,20 @@ export default function Header() {
               </div>
             </div>
 
+            <a
+              href="/#get-quote"
+              className="mobile-menu-item nav-link text-sm font-medium py-1.5 px-2 rounded-md hover:bg-green-50 transition-all duration-200"
+              onClick={closeMobileMenu}
+            >
+              Pricing
+            </a>
+            <a
+              href="/#reviews"
+              className="mobile-menu-item nav-link text-sm font-medium py-1.5 px-2 rounded-md hover:bg-green-50 transition-all duration-200"
+              onClick={closeMobileMenu}
+            >
+              Reviews
+            </a>
             <Link
               to="/blog"
               className="mobile-menu-item nav-link text-sm font-medium py-1.5 px-2 rounded-md hover:bg-green-50 transition-all duration-200"
@@ -400,11 +428,11 @@ export default function Header() {
                 Call Us
               </a>
               <Link
-                to="/#get-quote"
+                to="/book-now/"
                 className="mobile-menu-cta-btn mobile-menu-cta-inspection"
                 onClick={closeMobileMenu}
               >
-                Free Inspection
+                Book Now
               </Link>
             </div>
           </div>

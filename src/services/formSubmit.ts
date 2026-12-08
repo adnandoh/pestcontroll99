@@ -611,3 +611,118 @@ export async function submitQuoteForm(formData: Record<string, unknown>) {
     error: crmResult.error || 'Failed to submit quote request',
   };
 }
+
+const SERVICES_CALLBACK_PEST_LABELS: Record<string, string> = {
+  Cockroach: 'Cockroach Control',
+  Rodent: 'Rodent Control',
+  Termite: 'Termite Control',
+  Mosquito: 'Mosquito Control',
+  'Bed bugs': 'Bed Bug Control',
+  'Wood borer': 'Wood Borer Control',
+};
+
+function buildServicesCallbackInquiry(input: { phone: string; pest: string }) {
+  const cleanPhone = String(input.phone || '').replace(/\D/g, '');
+  const pest = String(input.pest || '').trim() || 'General';
+  const serviceInterest =
+    SERVICES_CALLBACK_PEST_LABELS[pest] || `${pest} Control`;
+  const utm = readUtmParams();
+  const pageUrl =
+    typeof window !== 'undefined' ? window.location.href.split('#')[0] : undefined;
+
+  return {
+    name: 'Website Callback',
+    mobile: cleanPhone,
+    city: 'Mumbai',
+    service_interest: serviceInterest,
+    message: `Free call-back request from Services page. Pest: ${pest}. Phone: +91 ${cleanPhone}.`,
+    pest_problems: pest.toLowerCase(),
+    premise_type: 'residential',
+    is_inspection_required: false,
+    service_frequency: 'one-time',
+    remark: 'Lead source: Services Callback Form',
+    booking_session_id: getBookingSessionId(),
+    page_url: pageUrl,
+    ...utm,
+  };
+}
+
+/**
+ * Silent Website Lead upsert from the services callback form.
+ * Fires as soon as mobile is a valid 10-digit number so CRM captures the lead
+ * even if the customer never taps “Get My Free Call Back”.
+ */
+export async function silentUpsertServicesCallback(input: {
+  phone: string;
+  pest: string;
+}): Promise<{ ok: true; inquiryId: number } | { ok: false }> {
+  try {
+    const cleanPhone = String(input.phone || '').replace(/\D/g, '');
+    if (cleanPhone.length !== 10) {
+      return { ok: false };
+    }
+
+    const inquiryData = buildServicesCallbackInquiry({
+      phone: cleanPhone,
+      pest: input.pest,
+    });
+    const result = await crmApi.upsertWebsiteInquiry(inquiryData);
+    if (result.success && result.data?.id) {
+      setStoredInquiryId(result.data.id);
+      return { ok: true, inquiryId: result.data.id };
+    }
+    return { ok: false };
+  } catch {
+    return { ok: false };
+  }
+}
+
+/**
+ * Services-page “Get My Free Call Back” — creates/updates a Website Inquiry in CRM.
+ */
+export async function submitServicesCallbackForm(input: {
+  phone: string;
+  pest: string;
+}): Promise<{ ok: true; inquiryId?: number } | { ok: false; error: string }> {
+  const cleanPhone = String(input.phone || '').replace(/\D/g, '');
+  if (cleanPhone.length !== 10) {
+    return { ok: false, error: 'Please enter a 10-digit mobile number.' };
+  }
+
+  const inquiryData = buildServicesCallbackInquiry({
+    phone: cleanPhone,
+    pest: input.pest,
+  });
+
+  const validation = crmApi.validateInquiryData(inquiryData);
+  if (!validation.isValid) {
+    const firstError = Object.values(validation.errors)[0];
+    return { ok: false, error: firstError || 'Please check your form' };
+  }
+
+  // Prefer upsert so a prior silent 10-digit capture updates the same lead.
+  const crmResult = await crmApi.upsertWebsiteInquiry(inquiryData);
+  if (crmResult.success) {
+    if (crmResult.data?.id) {
+      setStoredInquiryId(crmResult.data.id);
+    }
+    return { ok: true, inquiryId: crmResult.data?.id };
+  }
+
+  // Fallback create if upsert endpoint is unavailable.
+  const created = await crmApi.submitInquiry(inquiryData);
+  if (created.success) {
+    if (created.data?.id) {
+      setStoredInquiryId(created.data.id);
+    }
+    return { ok: true, inquiryId: created.data?.id };
+  }
+
+  return {
+    ok: false,
+    error:
+      crmResult.error ||
+      created.error ||
+      'Failed to submit call-back request',
+  };
+}

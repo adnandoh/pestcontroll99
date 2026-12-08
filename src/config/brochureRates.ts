@@ -37,7 +37,6 @@ export const BROCHURE_SERVICES = [
   'Termite Treatment',
   'Mosquito Spray & Fogging',
   'Rodent & Reptile Management',
-  'Honey Bee Hive Removal',
   'Wood Borer Control',
   'Commercial & Society AMC',
 ] as const;

@@ -420,8 +420,7 @@ export type ServiceReviewFilter =
   | 'termite'
   | 'rodent'
   | 'bed-bug'
-  | 'wood-borer'
-  | 'honey-bee';
+  | 'wood-borer';
 
 const SERVICE_REVIEW_KEYWORDS: Record<ServiceReviewFilter, string[]> = {
   cockroach: ['cockroach', 'roach', 'kitchen'],
@@ -430,7 +429,6 @@ const SERVICE_REVIEW_KEYWORDS: Record<ServiceReviewFilter, string[]> = {
   rodent: ['rodent', 'rat', 'rodents'],
   'bed-bug': ['bed bug', 'sleep happily', 'peaceful sleep'],
   'wood-borer': ['wood borer', 'borer', 'furniture'],
-  'honey-bee': ['bee', 'hive'],
 };
 
 /** Pick real Google reviews relevant to a service page; fills with other reviews if needed. */

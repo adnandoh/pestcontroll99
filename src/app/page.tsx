@@ -2,6 +2,15 @@ import PageMeta from '@/components/PageMeta';
 import { lazy, Suspense } from 'react';
 import HomeQuoteForm from '@/components/HomeQuoteForm';
 import HomeBookingHero from '@/components/HomeBookingHero';
+import HomeAboutSection from '@/components/HomeAboutSection';
+import HomeWhyChooseSection from '@/components/HomeWhyChooseSection';
+import HomeHowItWorksSection from '@/components/HomeHowItWorksSection';
+import HomeSafetySection from '@/components/HomeSafetySection';
+import HomePricingSection from '@/components/HomePricingSection';
+import HomeNearYouSection from '@/components/HomeNearYouSection';
+import HomeGuidesSection from '@/components/HomeGuidesSection';
+import HomeFaqSection from '@/components/HomeFaqSection';
+import HomeFinalCtaSection from '@/components/HomeFinalCtaSection';
 
 const HelpBookingCallbackModal = lazy(() => import('@/components/HelpBookingCallbackModal'));
 const OurServicesSection = lazy(() => import('@/components/OurServicesSection'));
@@ -18,53 +27,41 @@ export default function Home() {
         ogUrl="https://www.pestcontrol99.com/"
       />
 
-      <div className="home-hero-block home-booking-viewport">
+      <div className="home-hero-block">
         <HomeBookingHero form={<HomeQuoteForm />} />
       </div>
-
-      <Suspense fallback={null}>
-        <HelpBookingCallbackModal delayMs={15000} />
-      </Suspense>
 
       <Suspense fallback={null}>
         <OurServicesSection />
       </Suspense>
 
-      <section className="section-dark py-10 sm:py-12 md:py-16">
-        <div className="container mx-auto px-4 sm:px-6">
-          <div className="text-center mb-8 sm:mb-12">
-            <h2 className="text-2xl sm:text-3xl md:text-4xl font-bold mb-3 sm:mb-4">
-              How We Stack Up Against &ldquo;Big Brands&rdquo;
-            </h2>
-            <p className="text-base sm:text-lg md:text-xl max-w-3xl mx-auto">
-              365-day warranty • Herbals & lab-tested chemicals • Same-day response • Up-front pricing — none of the big three match all four.
-            </p>
-          </div>
-
-          <div className="grid grid-cols-2 md:grid-cols-4 gap-4 sm:gap-6 md:gap-8 max-w-4xl mx-auto text-center">
-            <div className="rounded-xl border border-white/15 bg-white/10 p-4 sm:p-5 backdrop-blur-sm">
-              <div className="text-2xl sm:text-3xl font-bold text-green-bright mb-1 sm:mb-2">365</div>
-              <p className="text-xs sm:text-sm font-medium">Day Warranty</p>
-            </div>
-            <div className="rounded-xl border border-white/15 bg-white/10 p-4 sm:p-5 backdrop-blur-sm">
-              <div className="text-2xl sm:text-3xl font-bold text-green-bright mb-1 sm:mb-2">100%</div>
-              <p className="text-xs sm:text-sm font-medium">Herbal Options</p>
-            </div>
-            <div className="rounded-xl border border-white/15 bg-white/10 p-4 sm:p-5 backdrop-blur-sm">
-              <div className="text-2xl sm:text-3xl font-bold text-green-bright mb-1 sm:mb-2">Same</div>
-              <p className="text-xs sm:text-sm font-medium">Day Response</p>
-            </div>
-            <div className="rounded-xl border border-white/15 bg-white/10 p-4 sm:p-5 backdrop-blur-sm">
-              <div className="text-2xl sm:text-3xl font-bold text-green-bright mb-1 sm:mb-2">₹0</div>
-              <p className="text-xs sm:text-sm font-medium">Hidden Charges</p>
-            </div>
-          </div>
-        </div>
-      </section>
+      <HomeAboutSection />
 
       <Suspense fallback={null}>
-        <TrustSection />
+        <HelpBookingCallbackModal delayMs={15000} />
       </Suspense>
+
+      <HomeWhyChooseSection />
+
+      <HomeHowItWorksSection />
+
+      <HomeSafetySection />
+
+      <HomePricingSection />
+
+      <HomeNearYouSection />
+
+      <div id="reviews" className="home-reviews-anchor">
+        <Suspense fallback={null}>
+          <TrustSection />
+        </Suspense>
+      </div>
+
+      <HomeGuidesSection />
+
+      <HomeFaqSection />
+
+      <HomeFinalCtaSection />
     </div>
   );
 }

@@ -1,5 +1,9 @@
 import { useCallback, useEffect, useRef, useState } from 'react';
+import { BUSINESS } from '@/config/business';
 import { GOOGLE_RATING_SUMMARY, GOOGLE_REVIEWS } from '@/config/googleReviews';
+
+const GOOGLE_REVIEWS_URL =
+  'https://www.google.com/maps/search/?api=1&query=Pest+Control+99+Andheri+West+Mumbai';
 
 function GoogleLogo({ className = 'w-6 h-6' }: { className?: string }) {
   return (
@@ -28,11 +32,11 @@ function StarRating({ rating }: { rating: number }) {
   const filled = Math.round(rating);
 
   return (
-    <div className="flex items-center gap-0.5" aria-label={`${rating} out of 5 stars`}>
+    <div className="home-reviews-stars" aria-label={`${rating} out of 5 stars`}>
       {Array.from({ length: 5 }, (_, i) => (
         <svg
           key={i}
-          className={`h-4 w-4 ${i < filled ? 'text-[#FBBC04]' : 'text-gray-300'}`}
+          className={i < filled ? 'is-filled' : ''}
           fill="currentColor"
           viewBox="0 0 20 20"
           aria-hidden="true"
@@ -44,37 +48,50 @@ function StarRating({ rating }: { rating: number }) {
   );
 }
 
+/** Infer a short service label from the customer’s own review wording. */
+function serviceTagFromText(text: string): string | null {
+  const lower = text.toLowerCase();
+  if (lower.includes('cockroach') || lower.includes('roach')) return 'Cockroach';
+  if (lower.includes('bed bug')) return 'Bed bugs';
+  if (lower.includes('termite')) return 'Termite';
+  if (lower.includes('mosquito')) return 'Mosquito';
+  if (lower.includes('rat') || lower.includes('rodent')) return 'Rodent';
+  if (lower.includes('wood borer') || lower.includes('borer')) return 'Wood borer';
+  return null;
+}
+
 function ReviewCard({ review }: { review: (typeof GOOGLE_REVIEWS)[number] }) {
   const initial = review.name.charAt(0).toUpperCase();
+  const serviceTag = serviceTagFromText(review.text);
 
   return (
-    <article className="review-card flex h-full min-h-[220px] w-full flex-col rounded-2xl border border-gray-200 bg-white p-3.5 shadow-sm transition-shadow hover:shadow-md sm:min-h-0 sm:p-5">
-      <div className="flex items-start gap-2.5 sm:gap-3">
+    <article className="home-reviews-card">
+      <div className="home-reviews-card-top">
         <div
-          className="flex h-9 w-9 shrink-0 items-center justify-center rounded-full text-sm font-semibold text-white sm:h-10 sm:w-10"
+          className="home-reviews-avatar"
           style={{ backgroundColor: review.avatarColor }}
           aria-hidden="true"
         >
           {initial}
         </div>
-        <div className="min-w-0 flex-1">
-          <p className="text-sm font-semibold leading-snug text-gray-900">{review.name}</p>
-          <p className="mt-0.5 text-xs leading-normal text-gray-500">{review.location}</p>
-          <div className="mt-1 flex flex-wrap items-center gap-1.5 sm:mt-1.5 sm:gap-2">
-            <StarRating rating={review.rating} />
-            <span className="text-xs text-gray-400">{review.date}</span>
-          </div>
+        <div className="home-reviews-meta">
+          <p className="home-reviews-name">{review.name}</p>
+          <p className="home-reviews-loc">
+            {review.location}
+            <span aria-hidden="true"> · </span>
+            {review.date}
+            {serviceTag ? (
+              <>
+                <span aria-hidden="true"> · </span>
+                {serviceTag}
+              </>
+            ) : null}
+          </p>
+          <StarRating rating={review.rating} />
         </div>
       </div>
-      <p className="review-card-text mt-3 flex-1 text-[13px] leading-snug text-gray-700 sm:mt-4 sm:text-sm sm:leading-relaxed">
-        {review.text}
-      </p>
-      <div className="mt-3 flex shrink-0 items-center gap-1.5 border-t border-gray-100 pt-2.5 sm:mt-4 sm:pt-3">
-        <GoogleLogo className="h-4 w-4" />
-        <span className="text-xs text-gray-500">
-          Posted on <span className="font-medium text-gray-700">Google</span>
-        </span>
-      </div>
+      <p className="home-reviews-text">{review.text}</p>
+      <p className="home-reviews-posted">Posted on Google</p>
     </article>
   );
 }
@@ -119,17 +136,20 @@ function ReviewsSlider() {
     setActiveIndex((current) => Math.min(current, maxIndex));
   }, [maxIndex]);
 
-  const scrollToIndex = useCallback((index: number) => {
-    const clamped = Math.max(0, Math.min(index, maxIndex));
-    const track = trackRef.current;
-    const slide = track?.children[clamped] as HTMLElement | undefined;
+  const scrollToIndex = useCallback(
+    (index: number) => {
+      const clamped = Math.max(0, Math.min(index, maxIndex));
+      const track = trackRef.current;
+      const slide = track?.children[clamped] as HTMLElement | undefined;
 
-    if (slide) {
-      slide.scrollIntoView({ behavior: 'smooth', inline: 'start', block: 'nearest' });
-    }
+      if (slide) {
+        slide.scrollIntoView({ behavior: 'smooth', inline: 'start', block: 'nearest' });
+      }
 
-    setActiveIndex(clamped);
-  }, [maxIndex]);
+      setActiveIndex(clamped);
+    },
+    [maxIndex],
+  );
 
   const handleScroll = useCallback(() => {
     const track = trackRef.current;
@@ -151,34 +171,28 @@ function ReviewsSlider() {
     setActiveIndex(Math.min(closestIndex, maxIndex));
   }, [maxIndex]);
 
-  const pageCount = maxIndex + 1;
-  const useCompactPagination = pageCount > 10;
-
-  const navButtonClass =
-    'reviews-slider-nav flex h-9 w-9 shrink-0 items-center justify-center rounded-full border border-gray-200 bg-white text-navy-base shadow-md transition hover:border-green-base hover:text-green-base disabled:cursor-not-allowed disabled:opacity-40 sm:h-11 sm:w-11';
-
   return (
-    <div className="mx-auto max-w-6xl">
-      <div className="md:flex md:items-center md:gap-3">
+    <div className="home-reviews-slider">
+      <div className="home-reviews-slider-row">
         <button
           type="button"
           onClick={() => scrollToIndex(activeIndex - 1)}
           disabled={activeIndex === 0}
-          className={`${navButtonClass} !hidden md:!flex`}
+          className="home-reviews-nav home-reviews-nav-desktop"
           aria-label="Previous review"
         >
           <ChevronIcon direction="left" />
         </button>
 
-        <div className="min-w-0 flex-1 overflow-x-clip rounded-2xl md:rounded-none">
+        <div className="home-reviews-track-wrap">
           <div
             ref={trackRef}
             onScroll={handleScroll}
-            className="reviews-slider-track flex snap-x snap-mandatory gap-3 overflow-x-auto scroll-smooth pb-1 [-ms-overflow-style:none] [scrollbar-width:none] [&::-webkit-scrollbar]:hidden md:gap-4"
+            className="home-reviews-track"
             aria-label="Client testimonials carousel"
           >
             {GOOGLE_REVIEWS.map((review) => (
-              <div key={review.id} className="reviews-slider-slide flex shrink-0 snap-start">
+              <div key={review.id} className="home-reviews-slide">
                 <ReviewCard review={review} />
               </div>
             ))}
@@ -189,54 +203,31 @@ function ReviewsSlider() {
           type="button"
           onClick={() => scrollToIndex(activeIndex + 1)}
           disabled={activeIndex >= maxIndex}
-          className={`${navButtonClass} !hidden md:!flex`}
+          className="home-reviews-nav home-reviews-nav-desktop"
           aria-label="Next review"
         >
           <ChevronIcon direction="right" />
         </button>
       </div>
 
-      <div className="mt-4 flex items-center justify-center gap-4 md:mt-6">
+      <div className="home-reviews-pager">
         <button
           type="button"
           onClick={() => scrollToIndex(activeIndex - 1)}
           disabled={activeIndex === 0}
-          className={`${navButtonClass} flex md:!hidden`}
+          className="home-reviews-nav home-reviews-nav-mobile"
           aria-label="Previous review"
         >
           <ChevronIcon direction="left" />
         </button>
-
-        <div className="flex min-w-[4.5rem] items-center justify-center">
-          {useCompactPagination ? (
-            <p className="text-sm font-medium tabular-nums text-gray-600">
-              {activeIndex + 1} / {GOOGLE_REVIEWS.length}
-            </p>
-          ) : (
-            <div className="flex items-center justify-center gap-2">
-              {Array.from({ length: pageCount }, (_, index) => (
-                <button
-                  key={index}
-                  type="button"
-                  onClick={() => scrollToIndex(index)}
-                  className={`h-2 rounded-full transition-all md:h-2.5 ${
-                    index === activeIndex
-                      ? 'w-6 bg-green-base md:w-7'
-                      : 'w-2 bg-gray-300 hover:bg-gray-400 md:w-2.5'
-                  }`}
-                  aria-label={`Go to review slide ${index + 1}`}
-                  aria-current={index === activeIndex ? 'true' : undefined}
-                />
-              ))}
-            </div>
-          )}
-        </div>
-
+        <p className="home-reviews-page-count">
+          {activeIndex + 1} / {GOOGLE_REVIEWS.length}
+        </p>
         <button
           type="button"
           onClick={() => scrollToIndex(activeIndex + 1)}
           disabled={activeIndex >= maxIndex}
-          className={`${navButtonClass} flex md:!hidden`}
+          className="home-reviews-nav home-reviews-nav-mobile"
           aria-label="Next review"
         >
           <ChevronIcon direction="right" />
@@ -248,31 +239,42 @@ function ReviewsSlider() {
 
 export default function TrustSection() {
   return (
-    <section className="border-y border-gray-100 bg-gray-50 py-10 pb-12 sm:py-16 sm:pb-16">
-      <div className="container mx-auto px-4 sm:px-6">
-        <div className="mb-6 text-center sm:mb-10">
-          <h2 className="text-xl font-bold text-gray-900 sm:text-2xl md:text-3xl">Client Testimonials</h2>
-          <p className="mx-auto mt-2 max-w-2xl text-xs leading-relaxed text-gray-600 sm:text-sm md:text-base">
-            Real feedback from customers across Mumbai, Thane, Navi Mumbai, Lonavala &amp; Pune
+    <section className="home-reviews" aria-labelledby="home-reviews-heading">
+      <div className="home-reviews-inner">
+        <header className="home-reviews-header">
+          <h2 id="home-reviews-heading" className="home-reviews-title">
+            Client Testimonials
+          </h2>
+          <p className="home-reviews-sub">
+            Real feedback from customers across Mumbai, Thane, Navi Mumbai,
+            Lonavala &amp; Pune.
           </p>
-        </div>
+        </header>
 
-        <div className="mx-auto mb-6 flex max-w-xl flex-col items-center justify-center gap-3 rounded-2xl border border-gray-200 bg-white px-4 py-3.5 shadow-sm sm:mb-8 sm:flex-row sm:gap-6 sm:px-5 sm:py-4">
-          <div className="flex items-center gap-3">
+        <div className="home-reviews-banner">
+          <div className="home-reviews-banner-brand">
             <GoogleLogo className="h-8 w-8" />
-            <div className="text-left">
-              <p className="text-lg font-semibold leading-none text-gray-900">Google Reviews</p>
-              <p className="mt-1 text-xs text-gray-500">Pest Control 99 on Google</p>
-            </div>
+            <p className="home-reviews-banner-label">
+              Google Reviews · {BUSINESS.brandName}
+            </p>
           </div>
-          <div className="hidden h-10 w-px bg-gray-200 sm:block" aria-hidden="true" />
-          <div className="flex items-center gap-3">
-            <p className="text-3xl font-bold leading-none text-gray-900">{GOOGLE_RATING_SUMMARY.rating}</p>
+          <div className="home-reviews-banner-score">
+            <p className="home-reviews-banner-rating">{GOOGLE_RATING_SUMMARY.rating}</p>
             <div>
               <StarRating rating={Number(GOOGLE_RATING_SUMMARY.rating)} />
-              <p className="mt-1 text-xs text-gray-500">{GOOGLE_RATING_SUMMARY.reviewCount}+ reviews</p>
+              <p className="home-reviews-banner-count">
+                {GOOGLE_RATING_SUMMARY.reviewCount}+ reviews
+              </p>
             </div>
           </div>
+          <a
+            className="home-reviews-banner-cta"
+            href={GOOGLE_REVIEWS_URL}
+            target="_blank"
+            rel="noopener noreferrer"
+          >
+            Read all on Google <span aria-hidden="true">→</span>
+          </a>
         </div>
 
         <ReviewsSlider />

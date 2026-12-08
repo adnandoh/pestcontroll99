@@ -69,14 +69,6 @@ export const HOME_PEST_SERVICES: HomePestService[] = [
     image: '/images/Wood Borer.webp',
     alt: 'Wood borer control treatment',
   },
-  {
-    id: 'honeybee',
-    name: 'Honey Bee Removal',
-    cardLabel: 'Honey Bees',
-    href: '/services/honey-bee-pest-control',
-    image: '/images/Honey Bee.webp',
-    alt: 'Safe honey bee hive removal',
-  },
 ];
 
 export const FEATURED_PEST_SERVICES = HOME_PEST_SERVICES.filter((s) => s.featured);

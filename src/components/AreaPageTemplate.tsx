@@ -64,8 +64,6 @@ function getServiceCard(label: string): ServiceCard {
     return { label, image: '/images/rodents.webp', href: '/services/rodent-pest-control/', blurb: 'Trapping & entry-point sealing.' };
   if (l.includes('wood borer'))
     return { label, image: '/images/Wood Borer.webp', href: '/services/wood-borer-control/', blurb: 'Protect furniture from powder-post beetles.' };
-  if (l.includes('honey') || l.includes('bee'))
-    return { label, image: '/images/Honey Bee.webp', href: '/services/honey-bee-pest-control/', blurb: 'Safe hive removal by trained technicians.' };
   if (l.includes('bed bug'))
     return { label, image: '/images/BedBug.webp', href: '/services/', blurb: 'Thorough bed bug treatment & follow-up.' };
   if (l.includes('fly'))
@@ -268,7 +266,7 @@ export default function AreaPageTemplate({ area, contentSlug, canonicalPath }: A
               <>
                 <p>
                   Looking for reliable pest control in {area.name}? Pest Control 99 provides same-day cockroach,
-                  termite, mosquito, rodent, honey bee and wood borer treatment across {area.zone} and the wider
+                  termite, mosquito, rodent and wood borer treatment across {area.zone} and the wider
                   Mumbai metropolitan region. Our licensed technicians use CIB&amp;RC-approved, family-safe products
                   backed by a written warranty and fully transparent pricing.
                 </p>
