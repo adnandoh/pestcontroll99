@@ -190,9 +190,21 @@ export default function AreaPageTemplate({ area, contentSlug, canonicalPath }: A
         ]}
       />
 
-      {/* ===================== HERO: callback form (unchanged) ===================== */}
+      {/* ===================== HERO: form first, then area copy ===================== */}
       <section className="area-callback-hero" aria-labelledby="area-callback-heading">
         <div className={`area-callback-hero-inner${richContent?.showHeroCopy ? ' area-callback-hero-inner--with-copy' : ''}`}>
+          {!richContent?.showHeroCopy ? (
+            <h1 id="area-callback-heading" className="sr-only">
+              {heroTitle}
+            </h1>
+          ) : null}
+          <CallbackLeadForm
+            formId="free-quote"
+            defaultCity={area.name}
+            leadSource={`Area Page | ${areaPath} | Callback`}
+            pageLabel={`${area.name} area page`}
+            adsConversionSource={area.slug === 'pune' ? 'pune' : undefined}
+          />
           {richContent?.showHeroCopy ? (
             <div className="area-callback-hero-copy">
               {richContent.heroBadge ? (
@@ -210,18 +222,7 @@ export default function AreaPageTemplate({ area, contentSlug, canonicalPath }: A
                 </ul>
               ) : null}
             </div>
-          ) : (
-            <h1 id="area-callback-heading" className="sr-only">
-              {heroTitle}
-            </h1>
-          )}
-          <CallbackLeadForm
-            formId="free-quote"
-            defaultCity={area.name}
-            leadSource={`Area Page | ${areaPath} | Callback`}
-            pageLabel={`${area.name} area page`}
-            adsConversionSource={area.slug === 'pune' ? 'pune' : undefined}
-          />
+          ) : null}
         </div>
       </section>
 

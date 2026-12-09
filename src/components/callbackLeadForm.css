@@ -222,7 +222,8 @@
   }
 
   .area-callback-hero-inner--with-copy {
-    grid-template-columns: minmax(0, 1.15fr) minmax(280px, 400px);
+    /* Form first in DOM → left column; copy follows on the right */
+    grid-template-columns: minmax(280px, 400px) minmax(0, 1.15fr);
     gap: 2rem;
     align-items: center;
   }
