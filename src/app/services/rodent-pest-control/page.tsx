@@ -1,8 +1,8 @@
 import { Link } from 'react-router-dom';
-import AppImage from '@/components/AppImage';
 import Breadcrumb from '@/components/Breadcrumb';
 import PageMeta from '@/components/PageMeta';
 import ServiceAreaLinks from '@/components/ServiceAreaLinks';
+import ServiceCallbackHero from '@/components/ServiceCallbackHero';
 import ServiceReviewsSection from '@/components/ServiceReviewsSection';
 
 export default function RodentPestControlPage() {
@@ -56,55 +56,38 @@ export default function RodentPestControlPage() {
         { label: 'Rodent Pest Control' }
       ]} />
       
-      {/* Hero Section */}
-      <section className="relative bg-gradient-to-br from-green-50 via-white to-blue-50 py-16 lg:py-24">
-        <div className="container mx-auto px-4">
-          <div className="grid grid-cols-1 lg:grid-cols-2 gap-12 items-center">
-            <div className="space-y-8">
-              <div className="space-y-4">
-                <h1 className="text-4xl lg:text-5xl font-bold text-gray-900 leading-tight">
-                  Rodent Control Mumbai — <span className="text-green-600">Effective Rat Removal & Entry Point Sealing</span>
-                </h1>
-                <p className="text-xl text-gray-600 leading-relaxed mb-4">
-                  Hearing scrapes in the ceiling or finding droppings by the stove? Rats spread germs and chew wires, then return through the same gaps each night. Our local team delivers rodent pest control with same-day inspection, entry-point sealing, and smart, pet-safe traps—so the noise stops and your home stays usable while we work.
-                </p>
-                <p className="text-sm text-gray-500 italic">
-                  *Every home is different. Results can vary.
-                </p>
-              </div>
-              
-              <div className="flex flex-col sm:flex-row gap-4">
-                <Link to="/quote"
-                  className="btn btn-cta btn-quote shadow-lg hover:shadow-xl"
-                >
-                  Get My Inspection Slot →
-                </Link>
-                <a
-                  href="https://wa.me/917710032627?text=Hello%20Pest%20Control%2099,%20can%20you%20share%20details%20and%20pricing%20for%20your%20rodent%20pest%20control%20services?"
-                  className="inline-flex items-center justify-center px-8 py-4 bg-white text-green-600 font-semibold rounded-full border-2 border-green-600 hover:bg-green-50 transition-colors duration-300"
-                >
-                  💬 WhatsApp 24 × 7: +91 77100 32627
-                </a>
-              </div>
-              
-              <div className="flex items-center space-x-6 text-sm text-gray-600">
-                <div className="flex items-center">
-                  <span className="text-yellow-400 mr-1">★</span>
-                  <span>4.9★ reviews</span>
-                </div>
+      <ServiceCallbackHero
+        pest="Rodent"
+        pagePath="/services/rodent-pest-control/"
+        pageLabel="Rodent pest control page"
+      />
+
+      <section className="relative bg-gradient-to-br from-green-50 via-white to-blue-50 py-12 lg:py-16">
+        <div className="container mx-auto px-4 max-w-3xl">
+          <div className="space-y-4">
+            <h1 className="text-4xl lg:text-5xl font-bold text-gray-900 leading-tight">
+              Rodent Control Mumbai —{' '}
+              <span className="text-green-600">Effective Rat Removal & Entry Point Sealing</span>
+            </h1>
+            <p className="text-xl text-gray-600 leading-relaxed">
+              Hearing scrapes in the ceiling or finding droppings by the stove? Rats spread germs
+              and chew wires, then return through the same gaps each night. Our local team
+              delivers rodent pest control with same-day inspection, entry-point sealing, and
+              smart, pet-safe traps—so the noise stops and your home stays usable while we work.
+            </p>
+            <p className="text-sm text-gray-500 italic">*Every home is different. Results can vary.</p>
+            <div className="flex items-center space-x-6 text-sm text-gray-600">
+              <div className="flex items-center">
+                <span className="text-yellow-400 mr-1">★</span>
+                <span>4.9★ reviews</span>
               </div>
             </div>
-            
-            <div className="relative">
-              <AppImage
-                src="/images/rodents.webp"
-                alt="Professional rat removal and rodent control Mumbai — entry-point sealing with smart traps"
-                width={600}
-                height={400}
-                className="rounded-2xl shadow-2xl"
-                priority
-              />
-            </div>
+            <a
+              href="https://wa.me/917710032627?text=Hello%20Pest%20Control%2099,%20can%20you%20share%20details%20and%20pricing%20for%20your%20rodent%20pest%20control%20services?"
+              className="inline-flex items-center justify-center px-8 py-4 bg-white text-green-600 font-semibold rounded-full border-2 border-green-600 hover:bg-green-50 transition-colors duration-300"
+            >
+              WhatsApp 24 × 7: +91 77100 32627
+            </a>
           </div>
         </div>
       </section>

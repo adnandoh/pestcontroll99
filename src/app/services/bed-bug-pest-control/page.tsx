@@ -1,7 +1,7 @@
 import { Link } from 'react-router-dom';
-import AppImage from '@/components/AppImage';
 import PageMeta from '@/components/PageMeta';
 import ServiceAreaLinks from '@/components/ServiceAreaLinks';
+import ServiceCallbackHero from '@/components/ServiceCallbackHero';
 import ServiceReviewsSection from '@/components/ServiceReviewsSection';
 import { BUSINESS, whatsAppUrl } from '@/config/business';
 
@@ -45,52 +45,36 @@ export default function BedBugPestControlPage() {
         ogUrl="https://www.pestcontrol99.com/services/bed-bug-pest-control/"
       />
 
-      <section className="relative bg-gradient-to-br from-green-50 via-white to-blue-50 py-16 lg:py-24">
-        <div className="container mx-auto px-4">
-          <div className="grid grid-cols-1 lg:grid-cols-2 gap-12 items-center">
-            <div className="space-y-8">
-              <div className="space-y-4">
-                <h1 className="text-4xl lg:text-5xl font-bold text-gray-900 leading-tight">
-                  Bed Bug Control Mumbai —{' '}
-                  <span className="text-green-600">Stop the Itch. Sleep Peacefully Again.</span>
-                </h1>
-                <p className="text-xl text-gray-600 leading-relaxed">
-                  Waking up with bites? We treat mattresses, sofas and cracks where bed bugs
-                  hide — same-day slots across Mumbai, Navi Mumbai, Thane, Pune and Lonavala.
-                </p>
-                <p className="text-lg text-gray-700 font-medium">
-                  Starting from ₹2,000 (1RK brochure rate, excl. GST). Exact price confirmed
-                  before we start.
-                </p>
-              </div>
+      <ServiceCallbackHero
+        pest="Bed bugs"
+        pagePath="/services/bed-bug-pest-control/"
+        pageLabel="Bed bug pest control page"
+      />
 
-              <div className="flex flex-col sm:flex-row gap-4">
-                <Link to="/book-now/" className="btn btn-cta btn-quote shadow-lg hover:shadow-xl">
-                  Get Instant Quote →
-                </Link>
-                <a
-                  href={whatsAppUrl(
-                    'Hello Pest Control 99, I need bed bug control. Please share details and pricing.',
-                  )}
-                  target="_blank"
-                  rel="noopener noreferrer"
-                  className="inline-flex items-center justify-center px-8 py-4 bg-white text-green-600 font-semibold rounded-full border-2 border-green-600 hover:bg-green-50 transition-colors duration-300"
-                >
-                  WhatsApp: {BUSINESS.phoneDisplay}
-                </a>
-              </div>
-            </div>
-
-            <div className="relative">
-              <AppImage
-                src="/images/home-offer/offer-bedbug.webp"
-                alt="Bed bugs on fabric — professional bed bug control in Mumbai"
-                width={600}
-                height={400}
-                className="rounded-2xl shadow-2xl"
-                priority
-              />
-            </div>
+      <section className="relative bg-gradient-to-br from-green-50 via-white to-blue-50 py-12 lg:py-16">
+        <div className="container mx-auto px-4 max-w-3xl">
+          <div className="space-y-4">
+            <h1 className="text-4xl lg:text-5xl font-bold text-gray-900 leading-tight">
+              Bed Bug Control Mumbai —{' '}
+              <span className="text-green-600">Stop the Itch. Sleep Peacefully Again.</span>
+            </h1>
+            <p className="text-xl text-gray-600 leading-relaxed">
+              Waking up with bites? We treat mattresses, sofas and cracks where bed bugs hide —
+              same-day slots across Mumbai, Navi Mumbai, Thane, Pune and Lonavala.
+            </p>
+            <p className="text-lg text-gray-700 font-medium">
+              Starting from ₹2,000 (excl. GST). Exact price confirmed before we start.
+            </p>
+            <a
+              href={whatsAppUrl(
+                'Hello Pest Control 99, I need bed bug control. Please share details and pricing.',
+              )}
+              target="_blank"
+              rel="noopener noreferrer"
+              className="inline-flex items-center justify-center px-8 py-4 bg-white text-green-600 font-semibold rounded-full border-2 border-green-600 hover:bg-green-50 transition-colors duration-300"
+            >
+              WhatsApp: {BUSINESS.phoneDisplay}
+            </a>
           </div>
         </div>
       </section>

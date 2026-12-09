@@ -17,11 +17,15 @@ export const CALLBACK_PESTS = [
   'Wood borer',
 ] as const;
 
+export type CallbackPest = (typeof CALLBACK_PESTS)[number];
+
 export type CallbackLeadFormProps = {
   /** CRM lead source label */
   leadSource?: string;
   /** City for the website inquiry */
   defaultCity?: string;
+  /** Pre-selected pest chip (must match CALLBACK_PESTS) */
+  defaultPest?: CallbackPest;
   /** Human page label used in CRM message */
   pageLabel?: string;
   /** DOM id for the form shell (anchor targets) */
@@ -35,12 +39,13 @@ export type CallbackLeadFormProps = {
 };
 
 /**
- * Compact white callback card: pest pills + mobile + Get My Free Call Back.
+ * Compact white callback card: pest pills + mobile + Call back request.
  * Silent CRM upsert on 10-digit entry; thank-you redirect on submit.
  */
 export default function CallbackLeadForm({
   leadSource = 'Callback Lead Form',
   defaultCity = 'Mumbai',
+  defaultPest = 'Cockroach',
   pageLabel = 'Website',
   formId = 'free-quote',
   className = '',
@@ -51,7 +56,7 @@ export default function CallbackLeadForm({
   const phoneInputId = useId();
   const [formError, setFormError] = useState('');
   const [isSubmitting, setIsSubmitting] = useState(false);
-  const [selectedPest, setSelectedPest] = useState<string>('Cockroach');
+  const [selectedPest, setSelectedPest] = useState<string>(defaultPest);
   const [phone, setPhone] = useState('');
   const inquiryInFlightRef = useRef(false);
   const lastInquiryFingerprintRef = useRef('');
@@ -245,7 +250,7 @@ export default function CallbackLeadForm({
       </div>
 
       <button className="callback-lead-submit" type="submit" disabled={isSubmitting}>
-        {isSubmitting ? 'Submitting…' : 'Get My Free Call Back'}
+        {isSubmitting ? 'Submitting…' : 'Call back request'}
       </button>
       {formError ? <p className="callback-lead-error">{formError}</p> : null}
       <p className="callback-lead-fine">We only call about your booking. No spam.</p>

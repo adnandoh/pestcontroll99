@@ -1,8 +1,8 @@
 import { Link } from 'react-router-dom';
-import AppImage from '@/components/AppImage';
 import Breadcrumb from '@/components/Breadcrumb';
 import PageMeta from '@/components/PageMeta';
 import ServiceAreaLinks from '@/components/ServiceAreaLinks';
+import ServiceCallbackHero from '@/components/ServiceCallbackHero';
 import ServiceReviewsSection from '@/components/ServiceReviewsSection';
 import { BUSINESS } from '@/config/business';
 
@@ -57,62 +57,46 @@ export default function TermitePestControlPage() {
         { label: 'Termite Pest Control' }
       ]} />
       
-      {/* Hero Section */}
-      <section className="relative bg-gradient-to-br from-green-50 via-white to-blue-50 py-16 lg:py-24">
-        <div className="container mx-auto px-4">
-          <div className="grid grid-cols-1 lg:grid-cols-2 gap-12 items-center">
-            <div className="space-y-8">
-              <div className="space-y-4">
-                <h1 className="text-4xl lg:text-5xl font-bold text-gray-900 leading-tight">
-                  Termite Control Mumbai — <span className="text-green-600">5-Year Warranty | Anti-Termite Treatment</span>
-                </h1>
-                <p className="text-xl text-gray-600 leading-relaxed mb-4">
-                  Silent damage stops today. Local team for termite pest control. Low-odour borate treatment, neat drill-and-seal work. Rooms stay livable once dry.
-                </p>
+      <ServiceCallbackHero
+        pest="Termite"
+        pagePath="/services/termite-pest-control/"
+        pageLabel="Termite pest control page"
+      />
+
+      <section className="relative bg-gradient-to-br from-green-50 via-white to-blue-50 py-12 lg:py-16">
+        <div className="container mx-auto px-4 max-w-3xl">
+          <div className="space-y-4">
+            <h1 className="text-4xl lg:text-5xl font-bold text-gray-900 leading-tight">
+              Termite Control Mumbai —{' '}
+              <span className="text-green-600">5-Year Warranty | Anti-Termite Treatment</span>
+            </h1>
+            <p className="text-xl text-gray-600 leading-relaxed">
+              Silent damage stops today. Local team for termite pest control. Low-odour borate
+              treatment, neat drill-and-seal work. Rooms stay livable once dry.
+            </p>
+            <div className="flex flex-wrap items-center gap-x-6 gap-y-2 text-sm text-gray-600">
+              <div className="flex items-center">
+                <span className="text-yellow-400 mr-1">★</span>
+                <span>
+                  {BUSINESS.aggregateRating.ratingValue}★ · {BUSINESS.aggregateRating.reviewCount}+
+                  reviews
+                </span>
               </div>
-              
-              <div className="flex flex-col sm:flex-row gap-4">
-                <Link to="/quote"
-                  className="btn btn-cta btn-quote shadow-lg hover:shadow-xl"
-                >
-                  Get My Inspection Slot →
-                </Link>
-                <a
-                  href="https://wa.me/917710032627?text=Hello%20Pest%20Control%2099,%20can%20you%20share%20details%20and%20pricing%20for%20your%20termite%20pest%20control%20services?"
-                  className="inline-flex items-center justify-center px-8 py-4 bg-white text-green-600 font-semibold rounded-full border-2 border-green-600 hover:bg-green-50 transition-colors duration-300"
-                >
-                  💬 WhatsApp 24 × 7: +91 77100 32627
-                </a>
+              <div className="flex items-center">
+                <span className="text-green-600 mr-1">✓</span>
+                <span>Warranty options</span>
               </div>
-              
-              <div className="flex items-center space-x-6 text-sm text-gray-600">
-                <div className="flex items-center">
-                  <span className="text-yellow-400 mr-1">★</span>
-                  <span>
-                    {BUSINESS.aggregateRating.ratingValue}★ · {BUSINESS.aggregateRating.reviewCount}+ reviews
-                  </span>
-                </div>
-                <div className="flex items-center">
-                  <span className="text-green-600 mr-1">✓</span>
-                  <span>Warranty options</span>
-                </div>
-                <div className="flex items-center">
-                  <span className="text-blue-600 mr-1">📋</span>
-                  <span>service/FSSAI report</span>
-                </div>
+              <div className="flex items-center">
+                <span className="text-blue-600 mr-1">📋</span>
+                <span>service/FSSAI report</span>
               </div>
             </div>
-            
-            <div className="relative">
-              <AppImage
-                src="/images/termites.webp"
-                alt="Professional anti-termite treatment in Mumbai — drill and seal method with 5-year warranty"
-                width={600}
-                height={400}
-                className="rounded-2xl shadow-2xl"
-                priority
-              />
-            </div>
+            <a
+              href="https://wa.me/917710032627?text=Hello%20Pest%20Control%2099,%20can%20you%20share%20details%20and%20pricing%20for%20your%20termite%20pest%20control%20services?"
+              className="inline-flex items-center justify-center px-8 py-4 bg-white text-green-600 font-semibold rounded-full border-2 border-green-600 hover:bg-green-50 transition-colors duration-300"
+            >
+              WhatsApp 24 × 7: +91 77100 32627
+            </a>
           </div>
         </div>
       </section>

@@ -1,7 +1,7 @@
 import { Link } from 'react-router-dom';
-import AppImage from '@/components/AppImage';
 import PageMeta from '@/components/PageMeta';
 import ServiceAreaLinks from '@/components/ServiceAreaLinks';
+import ServiceCallbackHero from '@/components/ServiceCallbackHero';
 import ServiceReviewsSection from '@/components/ServiceReviewsSection';
 
 export default function CockroachPestControlPage() {
@@ -48,49 +48,31 @@ export default function CockroachPestControlPage() {
         canonical="https://www.pestcontrol99.com/services/cockroach-pest-control/"
         ogUrl="https://www.pestcontrol99.com/services/cockroach-pest-control/"
       />
-      {/* Hero Section */}
-      <section className="relative bg-gradient-to-br from-green-50 via-white to-blue-50 py-16 lg:py-24">
-        <div className="container mx-auto px-4">
-          <div className="grid grid-cols-1 lg:grid-cols-2 gap-12 items-center">
-            <div className="space-y-8">
-              <div className="space-y-4">
-                <h1 className="text-4xl lg:text-5xl font-bold text-gray-900 leading-tight">
-                  Cockroach Control Mumbai — <span className="text-green-600">Odourless Gel Treatment | 365-Day Warranty</span>
-                </h1>
-                <p className="text-xl text-gray-600 leading-relaxed mb-4">
-                  Stop midnight roaches tonight—child-safe gel treatment, results in 4 hours.
-                </p>
-                
-                <p className="text-lg text-gray-700 font-medium">
-                  Most homes see fewer roaches in hours.*
-                </p>
-              </div>
-              
-              <div className="flex flex-col sm:flex-row gap-4">
-                <Link to="/quote"
-                  className="btn btn-cta btn-quote shadow-lg hover:shadow-xl"
-                >
-                  Get Instant Quote →
-                </Link>
-                <a
-                  href="https://wa.me/917710032627?text=Hello%20Pest%20Control%2099,%20can%20you%20share%20details%20and%20pricing%20for%20your%20pest%20control%20services?"
-                  className="inline-flex items-center justify-center px-8 py-4 bg-white text-green-600 font-semibold rounded-full border-2 border-green-600 hover:bg-green-50 transition-colors duration-300"
-                >
-                  💬 WhatsApp 24×7: +91 77100 32627
-                </a>
-              </div>
-            </div>
-            
-            <div className="relative">
-              <AppImage
-                src="/images/heroimage.webp"
-                alt="Herbal cockroach gel treatment Mumbai — odourless, safe for kids and pets"
-                width={600}
-                height={400}
-                className="rounded-2xl shadow-2xl"
-                priority
-              />
-            </div>
+      <ServiceCallbackHero
+        pest="Cockroach"
+        pagePath="/services/cockroach-pest-control/"
+        pageLabel="Cockroach pest control page"
+      />
+
+      <section className="relative bg-gradient-to-br from-green-50 via-white to-blue-50 py-12 lg:py-16">
+        <div className="container mx-auto px-4 max-w-3xl">
+          <div className="space-y-4">
+            <h1 className="text-4xl lg:text-5xl font-bold text-gray-900 leading-tight">
+              Cockroach Control Mumbai —{' '}
+              <span className="text-green-600">Odourless Gel Treatment | 365-Day Warranty</span>
+            </h1>
+            <p className="text-xl text-gray-600 leading-relaxed">
+              Stop midnight roaches tonight—child-safe gel treatment, results in 4 hours.
+            </p>
+            <p className="text-lg text-gray-700 font-medium">
+              Most homes see fewer roaches in hours.*
+            </p>
+            <a
+              href="https://wa.me/917710032627?text=Hello%20Pest%20Control%2099,%20can%20you%20share%20details%20and%20pricing%20for%20your%20pest%20control%20services?"
+              className="inline-flex items-center justify-center px-8 py-4 bg-white text-green-600 font-semibold rounded-full border-2 border-green-600 hover:bg-green-50 transition-colors duration-300"
+            >
+              WhatsApp 24×7: +91 77100 32627
+            </a>
           </div>
         </div>
       </section>

@@ -1,8 +1,8 @@
 import { Link } from 'react-router-dom';
-import AppImage from '@/components/AppImage';
 import Breadcrumb from '@/components/Breadcrumb';
 import PageMeta from '@/components/PageMeta';
 import ServiceAreaLinks from '@/components/ServiceAreaLinks';
+import ServiceCallbackHero from '@/components/ServiceCallbackHero';
 import ServiceReviewsSection from '@/components/ServiceReviewsSection';
 
 export default function WoodBorerControlPage() {
@@ -20,47 +20,33 @@ export default function WoodBorerControlPage() {
         { label: 'Wood Borer Control' }
       ]} />
 
-      <section className="relative bg-gradient-to-br from-green-50 via-white to-blue-50 py-16 lg:py-24">
-        <div className="container mx-auto px-4">
-          <div className="grid grid-cols-1 lg:grid-cols-2 gap-12 items-center">
-            <div className="space-y-8">
-              <div className="space-y-4">
-                <h1 className="text-4xl lg:text-5xl font-bold text-gray-900 leading-tight">
-                  Wood Borer Treatment in <span className="text-green-600">Mumbai, Navi Mumbai &amp; Thane</span>
-                </h1>
-                <p className="text-xl text-gray-600 leading-relaxed mb-4">
-                  Fine wood powder near your cupboard, bed or door frame? Get the affected wood checked before the damage spreads.
-                </p>
-                <p className="text-lg text-gray-700 font-medium">
-                  Standard Treatment starting from <span className="text-green-700 font-bold">₹1,500 + GST</span>
-                </p>
-              </div>
-              
-              <div className="flex flex-col sm:flex-row gap-4">
-                <Link to="/quote"
-                  className="btn btn-cta btn-quote shadow-lg hover:shadow-xl"
-                >
-                  Book a Service →
-                </Link>
-                <a
-                  href="https://wa.me/917710032627?text=Hello%20Pest%20Control%2099,%20I%20need%20Standard%20wood%20borer%20treatment.%20Sharing%20photos%20of%20affected%20furniture."
-                  className="inline-flex items-center justify-center px-8 py-4 bg-white text-green-600 font-semibold rounded-full border-2 border-green-600 hover:bg-green-50 transition-colors duration-300"
-                >
-                  💬 Send Photos on WhatsApp
-                </a>
-              </div>
-            </div>
-            
-            <div className="relative">
-              <AppImage
-                src="/images/Wood Borer.webp"
-                alt="Professional wood borer control service in Mumbai"
-                width={600}
-                height={400}
-                className="rounded-2xl shadow-2xl"
-                priority
-              />
-            </div>
+      <ServiceCallbackHero
+        pest="Wood borer"
+        pagePath="/services/wood-borer-control/"
+        pageLabel="Wood borer control page"
+      />
+
+      <section className="relative bg-gradient-to-br from-green-50 via-white to-blue-50 py-12 lg:py-16">
+        <div className="container mx-auto px-4 max-w-3xl">
+          <div className="space-y-4">
+            <h1 className="text-4xl lg:text-5xl font-bold text-gray-900 leading-tight">
+              Wood Borer Treatment in{' '}
+              <span className="text-green-600">Mumbai, Navi Mumbai &amp; Thane</span>
+            </h1>
+            <p className="text-xl text-gray-600 leading-relaxed">
+              Fine wood powder near your cupboard, bed or door frame? Get the affected wood
+              checked before the damage spreads.
+            </p>
+            <p className="text-lg text-gray-700 font-medium">
+              Standard Treatment starting from{' '}
+              <span className="text-green-700 font-bold">₹1,500 + GST</span>
+            </p>
+            <a
+              href="https://wa.me/917710032627?text=Hello%20Pest%20Control%2099,%20I%20need%20Standard%20wood%20borer%20treatment.%20Sharing%20photos%20of%20affected%20furniture."
+              className="inline-flex items-center justify-center px-8 py-4 bg-white text-green-600 font-semibold rounded-full border-2 border-green-600 hover:bg-green-50 transition-colors duration-300"
+            >
+              Send Photos on WhatsApp
+            </a>
           </div>
         </div>
       </section>
