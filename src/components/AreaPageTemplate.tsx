@@ -4,7 +4,10 @@ import PageMeta from '@/components/PageMeta';
 import Breadcrumb from '@/components/Breadcrumb';
 import AreaPageFAQ from '@/components/AreaPageFAQ';
 import CallbackLeadForm from '@/components/CallbackLeadForm';
+import HomeQuoteForm from '@/components/HomeQuoteForm';
+import HomeBookingHero from '@/components/HomeBookingHero';
 import AppImage from '@/components/AppImage';
+import { BUSINESS, whatsAppUrl } from '@/config/business';
 import {
   AREA_PAGE_SERVICES,
   getAreaBySlug,
@@ -170,6 +173,14 @@ export default function AreaPageTemplate({ area, contentSlug, canonicalPath }: A
       ? lonavalaLandingCanonical
       : getAreaCanonical(area.slug);
 
+  /** Main Pune ads landing uses the same live booking form as the homepage. */
+  const useHomeBookingForm = area.slug === 'pune' && !contentSlug;
+  const quoteHref = useHomeBookingForm ? '#get-quote' : '#free-quote';
+  const puneTrustItems = (richContent?.heroBullets ?? []).map((text) => ({
+    icon: '✓',
+    text,
+  }));
+
   return (
     <div className="bg-white">
       <PageMeta
@@ -190,41 +201,60 @@ export default function AreaPageTemplate({ area, contentSlug, canonicalPath }: A
         ]}
       />
 
-      {/* ===================== HERO: form first, then area copy ===================== */}
-      <section className="area-callback-hero" aria-labelledby="area-callback-heading">
-        <div className={`area-callback-hero-inner${richContent?.showHeroCopy ? ' area-callback-hero-inner--with-copy' : ''}`}>
-          {!richContent?.showHeroCopy ? (
-            <h1 id="area-callback-heading" className="sr-only">
-              {heroTitle}
-            </h1>
-          ) : null}
-          <CallbackLeadForm
-            formId="free-quote"
-            defaultCity={area.name}
-            leadSource={`Area Page | ${areaPath} | Callback`}
-            pageLabel={`${area.name} area page`}
-            adsConversionSource={area.slug === 'pune' ? 'pune' : undefined}
-          />
-          {richContent?.showHeroCopy ? (
-            <div className="area-callback-hero-copy">
-              {richContent.heroBadge ? (
-                <p className="area-callback-hero-eyebrow">{richContent.heroBadge}</p>
-              ) : null}
-              <h1 id="area-callback-heading" className="area-callback-hero-title">
+      {useHomeBookingForm ? (
+        <HomeBookingHero
+          headingId="area-callback-heading"
+          eyebrow={richContent?.heroBadge ?? `Local Pest Control Team for ${area.name}`}
+          title={heroTitle}
+          lead={richContent?.heroSubtitle}
+          trustItems={puneTrustItems.length ? puneTrustItems : undefined}
+          whatsAppMessage="Hi Pest Control 99, I want to book pest control in Pune."
+          form={
+            <HomeQuoteForm
+              formTitle="Book Your Service"
+              leadSource={`Pune Area Page | ${areaPath} | Home Booking`}
+              defaultCity="Pune"
+              defaultState="Maharashtra"
+              thankYouPath="/thank-you/?ads=pune"
+            />
+          }
+        />
+      ) : (
+        <section className="area-callback-hero" aria-labelledby="area-callback-heading">
+          <div className={`area-callback-hero-inner${richContent?.showHeroCopy ? ' area-callback-hero-inner--with-copy' : ''}`}>
+            {!richContent?.showHeroCopy ? (
+              <h1 id="area-callback-heading" className="sr-only">
                 {heroTitle}
               </h1>
-              <p className="area-callback-hero-lead">{richContent.heroSubtitle}</p>
-              {richContent.heroBullets?.length ? (
-                <ul className="area-callback-hero-ticks">
-                  {richContent.heroBullets.map((bullet) => (
-                    <li key={bullet}>{bullet}</li>
-                  ))}
-                </ul>
-              ) : null}
-            </div>
-          ) : null}
-        </div>
-      </section>
+            ) : null}
+            <CallbackLeadForm
+              formId="free-quote"
+              defaultCity={area.name}
+              leadSource={`Area Page | ${areaPath} | Callback`}
+              pageLabel={`${area.name} area page`}
+              adsConversionSource={area.slug === 'pune' ? 'pune' : undefined}
+            />
+            {richContent?.showHeroCopy ? (
+              <div className="area-callback-hero-copy">
+                {richContent.heroBadge ? (
+                  <p className="area-callback-hero-eyebrow">{richContent.heroBadge}</p>
+                ) : null}
+                <h1 id="area-callback-heading" className="area-callback-hero-title">
+                  {heroTitle}
+                </h1>
+                <p className="area-callback-hero-lead">{richContent.heroSubtitle}</p>
+                {richContent.heroBullets?.length ? (
+                  <ul className="area-callback-hero-ticks">
+                    {richContent.heroBullets.map((bullet) => (
+                      <li key={bullet}>{bullet}</li>
+                    ))}
+                  </ul>
+                ) : null}
+              </div>
+            ) : null}
+          </div>
+        </section>
+      )}
 
       {/* ===================== INTRO ===================== */}
       <section className="py-12 sm:py-16">
@@ -297,7 +327,11 @@ export default function AreaPageTemplate({ area, contentSlug, canonicalPath }: A
           {richContent?.servicesCtaLabel ? (
             <div className="mt-10 text-center">
               <a
-                href={richContent.servicesCtaHref ?? '#free-quote'}
+                href={
+                  useHomeBookingForm
+                    ? quoteHref
+                    : (richContent.servicesCtaHref ?? '#free-quote')
+                }
                 className="inline-flex items-center justify-center gap-2 bg-green-600 hover:bg-green-700 text-white px-7 py-3.5 rounded-full font-semibold shadow-lg shadow-green-600/20 transition-colors"
               >
                 {richContent.servicesCtaLabel}
@@ -363,7 +397,11 @@ export default function AreaPageTemplate({ area, contentSlug, canonicalPath }: A
             {richContent.propertyTypesCtaLabel ? (
               <div className="mt-10 text-center">
                 <a
-                  href={richContent.propertyTypesCtaHref ?? '#free-quote'}
+                  href={
+                    useHomeBookingForm
+                      ? quoteHref
+                      : (richContent.propertyTypesCtaHref ?? '#free-quote')
+                  }
                   className="inline-flex items-center justify-center gap-2 border-2 border-green-600 text-green-700 hover:bg-green-50 px-7 py-3.5 rounded-full font-semibold transition-colors"
                 >
                   {richContent.propertyTypesCtaLabel}
@@ -436,7 +474,7 @@ export default function AreaPageTemplate({ area, contentSlug, canonicalPath }: A
           {richContent?.processCtaLabel ? (
             <div className="mt-10 text-center">
               <a
-                href="#free-quote"
+                href={quoteHref}
                 className="inline-flex items-center justify-center gap-2 bg-green-600 hover:bg-green-700 text-white px-7 py-3.5 rounded-full font-semibold shadow-lg shadow-green-600/20 transition-colors"
               >
                 {richContent.processCtaLabel}
@@ -479,21 +517,56 @@ export default function AreaPageTemplate({ area, contentSlug, canonicalPath }: A
         </section>
       )}
 
-      {/* ===================== FINAL CTA: callback form only ===================== */}
-      <section className="area-callback-hero area-callback-hero--footer" aria-label={`Book pest control in ${area.name}`}>
-        <div className="area-callback-hero-inner">
-          <CallbackLeadForm
-            formId="final-callback"
-            defaultCity={area.name}
-            leadSource={`Area Page | ${areaPath} | Footer Callback`}
-            pageLabel={`${area.name} area page footer`}
-            adsConversionSource={area.slug === 'pune' ? 'pune' : undefined}
-          />
-          {richContent?.officeDetail ? (
-            <p className="area-callback-office-note">{richContent.officeDetail}</p>
-          ) : null}
-        </div>
-      </section>
+      {useHomeBookingForm ? (
+        <section className="home-final-cta" aria-labelledby="pune-final-cta-heading">
+          <div className="home-final-cta-inner">
+            <h2 id="pune-final-cta-heading" className="home-final-cta-title">
+              {richContent?.finalCtaHeading ?? `Need Pest Control in ${area.name}?`}
+            </h2>
+            <p className="home-final-cta-sub">
+              {richContent?.finalCtaCopy ??
+                'Choose your pest, check the live price, and book a visit in Pune.'}
+            </p>
+            <div className="home-final-cta-actions">
+              <a className="home-final-cta-primary" href="#get-quote">
+                Book Your Service <span aria-hidden="true">→</span>
+              </a>
+              <a className="home-final-cta-secondary" href={`tel:${BUSINESS.phoneTel}`}>
+                Call {BUSINESS.phoneDisplay}
+              </a>
+              <a
+                className="home-final-cta-secondary"
+                href={whatsAppUrl('Hi Pest Control 99, I want to book pest control in Pune.')}
+                target="_blank"
+                rel="noopener noreferrer"
+              >
+                WhatsApp us
+              </a>
+            </div>
+            {richContent?.officeDetail ? (
+              <p className="mt-6 text-center text-sm text-gray-600 max-w-3xl mx-auto leading-relaxed">
+                <span className="font-semibold text-gray-800">Pune office: </span>
+                {richContent.officeDetail}
+              </p>
+            ) : null}
+          </div>
+        </section>
+      ) : (
+        <section className="area-callback-hero area-callback-hero--footer" aria-label={`Book pest control in ${area.name}`}>
+          <div className="area-callback-hero-inner">
+            <CallbackLeadForm
+              formId="final-callback"
+              defaultCity={area.name}
+              leadSource={`Area Page | ${areaPath} | Footer Callback`}
+              pageLabel={`${area.name} area page footer`}
+              adsConversionSource={area.slug === 'pune' ? 'pune' : undefined}
+            />
+            {richContent?.officeDetail ? (
+              <p className="area-callback-office-note">{richContent.officeDetail}</p>
+            ) : null}
+          </div>
+        </section>
+      )}
     </div>
   );
 }

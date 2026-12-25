@@ -2,6 +2,7 @@ import PageMeta from '@/components/PageMeta';
 import { lazy, Suspense } from 'react';
 import HomeQuoteForm from '@/components/HomeQuoteForm';
 import HomeBookingHero from '@/components/HomeBookingHero';
+import HomeDeepCleaningBanner from '@/components/HomeDeepCleaningBanner';
 import HomeAboutSection from '@/components/HomeAboutSection';
 import HomeWhyChooseSection from '@/components/HomeWhyChooseSection';
 import HomeHowItWorksSection from '@/components/HomeHowItWorksSection';
@@ -28,7 +29,10 @@ export default function Home() {
       />
 
       <div className="home-hero-block">
-        <HomeBookingHero form={<HomeQuoteForm />} />
+        <HomeBookingHero
+          form={<HomeQuoteForm />}
+          afterForm={<HomeDeepCleaningBanner />}
+        />
       </div>
 
       <Suspense fallback={null}>

@@ -27,7 +27,7 @@ export const PUNE_AREA_CONTENT: AreaRichContent = {
   servicesSubheading:
     'Select the pest you are facing to see the applicable treatment and price. If you are unsure, send us a clear photograph or request a callback before booking.',
   servicesCtaLabel: 'Select Your Pest and Check Price',
-  servicesCtaHref: '#free-quote',
+  servicesCtaHref: '#get-quote',
   servicesOffered: [
     'Cockroach and Ant Control',
     'Bed Bug Treatment',
@@ -135,7 +135,7 @@ export const PUNE_AREA_CONTENT: AreaRichContent = {
     },
   ],
   propertyTypesCtaLabel: 'Request a Pune Site Inspection',
-  propertyTypesCtaHref: '#free-quote',
+  propertyTypesCtaHref: '#get-quote',
   whyHeading: 'Why Choose Pestcontrol99.com in Pune',
   whySubheading: 'Local coordination from our Sassoon Road office, with pest-specific treatment plans.',
   whyItems: [

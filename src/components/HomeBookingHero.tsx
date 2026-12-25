@@ -10,30 +10,47 @@ const HERO_MEDIA = {
 
 type HomeBookingHeroProps = {
   form: ReactNode;
+  afterForm?: ReactNode;
+  eyebrow?: string;
+  title?: ReactNode;
+  lead?: string;
+  trustItems?: { icon: string; text: string }[];
+  headingId?: string;
+  whatsAppMessage?: string;
 };
+
+const DEFAULT_TRUST_ITEMS = [
+  { icon: '★', text: `${BUSINESS.aggregateRating.ratingValue} · ${BUSINESS.aggregateRating.reviewCount}+ Google reviews` },
+  { icon: '✓', text: '365-day warranty' },
+  { icon: '✓', text: 'Same-day service' },
+  { icon: '✓', text: '₹0 hidden charge' },
+];
 
 /**
  * Figma split home hero: marketing column left, booking form right.
  * Form node is passed in unchanged — do not restyle HomeQuoteForm here.
  */
-export default function HomeBookingHero({ form }: HomeBookingHeroProps) {
+export default function HomeBookingHero({
+  form,
+  afterForm,
+  eyebrow = 'Licensed pest control · Mumbai · Navi Mumbai · Thane · Pune',
+  title = 'Pest Control in Mumbai, Navi Mumbai, Thane & Pune',
+  lead = 'Same-day visits by licensed technicians. Herbal and odourless-gel options that are safe for kids and pets, a 365-day warranty and upfront pricing with no hidden charges.',
+  trustItems = DEFAULT_TRUST_ITEMS,
+  headingId = 'home-split-heading',
+  whatsAppMessage = 'Hi Pest Control 99, I want to book a service.',
+}: HomeBookingHeroProps) {
   return (
-    <section className="home-split-hero" aria-labelledby="home-split-heading">
+    <section className="home-split-hero" aria-labelledby={headingId}>
       <div className="home-split-inner">
         <div className="home-split-left">
-          <p className="home-split-eyebrow">
-            Licensed pest control · Mumbai · Navi Mumbai · Thane · Pune
-          </p>
+          <p className="home-split-eyebrow">{eyebrow}</p>
 
-          <h1 id="home-split-heading" className="home-split-title">
-            Pest Control in Mumbai, Navi Mumbai, Thane &amp; Pune
+          <h1 id={headingId} className="home-split-title">
+            {title}
           </h1>
 
-          <p className="home-split-lead">
-            Same-day visits by licensed technicians. Herbal and odourless-gel
-            options that are safe for kids and pets, a 365-day warranty and
-            upfront pricing with no hidden charges.
-          </p>
+          <p className="home-split-lead">{lead}</p>
 
           <div className="home-split-actions">
             <a href="#get-quote" className="home-split-btn home-split-btn-primary">
@@ -46,7 +63,7 @@ export default function HomeBookingHero({ form }: HomeBookingHeroProps) {
               Call {BUSINESS.phoneDisplay}
             </a>
             <a
-              href={whatsAppUrl('Hi Pest Control 99, I want to book a service.')}
+              href={whatsAppUrl(whatsAppMessage)}
               target="_blank"
               rel="noopener noreferrer"
               className="home-split-btn home-split-btn-wa"
@@ -62,22 +79,12 @@ export default function HomeBookingHero({ form }: HomeBookingHeroProps) {
           </div>
 
           <ul className="home-split-trust">
-            <li>
-              <span aria-hidden="true">★</span>
-              {BUSINESS.aggregateRating.ratingValue} · {BUSINESS.aggregateRating.reviewCount}+ Google reviews
-            </li>
-            <li>
-              <span aria-hidden="true">✓</span>
-              365-day warranty
-            </li>
-            <li>
-              <span aria-hidden="true">✓</span>
-              Same-day service
-            </li>
-            <li>
-              <span aria-hidden="true">✓</span>
-              ₹0 hidden charge
-            </li>
+            {trustItems.map((item) => (
+              <li key={item.text}>
+                <span aria-hidden="true">{item.icon}</span>
+                {item.text}
+              </li>
+            ))}
           </ul>
 
           <div className="home-split-photo">
@@ -96,6 +103,8 @@ export default function HomeBookingHero({ form }: HomeBookingHeroProps) {
         <div id="get-quote" className="home-split-right home-booking-app">
           <div className="home-split-form-shell">{form}</div>
         </div>
+
+        {afterForm ? <div className="home-split-after-form">{afterForm}</div> : null}
       </div>
     </section>
   );

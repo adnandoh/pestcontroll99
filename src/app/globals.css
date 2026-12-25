@@ -2067,8 +2067,8 @@ button:active, .btn:active {
 
 .home-split-left {
   min-width: 0;
-  /* Mobile: form first, marketing after */
-  order: 2;
+  /* Mobile: form first, then optional banner, then marketing */
+  order: 3;
 }
 
 .home-split-eyebrow {
@@ -2194,6 +2194,36 @@ button:active, .btn:active {
   scroll-margin-top: 5.5rem;
   /* Mobile: form is the first screen */
   order: 1;
+}
+
+.home-split-after-form {
+  min-width: 0;
+  width: 100%;
+  /* Mobile: banner sits directly under the booking form */
+  order: 2;
+}
+
+.home-deepclean-banner {
+  display: block;
+  width: 100%;
+  max-width: 1120px;
+  margin: 0 auto;
+  border-radius: 1rem;
+  overflow: hidden;
+  line-height: 0;
+  text-decoration: none;
+  background: #fff;
+}
+
+.home-deepclean-banner:focus-visible {
+  outline: 3px solid #0e8345;
+  outline-offset: 3px;
+}
+
+.home-deepclean-banner-img {
+  display: block;
+  width: 100%;
+  height: auto;
 }
 
 .home-split-form-shell {
@@ -2426,8 +2456,13 @@ button:active, .btn:active {
   }
 
   .home-split-left,
-  .home-split-right {
+  .home-split-right,
+  .home-split-after-form {
     order: initial;
+  }
+
+  .home-split-after-form {
+    grid-column: 1 / -1;
   }
 
   .home-split-right {

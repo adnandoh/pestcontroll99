@@ -594,15 +594,25 @@
 /* Sticky Total + Verify & Book bar */
 .pc-sticky-bar {
   display: flex;
-  align-items: center;
-  justify-content: space-between;
-  gap: 12px;
+  flex-direction: column;
+  align-items: stretch;
+  justify-content: flex-start;
+  gap: 8px;
   padding: 10px 0 2px;
   margin: 0;
   width: 100%;
   box-sizing: border-box;
   border-top: 1px solid var(--pc-line);
   background: #fff;
+}
+
+.pc-sticky-row {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  gap: 12px;
+  width: 100%;
+  min-width: 0;
 }
 
 .pc-sticky-total {
@@ -616,11 +626,12 @@
 
 .pc-price-breakup {
   list-style: none;
-  margin: 0 0 6px;
+  margin: 0;
   padding: 0;
   display: flex;
   flex-direction: column;
   gap: 3px;
+  width: 100%;
 }
 
 .pc-price-breakup li {
@@ -631,9 +642,18 @@
   font-size: 12px;
   font-weight: 600;
   color: var(--pc-slate, #4a5568);
+  min-width: 0;
+}
+
+.pc-price-breakup li span:first-child {
+  min-width: 0;
+  overflow: hidden;
+  text-overflow: ellipsis;
+  white-space: nowrap;
 }
 
 .pc-price-breakup li span:last-child {
+  flex: 0 0 auto;
   font-variant-numeric: tabular-nums;
   color: var(--pc-navy);
   white-space: nowrap;
@@ -651,9 +671,9 @@
 }
 
 .pc-sticky-actions {
-  flex: 1 1 auto;
-  min-width: 0;
-  max-width: 58%;
+  flex: 0 0 auto;
+  min-width: 118px;
+  width: min(46%, 168px);
   display: flex;
   flex-direction: column;
   align-items: stretch;
@@ -885,11 +905,15 @@
   }
 
   .home-booking-app .pc-sticky-bar {
-    gap: 8px;
+    gap: 6px;
     padding: 6px 0 0;
     margin: 0;
     width: 100%;
     box-sizing: border-box;
+  }
+
+  .home-booking-app .pc-sticky-row {
+    gap: 8px;
   }
 
   .home-booking-app .pc-sticky-total strong {
@@ -897,8 +921,8 @@
   }
 
   .home-booking-app .pc-sticky-actions {
-    max-width: 56%;
-    min-width: 0;
+    width: min(46%, 156px);
+    min-width: 112px;
   }
 
   .home-booking-app .pc-sticky-actions .pc-confirm,
@@ -1153,11 +1177,23 @@
   }
 
   .home-booking-app .pc-sticky-bar {
-    gap: 8px;
+    gap: 6px;
     padding: 6px 0 0;
     margin: 0;
     width: 100%;
     box-sizing: border-box;
+  }
+
+  .home-booking-app .pc-sticky-row {
+    gap: 8px;
+  }
+
+  .home-booking-app .pc-price-breakup {
+    gap: 2px;
+  }
+
+  .home-booking-app .pc-price-breakup li {
+    font-size: 11px;
   }
 
   .home-booking-app .pc-sticky-total strong {
@@ -1165,8 +1201,8 @@
   }
 
   .home-booking-app .pc-sticky-actions {
-    max-width: 56%;
-    min-width: 0;
+    width: min(46%, 148px);
+    min-width: 108px;
     gap: 1px;
   }
 

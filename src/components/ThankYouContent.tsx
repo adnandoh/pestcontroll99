@@ -40,7 +40,7 @@ export default function ThankYouContent({
   const inspectionCategory = searchParams.get('category') || '';
   const isCallback = searchParams.get('lead') === 'callback';
   const callbackPest = searchParams.get('pest') || '';
-  /** Pune Ads landing only: `/pest-control-pune/` callback → thank-you?ads=pune */
+  /** Pune Ads landing only: `/pest-control-pune/` booking → thank-you?ads=pune */
   const isPuneAdsConversion = searchParams.get('ads') === 'pune';
   const isBooking = Boolean(bookingCode || bookingId);
   const [secondsLeft, setSecondsLeft] = useState(CALLBACK_REDIRECT_SECONDS);

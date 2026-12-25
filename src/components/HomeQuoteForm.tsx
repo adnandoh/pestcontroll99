@@ -112,6 +112,21 @@ function formatInrWhole(amount: number): string {
   return `₹${amount.toLocaleString('en-IN')}`;
 }
 
+/** Merge extra thank-you params onto a path that may already include `?ads=pune`. */
+function buildThankYouHref(path: string, extra: Record<string, string | undefined>): string {
+  const hashIndex = path.indexOf('#');
+  const hash = hashIndex >= 0 ? path.slice(hashIndex) : '';
+  const withoutHash = hashIndex >= 0 ? path.slice(0, hashIndex) : path;
+  const queryIndex = withoutHash.indexOf('?');
+  const base = queryIndex >= 0 ? withoutHash.slice(0, queryIndex) : withoutHash;
+  const params = new URLSearchParams(queryIndex >= 0 ? withoutHash.slice(queryIndex + 1) : '');
+  for (const [key, value] of Object.entries(extra)) {
+    if (value) params.set(key, value);
+  }
+  const qs = params.toString();
+  return `${base}${qs ? `?${qs}` : ''}${hash}`;
+}
+
 type HomeQuoteFormProps = {
   compact?: boolean;
   leadSource?: string;
@@ -531,13 +546,15 @@ export default function HomeQuoteForm({
           rotateBookingSession();
           lastInquiryFingerprintRef.current = '';
           navigate(
-            `${thankYouPath}?inspection=1&category=${encodeURIComponent(
-              formData.premiseType === 'society'
-                ? formData.societyProgram === 'paid'
-                  ? 'society-paid'
-                  : 'society-free'
-                : 'commercial',
-            )}`,
+            buildThankYouHref(thankYouPath, {
+              inspection: '1',
+              category:
+                formData.premiseType === 'society'
+                  ? formData.societyProgram === 'paid'
+                    ? 'society-paid'
+                    : 'society-free'
+                  : 'commercial',
+            }),
             { replace: true },
           );
           return;
@@ -615,12 +632,14 @@ export default function HomeQuoteForm({
         clearFormData();
         setErrors({});
         closeOtpModal();
-        const params = new URLSearchParams();
-        if (result.bookingCode) params.set('code', result.bookingCode);
-        if (result.bookingId) params.set('id', String(result.bookingId));
-        if (result.priceConfirmationPending) params.set('pending', '1');
-        const qs = params.toString();
-        navigate(qs ? `${thankYouPath}?${qs}` : thankYouPath, { replace: true });
+        navigate(
+          buildThankYouHref(thankYouPath, {
+            code: result.bookingCode,
+            id: result.bookingId ? String(result.bookingId) : undefined,
+            pending: result.priceConfirmationPending ? '1' : undefined,
+          }),
+          { replace: true },
+        );
         return;
       }
       setOtpError(
@@ -1178,39 +1197,41 @@ export default function HomeQuoteForm({
           <div className="booking-form-cta pc-cta">
             {residentialBooking ? (
               <div className="pc-sticky-bar">
-                <div className="pc-sticky-total">
-                  {!catalogLoading
-                    && selectionsComplete
-                    && !pricePending
-                    && priceLineItems.length > 1 ? (
-                    <ul className="pc-price-breakup" aria-label="Price by service">
-                      {priceLineItems.map((line) => (
-                        <li key={line.pest}>
-                          <span>{line.label}</span>
-                          <span>{formatInrWhole(line.amount)}</span>
-                        </li>
-                      ))}
-                    </ul>
-                  ) : null}
-                  <strong>
-                    Total{' '}
-                    {catalogLoading
-                      ? '…'
-                      : selectionsComplete && !pricePending && offerPrice > 0
-                        ? formatInrWhole(offerPrice)
-                        : selectionsComplete && (pricePending || isOtherPremiseSize)
-                          ? 'On request'
-                          : '₹0'}
-                  </strong>
-                </div>
-                <div className="pc-sticky-actions">
-                  <button type="submit" disabled={isSubmitting || otpSending} className="pc-confirm">
-                    {isSubmitting || otpSending
-                      ? 'Sending OTP…'
-                      : isOtherPremiseSize
-                        ? 'Call / WhatsApp →'
-                        : 'Book Now'}
-                  </button>
+                {!catalogLoading
+                  && selectionsComplete
+                  && !pricePending
+                  && priceLineItems.length > 1 ? (
+                  <ul className="pc-price-breakup" aria-label="Price by service">
+                    {priceLineItems.map((line) => (
+                      <li key={line.pest}>
+                        <span>{line.label}</span>
+                        <span>{formatInrWhole(line.amount)}</span>
+                      </li>
+                    ))}
+                  </ul>
+                ) : null}
+                <div className="pc-sticky-row">
+                  <div className="pc-sticky-total">
+                    <strong>
+                      Total{' '}
+                      {catalogLoading
+                        ? '…'
+                        : selectionsComplete && !pricePending && offerPrice > 0
+                          ? formatInrWhole(offerPrice)
+                          : selectionsComplete && (pricePending || isOtherPremiseSize)
+                            ? 'On request'
+                            : '₹0'}
+                    </strong>
+                  </div>
+                  <div className="pc-sticky-actions">
+                    <button type="submit" disabled={isSubmitting || otpSending} className="pc-confirm">
+                      {isSubmitting || otpSending
+                        ? 'Sending OTP…'
+                        : isOtherPremiseSize
+                          ? 'Call / WhatsApp →'
+                          : 'Book Now'}
+                    </button>
+                  </div>
                 </div>
               </div>
             ) : (
