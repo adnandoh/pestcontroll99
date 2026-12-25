@@ -250,6 +250,7 @@ export default function HomeQuoteForm({
   const bookingDraftRef = useRef<HomeFormData | null>(null);
   const inquiryInFlightRef = useRef(false);
   const lastInquiryFingerprintRef = useRef('');
+  const bookCardRef = useRef<HTMLDivElement>(null);
   /** Latest form snapshot to retry after an in-flight upsert (avoids dropping name). */
   const pendingInquiryDataRef = useRef<HomeFormData | null>(null);
   /** Always-current form for blur handlers (avoids stale 9-digit closure on 10th digit). */
@@ -791,11 +792,47 @@ export default function HomeQuoteForm({
         Boolean(formData.serviceType) &&
         (!showTreatmentQuality || Boolean(formData.treatmentQuality))));
 
+  const showPriceBreakup =
+    !catalogLoading && selectionsComplete && !pricePending && priceLineItems.length > 1;
+
+  useEffect(() => {
+    const card = bookCardRef.current;
+    if (!card) return;
+
+    const syncMaxHeight = () => {
+      if (!showPriceBreakup || window.innerWidth > 767) {
+        card.style.removeProperty('--pc-book-max');
+        return;
+      }
+      const viewportH = window.visualViewport?.height || window.innerHeight;
+      const top = Math.max(0, card.getBoundingClientRect().top);
+      const max = Math.max(280, Math.round(viewportH - top - 2));
+      card.style.setProperty('--pc-book-max', `${max}px`);
+    };
+
+    syncMaxHeight();
+    window.addEventListener('resize', syncMaxHeight);
+    window.addEventListener('scroll', syncMaxHeight, { passive: true });
+    window.visualViewport?.addEventListener('resize', syncMaxHeight);
+    window.visualViewport?.addEventListener('scroll', syncMaxHeight);
+    return () => {
+      window.removeEventListener('resize', syncMaxHeight);
+      window.removeEventListener('scroll', syncMaxHeight);
+      window.visualViewport?.removeEventListener('resize', syncMaxHeight);
+      window.visualViewport?.removeEventListener('scroll', syncMaxHeight);
+      card.style.removeProperty('--pc-book-max');
+    };
+  }, [showPriceBreakup]);
+
   const title = formTitle || 'Book Your Service';
 
   return (
     <section id="get-quote" className="booking-form-section scroll-mt-24 pc-book-section">
-      <div data-hero-form-card="" className="booking-form-card pc-book">
+      <div
+        ref={bookCardRef}
+        data-hero-form-card=""
+        className={`booking-form-card pc-book${showPriceBreakup ? ' pc-book--multi' : ''}`}
+      >
         <div className="pc-title-row">
           <h2 className="pc-title">{title}</h2>
         </div>
@@ -1197,10 +1234,7 @@ export default function HomeQuoteForm({
           <div className="booking-form-cta pc-cta">
             {residentialBooking ? (
               <div className="pc-sticky-bar">
-                {!catalogLoading
-                  && selectionsComplete
-                  && !pricePending
-                  && priceLineItems.length > 1 ? (
+                {showPriceBreakup ? (
                   <ul className="pc-price-breakup" aria-label="Price by service">
                     {priceLineItems.map((line) => (
                       <li key={line.pest}>

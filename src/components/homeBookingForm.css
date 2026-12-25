@@ -1222,6 +1222,99 @@
   }
 }
 
+/* 2–3 services: keep breakup + Total + Book Now on the first mobile screen */
+@media (max-width: 767px) {
+  .home-split-form-shell:has(.pc-book--multi),
+  .book-now-form-shell:has(.pc-book--multi) {
+    overflow: visible;
+  }
+
+  .home-booking-app .pc-book.pc-book--multi {
+    display: flex;
+    flex-direction: column;
+    max-height: var(--pc-book-max, calc(100dvh - 4.1rem));
+    overflow: hidden;
+    padding-bottom: 6px !important;
+  }
+
+  .home-booking-app .pc-book--multi .pc-form {
+    display: flex;
+    flex-direction: column;
+    flex: 1 1 auto;
+    min-height: 0;
+  }
+
+  .home-booking-app .pc-book--multi .pc-body {
+    flex: 1 1 auto;
+    min-height: 0;
+    overflow-x: hidden;
+    overflow-y: auto;
+    -webkit-overflow-scrolling: touch;
+    overscroll-behavior: contain;
+    scrollbar-width: none;
+  }
+
+  .home-booking-app .pc-book--multi .pc-body::-webkit-scrollbar {
+    display: none;
+  }
+
+  .home-booking-app .pc-book--multi .pc-cta {
+    position: relative;
+    bottom: auto;
+    flex: 0 0 auto;
+    padding-top: 2px;
+    padding-bottom: 2px;
+  }
+
+  .home-booking-app .pc-book--multi .pc-sticky-bar {
+    gap: 2px;
+    padding-top: 3px;
+  }
+
+  .home-booking-app .pc-book--multi .pc-price-breakup {
+    display: flex;
+    flex-direction: column;
+    gap: 0;
+  }
+
+  .home-booking-app .pc-book--multi .pc-price-breakup li {
+    font-size: 10.5px;
+    line-height: 1.15;
+  }
+
+  .home-booking-app .pc-book--multi .pc-price-breakup:has(li:nth-child(3)) {
+    flex-direction: row;
+    flex-wrap: wrap;
+    gap: 3px 6px;
+  }
+
+  .home-booking-app .pc-book--multi .pc-price-breakup:has(li:nth-child(3)) li {
+    flex: 0 1 auto;
+    width: auto;
+    max-width: 100%;
+    gap: 5px;
+    padding: 1px 6px;
+    border-radius: 6px;
+    background: #f4f7fb;
+  }
+
+  .home-booking-app .pc-book--multi .pc-pest {
+    min-height: 40px;
+  }
+
+  .home-booking-app .pc-book--multi .pc-pest-photo {
+    min-height: 22px;
+  }
+
+  .home-booking-app .pc-book--multi .pc-pest img {
+    max-height: 24px;
+  }
+
+  .home-booking-app .pc-book--multi .pc-treat {
+    padding: 4px 5px 3px;
+  }
+}
+
 /* Extra-short phones: compress further so contact + CTA stay on-screen */
 @media (max-width: 767px) and (max-height: 780px) {
   .home-booking-app .pc-title {
