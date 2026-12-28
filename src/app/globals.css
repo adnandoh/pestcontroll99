@@ -2750,6 +2750,23 @@ textarea {
   font-family: var(--font-body);
 }
 
+/* iOS Safari zooms the page when a focused field is under 16px.
+   -webkit-touch-callout exists only on iOS/iPadOS, so other devices keep their sizes.
+   The OTP box is excluded because it is already larger than 16px. */
+@supports (-webkit-touch-callout: none) {
+  input:not([type='checkbox']):not([type='radio']):not([type='range']):not([type='button']):not([type='submit']):not(.booking-otp-input),
+  select,
+  textarea {
+    font-size: 16px !important;
+  }
+
+  /* Placeholder size does not trigger zoom; keep it small so it fits the compact booking fields. */
+  .pc-field input::placeholder,
+  .booking-address-input::placeholder {
+    font-size: 13px;
+  }
+}
+
 .form-input:focus,
 .form-select:focus,
 .form-textarea:focus,
