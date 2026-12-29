@@ -22,7 +22,7 @@ export default function HomeDeepCleaningBanner() {
         width={BANNER.width}
         height={BANNER.height}
         priority
-        sizes="(min-width: 900px) 1120px, 100vw"
+        sizes="(min-width: 900px) 1000px, 90vw"
         className="home-deepclean-banner-img"
       />
     </a>

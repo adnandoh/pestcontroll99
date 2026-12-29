@@ -6,6 +6,7 @@ import AreaPageFAQ from '@/components/AreaPageFAQ';
 import CallbackLeadForm from '@/components/CallbackLeadForm';
 import HomeQuoteForm from '@/components/HomeQuoteForm';
 import HomeBookingHero from '@/components/HomeBookingHero';
+import HomeDeepCleaningBanner from '@/components/HomeDeepCleaningBanner';
 import AppImage from '@/components/AppImage';
 import { BUSINESS, whatsAppUrl } from '@/config/business';
 import {
@@ -218,6 +219,7 @@ export default function AreaPageTemplate({ area, contentSlug, canonicalPath }: A
               thankYouPath="/thank-you/?ads=pune"
             />
           }
+          afterForm={<HomeDeepCleaningBanner />}
         />
       ) : (
         <section className="area-callback-hero" aria-labelledby="area-callback-heading">

@@ -2205,8 +2205,9 @@ button:active, .btn:active {
 
 .home-deepclean-banner {
   display: block;
-  width: 100%;
-  max-width: 1120px;
+  /* Slightly narrower than the booking form so the banner reads a little smaller. */
+  width: 90%;
+  max-width: 1000px;
   margin: 0 auto;
   border-radius: 1rem;
   overflow: hidden;
