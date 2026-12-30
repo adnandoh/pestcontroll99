@@ -1,5 +1,6 @@
 import { useCallback, useEffect, useId, useState } from 'react';
 import { crmApi } from '@/services/crmApi';
+import { fireGoogleAdsLeadConversion } from '@/utils/googleAdsConversion';
 import './helpBookingCallbackModal.css';
 
 const STORAGE_KEY = 'pc99_help_callback_shown';
@@ -9,6 +10,14 @@ const AUTO_SHOW_MS = 15000;
 type HelpBookingCallbackModalProps = {
   /** Delay before auto-open on first visit this session (default 15s). */
   delayMs?: number;
+  /** City saved on the CRM lead (default Mumbai). */
+  city?: string;
+  /** Page named in the CRM lead message (default homepage). */
+  pageLabel?: string;
+  /** Lead source saved in the CRM remark. */
+  leadSource?: string;
+  /** Fire the Google Ads lead conversion after a successful submit. */
+  trackAdsConversion?: boolean;
 };
 
 export const OPEN_HELP_CALLBACK_EVENT = 'pc99-open-help-callback';
@@ -25,6 +34,10 @@ export function openHelpBookingCallbackModal() {
  */
 export default function HelpBookingCallbackModal({
   delayMs = AUTO_SHOW_MS,
+  city = 'Mumbai',
+  pageLabel = 'homepage',
+  leadSource = 'Homepage Callback Popup',
+  trackAdsConversion = false,
 }: HelpBookingCallbackModalProps) {
   const titleId = useId();
   const [open, setOpen] = useState(false);
@@ -152,11 +165,10 @@ export default function HelpBookingCallbackModal({
       const result = await crmApi.submitInquiry({
         name: 'Callback Request',
         mobile: digits,
-        city: 'Mumbai',
+        city,
         service_interest: 'Callback Request — Pest Control',
-        message:
-          'Customer requested a callback from the homepage “Need help booking pest control?” popup. Please call back about this pest control enquiry.',
-        remark: 'Lead source: Homepage Callback Popup',
+        message: `Customer requested a callback from the ${pageLabel} “Need help booking pest control?” popup. Please call back about this pest control enquiry.`,
+        remark: `Lead source: ${leadSource}`,
         page_url: typeof window !== 'undefined' ? window.location.href : undefined,
       });
 
@@ -166,6 +178,12 @@ export default function HelpBookingCallbackModal({
       }
 
       setSubmitted(true);
+      if (trackAdsConversion) {
+        fireGoogleAdsLeadConversion({
+          analyticsEventName: 'pune_callback_submit',
+          eventCategory: 'lead',
+        });
+      }
       window.setTimeout(() => {
         close();
       }, 1800);

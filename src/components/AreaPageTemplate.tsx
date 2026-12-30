@@ -1,5 +1,5 @@
 import { Link } from 'react-router-dom';
-import type { ReactNode } from 'react';
+import { lazy, Suspense, type ReactNode } from 'react';
 import PageMeta from '@/components/PageMeta';
 import Breadcrumb from '@/components/Breadcrumb';
 import AreaPageFAQ from '@/components/AreaPageFAQ';
@@ -29,6 +29,8 @@ type AreaPageTemplateProps = {
   /** Override canonical path when the page URL differs from `/pest-control-{slug}/`. */
   canonicalPath?: string;
 };
+
+const HelpBookingCallbackModal = lazy(() => import('@/components/HelpBookingCallbackModal'));
 
 const DEFAULT_HERO = '/images/heroimage.webp';
 
@@ -257,6 +259,18 @@ export default function AreaPageTemplate({ area, contentSlug, canonicalPath }: A
           </div>
         </section>
       )}
+
+      {useHomeBookingForm ? (
+        <Suspense fallback={null}>
+          <HelpBookingCallbackModal
+            delayMs={15000}
+            city="Pune"
+            pageLabel="Pune page"
+            leadSource={`Pune Area Page | ${areaPath} | Callback Popup`}
+            trackAdsConversion
+          />
+        </Suspense>
+      ) : null}
 
       {/* ===================== INTRO ===================== */}
       <section className="py-12 sm:py-16">
