@@ -3,12 +3,12 @@ import { crmApi } from '@/services/crmApi';
 import { fireGoogleAdsLeadConversion } from '@/utils/googleAdsConversion';
 import './helpBookingCallbackModal.css';
 
-const STORAGE_KEY = 'pc99_help_callback_shown';
-/** Late enough that mobile Speed Index / Lighthouse filmstrip finish first. */
-const AUTO_SHOW_MS = 15000;
+const DEFAULT_STORAGE_KEY = 'pc99_help_callback_shown_home';
+/** Auto-open delay for home and Pune booking pages. */
+const AUTO_SHOW_MS = 5000;
 
 type HelpBookingCallbackModalProps = {
-  /** Delay before auto-open on first visit this session (default 15s). */
+  /** Delay before auto-open on first visit this session (default 5s). */
   delayMs?: number;
   /** City saved on the CRM lead (default Mumbai). */
   city?: string;
@@ -18,6 +18,11 @@ type HelpBookingCallbackModalProps = {
   leadSource?: string;
   /** Fire the Google Ads lead conversion after a successful submit. */
   trackAdsConversion?: boolean;
+  /**
+   * Session key for “already shown/closed”.
+   * Keep home and Pune separate so closing one does not block the other.
+   */
+  storageKey?: string;
 };
 
 export const OPEN_HELP_CALLBACK_EVENT = 'pc99-open-help-callback';
@@ -38,6 +43,7 @@ export default function HelpBookingCallbackModal({
   pageLabel = 'homepage',
   leadSource = 'Homepage Callback Popup',
   trackAdsConversion = false,
+  storageKey = DEFAULT_STORAGE_KEY,
 }: HelpBookingCallbackModalProps) {
   const titleId = useId();
   const [open, setOpen] = useState(false);
@@ -51,11 +57,11 @@ export default function HelpBookingCallbackModal({
     setSubmitted(false);
     setError('');
     try {
-      sessionStorage.setItem(STORAGE_KEY, '1');
+      sessionStorage.setItem(storageKey, '1');
     } catch {
       /* ignore */
     }
-  }, []);
+  }, [storageKey]);
 
   const openModal = useCallback(() => {
     setOpen(true);
@@ -72,55 +78,53 @@ export default function HelpBookingCallbackModal({
   useEffect(() => {
     let dismissed = false;
     try {
-      dismissed = sessionStorage.getItem(STORAGE_KEY) === '1';    } catch {
+      dismissed = sessionStorage.getItem(storageKey) === '1';
+    } catch {
       dismissed = false;
     }
     if (dismissed) return;
 
     let timer: number | undefined;
-    let idleId: number | undefined;
     let cancelled = false;
+    let typingDeferCount = 0;
+    let onVisible: (() => void) | undefined;
 
     const tryOpen = () => {
-      if (cancelled || document.hidden) return;
-      // Don't interrupt mid-typing in the booking form.
+      if (cancelled) return;
+      // Tab in background: open when the user returns.
+      if (document.hidden) {
+        onVisible = () => {
+          if (onVisible) {
+            document.removeEventListener('visibilitychange', onVisible);
+            onVisible = undefined;
+          }
+          if (!cancelled) tryOpen();
+        };
+        document.addEventListener('visibilitychange', onVisible);
+        return;
+      }
+      // If the user is typing in the booking form, wait briefly — then show anyway.
       const active = document.activeElement;
       if (
+        typingDeferCount < 1 &&
         active instanceof HTMLElement &&
         active.closest('.pc-book, .home-booking-app, #get-quote')
       ) {
-        timer = window.setTimeout(tryOpen, 4000);
+        typingDeferCount += 1;
+        timer = window.setTimeout(tryOpen, 2000);
         return;
       }
       openModal();
     };
 
-    const schedule = () => {
-      const start = () => {
-        timer = window.setTimeout(() => {
-          const w = window as Window & {
-            requestIdleCallback?: (cb: () => void, opts?: { timeout: number }) => number;
-          };
-          if (typeof w.requestIdleCallback === 'function') {
-            idleId = w.requestIdleCallback(tryOpen, { timeout: 2000 });
-          } else {
-            tryOpen();
-          }
-        }, delayMs);
-      };
-      if (document.readyState === 'complete') start();
-      else window.addEventListener('load', start, { once: true });
-    };
-
-    schedule();
+    timer = window.setTimeout(tryOpen, delayMs);
 
     return () => {
       cancelled = true;
       if (timer != null) window.clearTimeout(timer);
-      const w = window as Window & { cancelIdleCallback?: (id: number) => void };
-      if (idleId != null && w.cancelIdleCallback) w.cancelIdleCallback(idleId);
+      if (onVisible) document.removeEventListener('visibilitychange', onVisible);
     };
-  }, [delayMs, openModal]);
+  }, [delayMs, openModal, storageKey]);
 
   useEffect(() => {
     if (!open) return;

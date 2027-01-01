@@ -42,7 +42,7 @@ export default function Home() {
       <HomeAboutSection />
 
       <Suspense fallback={null}>
-        <HelpBookingCallbackModal delayMs={15000} />
+        <HelpBookingCallbackModal delayMs={5000} storageKey="pc99_help_callback_shown_home" />
       </Suspense>
 
       <HomeWhyChooseSection />
