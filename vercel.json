@@ -4,6 +4,18 @@
   "buildCommand": "npm run build",
   "outputDirectory": "dist",
   "trailingSlash": true,
+  "redirects": [
+    {
+      "source": "/e-card",
+      "destination": "/",
+      "statusCode": 302
+    },
+    {
+      "source": "/e-card/",
+      "destination": "/",
+      "statusCode": 302
+    }
+  ],
   "headers": [
     {
       "source": "/sitemap.xml",
